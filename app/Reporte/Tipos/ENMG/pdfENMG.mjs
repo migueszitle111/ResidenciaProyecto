@@ -252,15 +252,20 @@ const MEDICO_MAX_W = 500;
 const DX_MAX_W = 460;
 const COLUMNA = { maxW: 253.65 - 54.1 - 20, disponible: 491.8 - 347 - 8, min: 7 };
 const CONC_MOTIVO = { x: 71, y0: 575.5, maxW: 541 - 71, limite: 700 };
-/* Caja de la hoja de Conclusión (y 229.6 a 572.8), en dos zonas:
- *   Conclusión (arriba, la más importante): 15 renglones a 11.5 pt, empieza a ~14 pt de la orilla superior.
- *   Comentario adicional (abajo): 9 renglones, termina a ~14 pt de la orilla inferior.
- * Cada texto solo puede ocupar su zona, así nunca chocan ni se salen del cuadro.
- * y0 = primera línea (base); fin = última línea permitida. */
+/* Caja de la hoja de Conclusión (y 229.6 a 572.8).
+ * Límites de captura (los del formulario): Conclusión 15 renglones a 11.5 pt y
+ * Comentario adicional 9 renglones; con ambos al máximo todavía caben.
+ * Al dibujar, el bloque (Conclusión + separación + Comentario) se centra verticalmente
+ * en el cuadro, y si la Conclusión es corta su letra crece hasta 14 pt (lo que quepa). */
 const zona = (z) => ({ ...z, maxLineas: Math.floor((z.fin - z.y0) / z.lh) + 1 });
 const CONC_FINAL = {
   conclusion: zona({ x: 66, y0: 252, fin: 434, maxW: 536 - 66, size: 11.5, lh: 12.95 }),
   comentario: zona({ x: 69, y0: 460, fin: 555, maxW: 540 - 69, size: 9.85, lh: 11.7 }),
+  areaTop: 229.6 + 14,          // interior del cuadro con margen
+  areaBottom: 229.6 + 343.2 - 14,
+  separacion: 26,               // de la última línea de la Conclusión a la primera del Comentario
+  sizeMax: 14,                  // letra de la Conclusión cuando es corta
+  interlineado: 12.95 / 11.5,
 };
 const FIRMANTE = { maxW: 290, alto: 78, min: 7 };
 // Alto máximo de una nota: debe caber en una hoja nueva
@@ -314,8 +319,28 @@ function medidaConclusionFinal(data, F) {
   const corr = String(data.correlacion || '').trim();
   const runsC = runsComentario(corr, F);
   const nC = corr ? contarLineas(runsC, b.size, b.maxW) : 0;
+
+  // Acomodo dinámico: la letra más grande (hasta 14 pt) con la que todo quepa, y el bloque centrado
+  const c = CONC_FINAL;
+  const alto = c.areaBottom - c.areaTop;
+  const medir = (s) => {
+    const lh = s * c.interlineado;
+    const n = ps.reduce((t, r) => t + contarLineas(r, s, a.maxW), 0);
+    const tramo = (n - 1) * lh + (corr ? c.separacion + (nC - 1) * b.lh : 0); // de la 1.ª a la última línea base
+    const visual = 0.72 * s + tramo + 0.22 * (corr ? b.size : s);            // con mayúsculas arriba y descendentes abajo
+    return { s, lh, n, visual };
+  };
+  let m = medir(a.size);
+  for (let s = c.sizeMax; s > a.size; s -= 0.5) {
+    const prueba = medir(s);
+    if (prueba.visual <= alto) { m = prueba; break; }
+  }
+  const yA = c.areaTop + Math.max(0, (alto - m.visual) / 2) + 0.72 * m.s;
+  const yC = yA + (m.n - 1) * m.lh + c.separacion;
+
   return {
     ps, corr, runsC,
+    sizeA: m.s, lhA: m.lh, yA, yC,
     excesoConclusiones: Math.max(nA - a.maxLineas, excesoAnchoParrafos(ps, a.size, a.maxW)),
     excesoCorrelacion: corr ? Math.max(nC - b.maxLineas, excesoAncho(runsC, b.size, b.maxW)) : 0,
   };
@@ -347,7 +372,8 @@ function lineasDescripcion(id, b, F) {
   return { lineas, exceso: Math.max(lineas.length - DESC_MAX_LINEAS, excesoAncho(runs, 8, DESC_MAX_W)) };
 }
 
-const filaConTexto = (f) => String(f?.nombre || '').trim() || String(f?.hallazgo || '').trim();
+// Renglón que va al PDF: el que tiene nombre (los que solo traen el hallazgo por defecto se ignoran)
+const filaConTexto = (f) => !!String(f?.nombre || '').trim();
 
 // Para contar renglones mientras se escribe: un Enter al final ya cuenta como renglón nuevo
 // (el PDF ignora los espacios finales, pero en el formulario el renglón ya existe)
@@ -717,7 +743,7 @@ export async function buildEnmgPdf(data, loadAsset) {
   const incluidos = orden.filter((id) => {
     const b = bloques[id];
     if (!b || b.incluir === false) return false;
-    return (b.filas || []).some((f) => String(f.nombre || '').trim() || String(f.hallazgo || '').trim());
+    return (b.filas || []).some(filaConTexto);
   });
   const seccionesTituladas = new Set();
 
@@ -793,9 +819,9 @@ export async function buildEnmgPdf(data, loadAsset) {
   dibujarImg(await plantilla('caja'), 42.1, 229.6, 524.9, 343.2);
   {
     const { conclusion: a, comentario: b } = CONC_FINAL;
-    const { ps, corr, runsC } = medidaConclusionFinal(data, F);
-    dibujarConclusion(ps, a.x, a.y0, a.maxW, a.size, a.lh);
-    if (corr) dibujarParrafo(runsC, b.x, b.y0, b.maxW, b.size, b.lh);
+    const { ps, corr, runsC, sizeA, lhA, yA, yC } = medidaConclusionFinal(data, F);
+    dibujarConclusion(ps, a.x, yA, a.maxW, sizeA, lhA);
+    if (corr) dibujarParrafo(runsC, b.x, yC, b.maxW, b.size, b.lh);
   }
 
   // Firma, datos del médico que realiza el estudio y logo

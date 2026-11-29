@@ -10,6 +10,7 @@ import { useSession } from "next-auth/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SuggestInput, SuggestTextarea } from "../../../Monitoreo/components/SuggestField";
 import LinkUploaderModal from "../../../components/LinkUploaderModal";
+import { guardarReportePendiente, useReportePrevio } from "@/lib/reportePendiente";
 import { buildEnmgPdf, nombreArchivoEnmg, RECURSOS_ENMG, DESCRIPCION_ESTANDAR, tituloConclusion, crearRevisorEnmg } from "./pdfENMG.mjs";
 // Fuentes (/fonts del frontend) e imágenes del formato (backend, laminasImg/ENMGImg) para el PDF.
 // Se guardan en memoria: una vez descargadas, generar el PDF ya no depende del servidor.
@@ -135,6 +136,29 @@ const reducirImagen = async (file, maxLado = 600) => {
   return reducida.length < original.length ? reducida : original;
 };
 
+/* Accesos a los esquemas anatómicos (tarjetas del menú de Reportes), con su logo */
+function AccesosEsquemas({ onIr }) {
+  const accesos = [
+    { id: "sistema-nervioso", img: "/mEDX_128_SNP.svg", texto: "Sistema Nervioso Periférico", fondo: "bg-orange-500" },
+    { id: "vias-neurologicas", img: "/mEDX_128_VN.svg", texto: "Vías Neurológicas", fondo: "bg-[#5F5F5F]" },
+  ];
+  return (
+    <div>
+      <p className="text-slate-400 text-xs font-medium mb-2">Agregar esquema anatómico</p>
+      <div className="grid grid-cols-2 gap-3">
+        {accesos.map((a) => (
+          <button key={a.id} type="button" onClick={() => onIr(a.id)} title={`Ir a ${a.texto}`}
+            className={`${a.fondo} rounded-xl p-3 flex flex-col items-center gap-2 hover:opacity-90 hover:ring-2 hover:ring-white/40 transition`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={a.img} alt="" className="h-14 w-auto object-contain" />
+            <span className="text-white text-xs font-semibold leading-tight">{a.texto}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* Selector de imagen (firma / logo) con vista previa */
 function SelectorImagen({ label, valor, onChange, ayuda, alto = "h-20", maxLado = 600 }) {
   const ref = useRef(null);
@@ -245,7 +269,66 @@ const FIRMA_KEY = "@formulario_enmg_firma";
 
 let _uid = 0;
 const uid = () => `r${Date.now().toString(36)}${(_uid++).toString(36)}`;
+/* ─── Hallazgo por defecto (textos "normales" de las plantillas EMG en Word) ───
+ * Cada renglón trae el hallazgo normal según su bloque y su nombre. Mientras el
+ * usuario no lo edite, el texto sigue al nombre (p. ej. al escribir "REPOSO");
+ * en cuanto lo edita, se queda con su texto. */
+const NORMAL = {
+  sensitiva: "Respuesta bilateral con potenciales neurosensoriales de características normales.",
+  motora: "Respuesta bilateral con potenciales musculares compuestos de características normales y velocidad de neuroconducción intersegmentaria conservada.",
+  motoraCorto: "Respuesta bilateral con potenciales musculares compuestos de características normales.",
+  facial: "Respuesta bilateral con latencias preservadas y potenciales musculares compuestos de amplitud simétrica.",
+  rama: "Sin déficit axonal interlado.",
+  ondaF: "Respuesta bilateral con latencias simétricas dentro de parámetros y adecuada persistencia de motoneuronas en asta anterior medular.",
+  reflejoH: "Respuesta bilateral con latencias simétricas dentro de parámetros y ratio H/M conservado.",
+  simpatica: "Respuesta bilateral.",
+  parpadeo: "Estimulo eléctrico submáximo a N. Supraorbitario unilateral alterno con registro bilateral simultaneo en orbicular de los ojos, encontrando:",
+  r1: "Respuesta ipsilateral.",
+  r2: "Respuesta ipsi y contralateral.",
+  reposo: "Silencio eléctrico.",
+  actividad: "Unidades motoras de características normales. Patrón de interferencia completo.",
+  ecoNervio: "Se identifica estructura neural a nivel de",
+  ecoEstructura: "Se identifica estructura correspondiente a",
+};
+const sinAcentos = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().trim();
+export const hallazgoPorDefecto = (bloqueId, nombre) => {
+  const n = sinAcentos(nombre);
+  switch (bloqueId) {
+    case "sensitiva":
+      return NORMAL.sensitiva;
+    case "motora":
+      if (/^RAMA\b/.test(n)) return NORMAL.rama;
+      if (/FACIAL/.test(n)) return NORMAL.facial;
+      if (/AXILAR|FEMORAL/.test(n)) return NORMAL.motoraCorto;
+      return NORMAL.motora;
+    case "especiales":
+      if (/ONDA\s*F/.test(n)) return NORMAL.ondaF;
+      if (/REFLEJO\s*H/.test(n)) return NORMAL.reflejoH;
+      if (/SIMPATICA/.test(n)) return NORMAL.simpatica;
+      if (/PARPADEO/.test(n)) return NORMAL.parpadeo;
+      if (/^R1\b/.test(n)) return NORMAL.r1;
+      if (/^R2\b/.test(n)) return NORMAL.r2;
+      return "";
+    case "miografia":
+      if (/REPOSO/.test(n)) return NORMAL.reposo;
+      if (/ACTIVIDAD/.test(n)) return NORMAL.actividad;
+      return "";
+    case "ecografia":
+      if (/NERVIO/.test(n)) return NORMAL.ecoNervio;
+      if (/MUSCULO|TEJIDO/.test(n)) return NORMAL.ecoEstructura;
+      return "";
+    default:
+      return "";
+  }
+};
+// El hallazgo no se ha editado: vacío o igual al texto por defecto de su nombre
+const hallazgoSinEditar = (bloqueId, f) => !String(f.hallazgo || "").trim() || f.hallazgo === hallazgoPorDefecto(bloqueId, f.nombre);
+// Renglón que el usuario no ha llenado (sin nombre y con el hallazgo por defecto): se ignora
+export const filaVacia = (bloqueId, f) => !String(f.nombre || "").trim() && hallazgoSinEditar(bloqueId, f);
+
 const fila = (nombre = "", hallazgo = "", sinPrefijo = false) => ({ id: uid(), nombre, hallazgo, sinPrefijo });
+// Renglón nuevo de un bloque, con su hallazgo normal ya escrito
+const filaNueva = (bloqueId) => fila("", hallazgoPorDefecto(bloqueId, ""));
 const linea = (texto = "") => ({ id: uid(), texto });
 // Sesiones guardadas antes guardaban los renglones como strings simples
 const normalizarLineas = (arr) =>
@@ -272,11 +355,11 @@ const formVacio = () => ({
   correlacion: "", // "Comentario adicional" (en el PDF va solo el texto)
   tituloConclusion: "", // vacío = "ENMG de {región}"
   bloques: {
-    sensitiva: { incluir: true, filas: [fila()], nota: "" },
-    motora: { incluir: true, filas: [fila()], nota: "" },
-    especiales: { incluir: true, filas: [fila()], nota: "" },
-    miografia: { incluir: true, filas: [fila()], nota: "" },
-    ecografia: { incluir: false, filas: [fila()], nota: "" },
+    sensitiva: { incluir: true, filas: [filaNueva("sensitiva")], nota: "" },
+    motora: { incluir: true, filas: [filaNueva("motora")], nota: "" },
+    especiales: { incluir: true, filas: [filaNueva("especiales")], nota: "" },
+    miografia: { incluir: true, filas: [filaNueva("miografia")], nota: "" },
+    ecografia: { incluir: false, filas: [filaNueva("ecografia")], nota: "" },
   },
 });
 
@@ -533,9 +616,20 @@ function ContadorRenglones({ info }) {
 
 function BloqueHallazgos({ id, bloque, onChange, opcional, abierto = true, onAbrir, onToggle, renglones = {} }) {
   const cfg = BLOQUES[id];
-  const setFila = (fid, patch) => onChange({ ...bloque, filas: bloque.filas.map((f) => (f.id === fid ? { ...f, ...patch } : f)) });
+  const setFila = (fid, patch) => onChange({
+    ...bloque,
+    filas: bloque.filas.map((f) => {
+      if (f.id !== fid) return f;
+      const nueva = { ...f, ...patch };
+      // Si cambia el nombre y el hallazgo no se ha editado, el hallazgo sigue al nombre
+      if ("nombre" in patch && !("hallazgo" in patch) && hallazgoSinEditar(id, f)) {
+        nueva.hallazgo = hallazgoPorDefecto(id, nueva.nombre);
+      }
+      return nueva;
+    }),
+  });
   const delFila = (fid) => onChange({ ...bloque, filas: bloque.filas.filter((f) => f.id !== fid) });
-  const agregar = () => onChange({ ...bloque, filas: [...bloque.filas, fila()] });
+  const agregar = () => onChange({ ...bloque, filas: [...bloque.filas, filaNueva(id)] });
   const apagado = opcional && !bloque.incluir;
   const acordeon = typeof onToggle === "function";
   const descripcion = typeof bloque.descripcion === "string" ? bloque.descripcion : DESCRIPCION_ESTANDAR[id];
@@ -716,6 +810,9 @@ export default function ReportFace() {
   const [generando, setGenerando] = useState(false);
   const [linkPdf, setLinkPdf] = useState(null);   // { blob, nombre }
   const [listo, setListo] = useState(null);       // { nombre, url } — PDF recién descargado
+  const [avisoNeuro, setAvisoNeuro] = useState(null); // secciones de Neurografía incluidas pero sin nervios
+  // Esquema anatómico generado antes (se envía en el mismo link que este ENMG)
+  const previoEsquema = useReportePrevio("esquema");
   // Acordeón de Neurografía: apartado abierto ("sensitiva" | "motora" | "especiales")
   const [neuroAbierto, setNeuroAbierto] = useState("sensitiva");
 
@@ -873,16 +970,17 @@ export default function ReportFace() {
 
   const limpiar = () => {
     reiniciarFormulario();
-    showMsg("info", "Formulario limpiado.");
+    showMsg("info", "Se limpio formulario.");
   };
 
   // ── Validación por paso ──
   const filasCompletas = (id) => form.bloques[id].filas.some((f) => f.nombre.trim() && f.hallazgo.trim());
-  const filasIncompletas = (id) => form.bloques[id].filas.some((f) => !!f.nombre.trim() !== !!f.hallazgo.trim());
+  // Renglones a medias (los que el usuario no tocó —sin nombre y con el texto por defecto— se ignoran)
+  const filasIncompletas = (id) => form.bloques[id].filas.some((f) => !filaVacia(id, f) && (!f.nombre.trim() || !f.hallazgo.trim()));
 
   const validar = (p) => {
     if (p === 0) {
-      if (!form.region.trim() || !form.nombrePaciente.trim() || !form.edad.trim() || !form.fecha.trim()) {
+      if (!form.region.trim() || !form.nombrePaciente.trim() || !form.fecha.trim()) {
         showMsg("error", "Por favor complete los campos requeridos antes de continuar.");
         return false;
       }
@@ -897,10 +995,9 @@ export default function ReportFace() {
         showMsg("error", "Incluya al menos un apartado de Neurografía.");
         return false;
       }
-      const faltante = incluidos.find((id) => !filasCompletas(id));
-      if (faltante) {
-        setNeuroAbierto(faltante);
-        showMsg("error", `Agregue al menos un ${BLOQUES[faltante].item} con su hallazgo en “${BLOQUES[faltante].titulo}”, o desmarque “Incluir en el reporte”.`);
+      if (!incluidos.some(filasCompletas)) {
+        setNeuroAbierto(incluidos[0]);
+        showMsg("error", "Agregue al menos un nervio o prueba con su hallazgo en Neurografía.");
         return false;
       }
       const incompleto = incluidos.find(filasIncompletas);
@@ -909,9 +1006,16 @@ export default function ReportFace() {
         showMsg("error", `Hay renglones sin nombre o sin hallazgo en “${BLOQUES[incompleto].titulo}”.`);
         return false;
       }
+      // Secciones incluidas pero sin nervios: se pide desactivarlas (con un botón para hacerlo)
+      const vacias = incluidos.filter((id) => !filasCompletas(id));
+      if (vacias.length) {
+        setAvisoNeuro(vacias);
+        return false;
+      }
     }
-    if ((p === 3 || p === 4)) {
-      const id = p === 3 ? "miografia" : "ecografia";
+    // Miografía: se puede avanzar aunque no se haya llenado (sin renglones no aparece en el PDF)
+    if (p === 4) {
+      const id = "ecografia";
       if (form.bloques[id].incluir && !filasCompletas(id)) {
         showMsg("error", "Complete al menos un apartado, o desmarque “Incluir en el reporte”.");
         return false;
@@ -988,16 +1092,23 @@ export default function ReportFace() {
   const descargarPdf = async () => {
     setShowGenerar(false);
     try {
+      const paciente = form.nombrePaciente;
       const { blob, nombre } = await generarPdf();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = nombre;
       a.click();
-      // El reporte ya quedó generado: el formulario se vacía y se muestra "¡Reporte listo!"
-      // (con Abrir / Agregar esquema anatómico / Nuevo reporte). La URL se libera al cerrarla.
+      // El reporte ya quedó generado: el formulario se vacía.
       reiniciarFormulario();
-      setListo({ nombre, url });
+      // Si hay un esquema anatómico generado antes, se abre el Link con los dos reportes;
+      // si no, "¡Reporte listo!" (Abrir / esquemas / Nuevo reporte). La URL se libera al cerrarla.
+      if (await previoEsquema.buscar()) {
+        URL.revokeObjectURL(url);
+        setLinkPdf({ blob, nombre, paciente });
+      } else {
+        setListo({ nombre, url, blob, paciente });
+      }
     } catch (e) {
       showMsg("error", `Error generando PDF: ${e.message}`);
     }
@@ -1006,17 +1117,44 @@ export default function ReportFace() {
   const generarLink = async () => {
     setShowGenerar(false);
     try {
+      await previoEsquema.buscar(); // si hay un esquema generado antes, va en el mismo link
       // Se guarda el paciente con el PDF: el formulario se reinicia al cerrar la ventana del link
       setLinkPdf({ ...(await generarPdf()), paciente: form.nombrePaciente });
     } catch (e) {
       showMsg("error", `Error generando PDF: ${e.message}`);
     }
   };
-  // Ir al menú de Reportes (esquemas anatómicos). Guarda el avance antes de salir
-  // (el guardado normal espera 600 ms) para que al regresar el ENMG siga igual.
-  const irAEsquemaAnatomico = () => {
+
+  // Ir a un esquema anatómico (tarjeta del menú de Reportes) llevando el PDF del ENMG:
+  // se guarda por un rato para que, al generar el esquema, se abra el Link con los dos.
+  // Si aún no se ha generado (desde "Generar Informe"), se genera aquí sin descargarlo.
+  // destino: "sistema-nervioso" | "vias-neurologicas"
+  const irAEsquemaAnatomico = async (destino) => {
+    let rep = listo?.blob ? { blob: listo.blob, nombre: listo.nombre, paciente: listo.paciente } : null;
+    if (!rep) {
+      try {
+        const g = await generarPdf();
+        rep = { blob: g.blob, nombre: g.nombre, paciente: formRef.current.nombrePaciente };
+      } catch (e) {
+        showMsg("error", `Error generando PDF: ${e.message}`);
+        return;
+      }
+    }
+    await guardarReportePendiente("enmg", rep);
+    // El avance del formulario queda guardado (el guardado normal espera 600 ms)
     try { localStorage.setItem(SESSION_KEY, JSON.stringify({ form: formRef.current, paso })); } catch {}
-    window.location.assign("/Reporte");
+    window.location.assign(`/Reporte#${destino}`);
+  };
+
+  // Aviso de Neurografía: desactiva las secciones sin nervios y continúa a Miografía
+  const desactivarYContinuar = () => {
+    const vacias = avisoNeuro || [];
+    cambiarForm((f) => ({
+      ...f,
+      bloques: Object.fromEntries(Object.entries(f.bloques).map(([id, b]) => [id, vacias.includes(id) ? { ...b, incluir: false } : b])),
+    }));
+    setAvisoNeuro(null);
+    irA(3);
   };
 
   // Ventana "¡Reporte listo!" después de descargar el PDF
@@ -1048,14 +1186,23 @@ export default function ReportFace() {
       {/* Mensaje */}
       <AnimatePresence>
         {mensaje && (
+          // Aviso con la paleta de la app (tarjeta oscura + acento naranja); el tipo se distingue por el ícono
           <motion.div
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className={`mb-4 px-4 py-3 rounded-xl text-sm ${
-              mensaje.tipo === "error" ? "bg-red-900/50 text-red-300 border border-red-700" :
-              mensaje.tipo === "ok" ? "bg-green-900/50 text-green-300 border border-green-700" :
-              "bg-blue-900/50 text-blue-300 border border-blue-700"
+            role={mensaje.tipo === "error" ? "alert" : "status"}
+            className={`mb-4 flex items-center gap-3 bg-[#141414] border rounded-xl px-3 py-2.5 ${
+              mensaje.tipo === "error" ? "border-orange-500/60" : "border-[#2a2a2a]"
             }`}
-          >{mensaje.texto}</motion.div>
+          >
+            <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${
+              mensaje.tipo === "error" ? "bg-orange-500 text-white" : "bg-orange-500/20 text-orange-400"
+            }`}>
+              {mensaje.tipo === "error" ? "!" : mensaje.tipo === "ok" ? "✓" : "i"}
+            </span>
+            <p className={`text-sm flex-1 ${mensaje.tipo === "error" ? "text-white" : "text-slate-300"}`}>{mensaje.texto}</p>
+            <button type="button" onClick={() => setMensaje(null)} title="Cerrar"
+              className="text-slate-500 hover:text-white text-sm leading-none px-1 transition-colors">✕</button>
+          </motion.div>
         )}
       </AnimatePresence>
 
@@ -1084,7 +1231,7 @@ export default function ReportFace() {
                 <Campo label="Región / extremidades" value={form.region} onChange={setField("region")} required suggestKey="enmg.region" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Campo label="Nombre del Paciente" value={form.nombrePaciente} onChange={setField("nombrePaciente")} required />
-                  <Campo label="Edad" value={form.edad} onChange={(v) => setField("edad")(v.replace(/[^\d]/g, "").slice(0, 3))} placeholder="Años" required />
+                  <Campo label="Edad" value={form.edad} onChange={(v) => setField("edad")(v.replace(/[^\d]/g, "").slice(0, 3))} placeholder="Años" />
                   <Campo label="Fecha (DD/MM/AAAA)" value={form.fecha} onChange={setField("fecha")} placeholder="DD/MM/AAAA" required />
                   <Campo label="Médico tratante" value={form.medico} onChange={setField("medico")} suggestKey="enmg.medico" />
                 </div>
@@ -1217,7 +1364,7 @@ export default function ReportFace() {
       {/* Generar Informe: Link / PDF */}
       {showGenerar && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#111] border border-white/10 rounded-2xl w-full max-w-xs p-6 shadow-2xl">
+          <div className="bg-[#111] border border-white/10 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
             <h3 className="text-white font-semibold text-base text-center mb-6">Generar Informe</h3>
             <div className="flex flex-col gap-3">
               <button onClick={generarLink}
@@ -1228,12 +1375,9 @@ export default function ReportFace() {
                 className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
                 ⬇ PDF
               </button>
-              {/* Ir al menú de Reportes (esquema anatómico) para hacer el otro reporte.
+              {/* Ir a un esquema anatómico para hacer el otro reporte.
                   El avance del ENMG queda guardado: al regresar sigue donde se quedó. */}
-              <button onClick={irAEsquemaAnatomico}
-                className="w-full border border-white/15 text-slate-200 hover:border-orange-500 hover:text-orange-400 font-semibold py-3 rounded-xl text-sm transition-colors">
-                Agregar esquema anatómico
-              </button>
+              <AccesosEsquemas onIr={irAEsquemaAnatomico} />
               <button onClick={() => setShowGenerar(false)}
                 className="w-full border border-white/10 text-slate-400 hover:text-white py-2.5 rounded-xl text-sm transition-colors">
                 Cancelar
@@ -1252,6 +1396,37 @@ export default function ReportFace() {
         </div>
       )}
 
+      {/* Neurografía: secciones incluidas sin nervios */}
+      {avisoNeuro && (
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+          <div className="bg-[#111] border-2 border-orange-500 rounded-2xl w-full max-w-sm p-6 shadow-2xl text-center relative">
+            <button onClick={() => setAvisoNeuro(null)} title="Cerrar" className="absolute top-3 right-4 text-white text-xl font-bold leading-none">✕</button>
+            <p className="text-orange-400 font-bold text-xl mb-1">Secciones sin nervios</p>
+            <p className="text-slate-400 text-xs mb-4">Estas secciones están incluidas pero no tienen nervios capturados.</p>
+            <div className="flex flex-col gap-2 mb-4 text-left">
+              {avisoNeuro.map((id) => (
+                <div key={id} className="flex items-center gap-3 bg-[#141414] border border-[#2a2a2a] rounded-xl px-3 py-2.5">
+                  <span className="w-1.5 h-7 rounded-full shrink-0" style={{ background: BLOQUES[id].color }} />
+                  <span className="text-white text-sm font-semibold flex-1 leading-tight">{BLOQUES[id].titulo}</span>
+                  <span className="text-slate-500 text-xs shrink-0">Sin nervios</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-slate-400 text-xs mb-5">Para continuar, desactive “Incluir en el reporte” en esas secciones.</p>
+            <div className="flex flex-col gap-3">
+              <button onClick={desactivarYContinuar}
+                className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                Desactivar y continuar
+              </button>
+              <button onClick={() => { setNeuroAbierto(avisoNeuro[0]); setAvisoNeuro(null); }}
+                className="w-full border border-white/10 text-slate-400 hover:text-white py-2.5 rounded-xl text-sm transition-colors">
+                Volver a llenarlas
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ¡Reporte listo! — igual que en los esquemas anatómicos */}
       {listo && (
         <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
@@ -1265,10 +1440,7 @@ export default function ReportFace() {
                 className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
                 Abrir
               </button>
-              <button onClick={irAEsquemaAnatomico}
-                className="w-full border border-white/15 text-slate-200 hover:border-orange-500 hover:text-orange-400 font-semibold py-3 rounded-xl text-sm transition-colors">
-                Agregar esquema anatómico
-              </button>
+              <AccesosEsquemas onIr={irAEsquemaAnatomico} />
               <button onClick={cerrarListo}
                 className="w-full border border-white/10 text-slate-400 hover:text-white py-2.5 rounded-xl text-sm transition-colors">
                 Nuevo reporte ENMG
@@ -1285,6 +1457,9 @@ export default function ReportFace() {
           nombrePaciente={linkPdf.paciente}
           session={session}
           onClose={cerrarLink}
+          archivosPrevios={previoEsquema.archivosPrevios}
+          onLinkCreado={previoEsquema.descartar}
+          onQuitarPrevio={previoEsquema.descartar}
           studyKey="ENMG"
           defaultTitle={linkPdf.paciente ? `Electroneuromiografía – ${linkPdf.paciente}` : "Electroneuromiografía"}
           fallbackTitle={`Electroneuromiografía – ${linkPdf.paciente || "Paciente"}`}

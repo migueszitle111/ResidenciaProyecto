@@ -456,7 +456,7 @@ export default function Perfil() {
   return (
     <div className="Conteiner">
       {/*Menú 1 */}
-      <div className="relative lg:w-2/3 bg-orange-500 md:p-10 flex flex-col mx-auto m-5 rounded-tr-3xl rounded-bl-3xl p-5">
+      <div id="sistema-nervioso" className="scroll-mt-6 relative lg:w-2/3 bg-orange-500 md:p-10 flex flex-col mx-auto m-5 rounded-tr-3xl rounded-bl-3xl p-5">
         {/* Reporte genérico a redactar (ENMG): separado de los reportes por lámina */}
         <a
           href="./Reporte/Tipos/ENMG"
@@ -533,7 +533,7 @@ export default function Perfil() {
       </div>
 
       {/*Menú 2 */}
-      <div className="lg:w-2/3 bg-[#5F5F5F] md:p-10 flex flex-col mx-auto m-5 rounded-tr-3xl rounded-bl-3xl p-5">
+      <div id="vias-neurologicas" className="scroll-mt-6 lg:w-2/3 bg-[#5F5F5F] md:p-10 flex flex-col mx-auto m-5 rounded-tr-3xl rounded-bl-3xl p-5">
         <div className="flex flex-wrap">
           <div className="Description w-full md:w-1/2">
             <h2 className="title text-3xl font-semibold text-white mb-4">

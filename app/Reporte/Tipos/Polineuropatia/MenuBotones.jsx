@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import LinkUploaderModal from '../../../components/LinkUploaderModal';
+import { guardarReportePendiente, useReportePrevio } from '@/lib/reportePendiente';
 import './Style.css';
 
 const STUDY_KEY    = 'Polineuropatia';
@@ -71,7 +72,7 @@ function ProgressModal({ progress, onClose }) {
   );
 }
 
-function SuccessModal({ filename, pdfUrl, onAbrir, onLink, onClose }) {
+function SuccessModal({ filename, pdfUrl, onAbrir, onLink, onClose, onEnmg }) {
   return (
     <div className="fixed inset-0 bg-black/70 z-[99999] flex items-center justify-center p-4">
       <div className="bg-[#111] border-2 border-orange-500 rounded-2xl w-full max-w-sm p-6 shadow-2xl text-center relative">
@@ -90,7 +91,7 @@ function SuccessModal({ filename, pdfUrl, onAbrir, onLink, onClose }) {
           </button>
         </div>
         {/* Ir al reporte ENMG (redactar) para hacer el otro reporte del mismo estudio */}
-        <button type="button" onClick={() => window.location.assign('/Reporte/Tipos/ENMG')}
+        <button type="button" onClick={onEnmg}
           className="w-full mt-3 border-2 border-white/15 text-slate-200 font-bold py-3 rounded-full text-sm hover:border-orange-500 hover:text-orange-400 transition-colors">
           Agregar reporte de Electroneuromiografía
         </button>
@@ -160,6 +161,8 @@ const PDF_LAM_H = 620;
 
 export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [], figuras = [], laminaSize = { w: 690, h: 620 }, listaVisual = [], imgLista = null, comentarioLista = '', onBack: _onBack, onReset, isOpen = false, onClose: notifyClose }) {
   const { data: session } = useSession();
+  // ENMG generado antes (se envía en el mismo link que este esquema)
+  const previoEnmg = useReportePrevio('enmg');
 
   const [showPlantillaModal, setShowPlantillaModal] = useState(false);
   const [progress, setProgress]         = useState(0);
@@ -233,7 +236,8 @@ export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [],
       setPdfBlob(blob);
       setPdfUrl(url);
       setFilename(`${nombre}.pdf`);
-      setShowSuccess(true);
+      // Si hay un ENMG generado antes, se abre el Link con los dos reportes
+      if (await previoEnmg.buscar()) setShowLinkUploader(true); else setShowSuccess(true);
     } catch (e) {
       alert('Error al exportar PDF: ' + e.message);
       setProcessing(false);
@@ -241,6 +245,11 @@ export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [],
   };
 
   const handleAbrirPdf = () => { if (pdfUrl) window.open(pdfUrl, '_blank'); };
+  // Lleva este esquema al ENMG: se guarda por un rato y, al generar el ENMG, se envían juntos en un link
+  const irAEnmg = async () => {
+    if (pdfBlob) await guardarReportePendiente('esquema', { blob: pdfBlob, nombre: filename, paciente: nombrePaciente });
+    window.location.assign('/Reporte/Tipos/ENMG');
+  };
   const handleOpenLinkUploader = () => { setShowSuccess(false); setShowLinkUploader(true); };
   const closeSuccess = () => { setShowSuccess(false); if (pdfUrl) { window.URL.revokeObjectURL(pdfUrl); setPdfUrl(''); } setPdfBlob(null); onReset?.(); };
   const closeLinkUploader = () => { setShowLinkUploader(false); onReset?.(); };
@@ -249,9 +258,12 @@ export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [],
     <>
       {showPlantillaModal && <PlantillaModal onSelect={handlePlantillaSelect} onClose={() => setShowPlantillaModal(false)} />}
       {processing && <ProgressModal progress={progress} />}
-      {showSuccess && <SuccessModal filename={filename} pdfUrl={pdfUrl} onAbrir={handleAbrirPdf} onLink={handleOpenLinkUploader} onClose={closeSuccess} />}
+      {showSuccess && <SuccessModal filename={filename} pdfUrl={pdfUrl} onAbrir={handleAbrirPdf} onLink={handleOpenLinkUploader} onClose={closeSuccess} onEnmg={irAEnmg} />}
       {showLinkUploader && (
         <LinkUploaderModal
+          archivosPrevios={previoEnmg.archivosPrevios}
+          onLinkCreado={previoEnmg.descartar}
+          onQuitarPrevio={previoEnmg.descartar}
           pdfBlob={pdfBlob}
           pdfFilename={filename}
           nombrePaciente={nombrePaciente}

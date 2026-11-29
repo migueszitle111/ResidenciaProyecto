@@ -1,5 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 const DEFAULT_BUCKET = 'report-packages';
 const SHARE_BASE     = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.medxproapp.com';
@@ -51,17 +52,21 @@ async function mergeFilesToPdf(files) {
   return new Blob([pdfBytes], { type: 'application/pdf' });
 }
 
-function FileRowUI({ file, onRemove, index, total, showOrder, onMoveUp, onMoveDown }) {
+function FileRowUI({ file, onRemove, index, total, showOrder, onMoveUp, onMoveDown, aviso }) {
   const pct = Math.round((file.progress ?? 0) * 100);
   const isDone = file.status === 'done';
   const isError = file.status === 'error';
   const isUploading = file.status === 'uploading';
   const isImg = file.type?.startsWith('image/');
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
   const canUp = showOrder && typeof index === 'number' && index > 0;
   const canDown = showOrder && typeof index === 'number' && typeof total === 'number' && index < total - 1;
+  const estado = isDone ? 'Completado' : isError ? 'Error' : isUploading ? `Subiendo ${pct}%` : 'Pendiente';
+  const tamano = file.size ? (file.size > 1048576 ? `${(file.size/1048576).toFixed(1)} MB` : `${Math.round(file.size/1024)} KB`) : '—';
 
   return (
-    <div className="flex items-center gap-3 bg-[#141414] border border-[#2a2a2a] rounded-xl p-2 mb-2">
+    <div className={`bg-[#141414] border rounded-xl p-2 mb-2 ${file.previo ? 'border-orange-500/40' : 'border-[#2a2a2a]'}`}>
+    <div className="flex items-center gap-3">
       {showOrder && (
         <div className="flex flex-col items-center gap-1 shrink-0">
           <button
@@ -78,14 +83,16 @@ function FileRowUI({ file, onRemove, index, total, showOrder, onMoveUp, onMoveDo
         </div>
       )}
       <div className="w-14 h-10 rounded-lg overflow-hidden bg-[#222] border border-[#333] flex items-center justify-center shrink-0">
-        {isImg && file.thumbUrl ? <img src={file.thumbUrl} alt="" className="w-full h-full object-cover" /> : <span className="text-[10px] text-[#999]">FILE</span>}
+        {isImg && file.thumbUrl
+          ? <img src={file.thumbUrl} alt="" className="w-full h-full object-cover" />
+          : <span className={`text-[10px] font-bold ${isPdf ? 'text-orange-400' : 'text-[#999]'}`}>{isPdf ? 'PDF' : 'FILE'}</span>}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-white text-sm font-bold truncate">{file.name}</p>
-        <p className="text-[#aaa] text-xs mt-0.5">
-          {file.size ? (file.size > 1048576 ? `${(file.size/1048576).toFixed(1)} MB` : `${Math.round(file.size/1024)} KB`) : '—'}
-          {' · '}
-          {isDone ? 'Completado' : isError ? 'Error' : isUploading ? `Subiendo ${pct}%` : 'Pendiente'}
+        <p className="text-[#aaa] text-xs mt-0.5 truncate">
+          {file.previo
+            ? <>Generado antes{file.paciente ? ` · ${file.paciente}` : ''} · {estado}</>
+            : <>{tamano} · {estado}</>}
         </p>
         <div className="w-full bg-white/10 rounded-full h-1.5 mt-1">
           <div className="bg-orange-500 h-1.5 rounded-full transition-all" style={{ width: `${pct}%` }} />
@@ -93,6 +100,14 @@ function FileRowUI({ file, onRemove, index, total, showOrder, onMoveUp, onMoveDo
       </div>
       {onRemove && (
         <button onClick={onRemove} className="text-xs text-white border border-[#333] bg-[#1a1a1a] px-2.5 py-1.5 rounded-lg shrink-0">Quitar</button>
+      )}
+    </div>
+      {/* Aviso dentro de la fila (p. ej. reporte previo de otro paciente) */}
+      {aviso && (
+        <div className="flex items-start gap-2 mt-2 pt-2 border-t border-[#2a2a2a] px-1">
+          <span className="w-4 h-4 rounded-full bg-orange-500/20 text-orange-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-px">!</span>
+          <p className="text-[11px] leading-snug text-[#ccc]">{aviso}</p>
+        </div>
       )}
     </div>
   );
@@ -112,20 +127,52 @@ export default function LinkUploaderModal({
   useSlugFallback = false,
   useOverlayLoader = false,
   bucket = DEFAULT_BUCKET,
+  // Reportes generados antes que se envían en el mismo link (p. ej. ENMG + esquema anatómico):
+  // [{ nombre, blob, paciente }]. Opcional; sin ellos el modal se comporta igual que siempre.
+  archivosPrevios = [],
+  onLinkCreado,     // se llama cuando el link quedó creado
+  onQuitarPrevio,   // se llama si el usuario quita de la lista un reporte previo
 }) {
-  const [files, setFiles]           = useState([]);
+  const [files, setFiles]           = useState(() => archivosPrevios.map((p, i) => ({
+    id: `__previo_${i}__`, name: p.nombre, file: new File([p.blob], p.nombre, { type: 'application/pdf' }),
+    type: 'application/pdf', size: p.blob?.size, thumbUrl: null, progress: 0, status: 'pending',
+    previo: true, paciente: p.paciente || '',
+  })));
   const [title, setTitle]           = useState(defaultTitle);
+  const [montado, setMontado]       = useState(false); // el portal necesita document (solo en el navegador)
+  useEffect(() => { setMontado(true); }, []);
   const [message, setMessage]       = useState('');
   const [expiry, setExpiry]         = useState('15d');
-  const [justReport, setJustReport] = useState(initialJustReport);
+  const [justReport, setJustReport] = useState(archivosPrevios.length ? false : initialJustReport);
+  // Aviso si un reporte previo es de otro paciente (comparación sin acentos ni mayúsculas)
+  const normalizar = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const previosOtroPaciente = archivosPrevios.filter((p) => p.paciente && nombrePaciente && normalizar(p.paciente) !== normalizar(nombrePaciente));
   const [generating, setGenerating] = useState(false);
   const [uploadPct, setUploadPct]   = useState(0);
   const [link, setLink]             = useState(null);
   const [mergeIntoOne, setMergeIntoOne] = useState(false);
   const fileInputRef = useRef(null);
 
+  // El PDF del diagnóstico también se puede quitar (y volver a agregar)
+  const [incluirDiagnostico, setIncluirDiagnostico] = useState(true);
   const userFiles = files.filter(f => f.id !== '__auto_report__');
   const atLimit = userFiles.length >= MAX_FILES;
+  const piezas = (incluirDiagnostico ? 1 : 0) + userFiles.length; // archivos que se enviarían
+
+  const quitarDiagnostico = () => {
+    setIncluirDiagnostico(false);
+    setJustReport(false);
+    setFiles(prev => prev.filter(f => f.id !== '__auto_report__'));
+  };
+  const agregarDiagnostico = () => {
+    setIncluirDiagnostico(true);
+    if (mergeIntoOne) {
+      setFiles(prev => prev.some(f => f.id === '__auto_report__') ? prev : [{
+        id: '__auto_report__', name: pdfFilename, type: 'application/pdf', size: pdfBlob?.size,
+        thumbUrl: null, progress: 0, status: 'pending', blob: pdfBlob, isAuto: true,
+      }, ...prev]);
+    }
+  };
 
   const pickFiles = () => fileInputRef.current?.click();
 
@@ -144,7 +191,11 @@ export default function LinkUploaderModal({
     });
   };
 
-  const removeFile = (id) => setFiles(prev => prev.filter(f => f.id !== id));
+  const removeFile = (id) => {
+    if (id === '__auto_report__') return quitarDiagnostico();
+    if (files.find(f => f.id === id)?.previo) onQuitarPrevio?.();
+    setFiles(prev => prev.filter(f => f.id !== id));
+  };
 
   const moveFile = (index, direction) => {
     setFiles(prev => {
@@ -169,9 +220,9 @@ export default function LinkUploaderModal({
 
   // El PDF de diagnóstico auto siempre es mergeable (es PDF). Solo validamos los del usuario.
   const allUserMergeable = userFiles.length === 0 || userFiles.every(isMergeableFile);
-  // Merge posible cuando hay al menos 1 archivo del usuario (auto + 1 = 2 items para unir)
-  const canMerge = allUserMergeable && userFiles.length >= 1;
-  const showMergeToggle = userFiles.length >= 1 && allUserMergeable;
+  // Merge posible cuando hay al menos 2 archivos para unir (diagnóstico, si sigue incluido, + los del usuario)
+  const canMerge = allUserMergeable && piezas >= 2;
+  const showMergeToggle = userFiles.length >= 1 && allUserMergeable && piezas >= 2; // con 1 solo archivo no hay nada que unir
   const effectiveMerge = mergeIntoOne && canMerge && !justReport;
 
   const toggleMerge = () => {
@@ -179,9 +230,9 @@ export default function LinkUploaderModal({
     const nextActive = !mergeIntoOne;
     setMergeIntoOne(nextActive);
     if (nextActive) {
-      // Al activar merge: incluir diagnóstico como primera fila reordenable
+      // Al activar merge: incluir diagnóstico como primera fila reordenable (si no se quitó)
       setFiles(prev => {
-        if (prev.some(f => f.id === '__auto_report__')) return prev;
+        if (!incluirDiagnostico || prev.some(f => f.id === '__auto_report__')) return prev;
         const autoRow = {
           id: '__auto_report__',
           name: pdfFilename,
@@ -262,20 +313,24 @@ export default function LinkUploaderModal({
         const userFilesList = files.filter(f => f.id !== '__auto_report__');
         setFiles(() => {
           const auto = { id: '__auto_report__', name: pdfFilename, type: 'application/pdf', size: pdfBlob?.size, progress: 0.1, status: 'uploading', thumbUrl: null };
-          return justReport ? [auto] : [auto, ...userFilesList.map(f => ({ ...f, status: 'pending', progress: 0.1 }))];
+          const resto = userFilesList.map(f => ({ ...f, status: 'pending', progress: 0.1 }));
+          if (!incluirDiagnostico) return resto; // el diagnóstico se quitó: solo los demás archivos
+          return justReport ? [auto] : [auto, ...resto];
         });
         setUploadPct(20);
 
-        const pdfForm = new FormData();
-        pdfForm.append('file', pdfBlob, pdfFilename);
-        pdfForm.append('folder', folder);
-        pdfForm.append('bucket', bucket);
-        const pdfUp = await fetch('/api/share/upload', { method: 'POST', body: pdfForm });
-        if (!pdfUp.ok) throw new Error('Error al subir PDF');
-        const pdfData = await pdfUp.json();
-        if (!pdfData.ok) throw new Error(pdfData.error || 'Error subiendo PDF');
-        updateProgress('__auto_report__', 1);
-        uploadedFiles.push({ name: pdfData.name, mime_type: pdfData.mime_type, size_bytes: pdfData.size_bytes, storage_path: pdfData.path });
+        if (incluirDiagnostico) {
+          const pdfForm = new FormData();
+          pdfForm.append('file', pdfBlob, pdfFilename);
+          pdfForm.append('folder', folder);
+          pdfForm.append('bucket', bucket);
+          const pdfUp = await fetch('/api/share/upload', { method: 'POST', body: pdfForm });
+          if (!pdfUp.ok) throw new Error('Error al subir PDF');
+          const pdfData = await pdfUp.json();
+          if (!pdfData.ok) throw new Error(pdfData.error || 'Error subiendo PDF');
+          updateProgress('__auto_report__', 1);
+          uploadedFiles.push({ name: pdfData.name, mime_type: pdfData.mime_type, size_bytes: pdfData.size_bytes, storage_path: pdfData.path });
+        }
         setUploadPct(50);
 
         if (!justReport) {
@@ -304,6 +359,7 @@ export default function LinkUploaderModal({
       setUploadPct(100);
       const fallback = useSlugFallback ? `${SHARE_BASE}/s/${slug || linkId}` : `${SHARE_BASE}/s/${linkId}`;
       setLink(completeData.url || fallback);
+      onLinkCreado?.();
     } catch (e) {
       alert('Error al generar link: ' + e.message);
     } finally {
@@ -311,12 +367,16 @@ export default function LinkUploaderModal({
     }
   };
 
-  const canGenerate = !generating && (
+  const canGenerate = !generating && piezas >= 1 && (
     requireUserFileWhenNotJustReport ? (justReport || userFiles.length > 0) : true
   );
 
-  return (
-    <div className="fixed inset-0 bg-black/80 z-[99999] flex items-center justify-center p-4 overflow-y-auto">
+  // Se dibuja en <body> (portal): así queda encima de todo aunque el reporte que la abre esté
+  // dentro de un contenedor con su propia capa (antes el encabezado de la página tapaba la ✕).
+  const vista = (
+    // items-start + my-auto (en la tarjeta): se centra cuando cabe y, si es más alta que la
+    // pantalla, se puede desplazar hasta arriba (con items-center la parte superior y la ✕ quedaban fuera de alcance)
+    <div className="fixed inset-0 bg-black/80 z-[99999] flex items-start justify-center p-4 overflow-y-auto">
       <div className="bg-[#111] border border-[#333] rounded-2xl w-full max-w-sm shadow-2xl relative my-auto">
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-[#222]">
           <div>
@@ -326,7 +386,9 @@ export default function LinkUploaderModal({
           <button onClick={onClose} className="text-white text-2xl font-bold leading-none ml-3">✕</button>
         </div>
         <div className="px-5 py-4 space-y-4">
-          <button onClick={() => setJustReport(v => !v)} className="w-full flex items-center gap-3 bg-[#141414] border border-[#2a2a2a] px-4 py-2.5 rounded-full">
+          <button onClick={() => setJustReport(v => !v)} disabled={!incluirDiagnostico}
+            title={!incluirDiagnostico ? 'Quitaste el PDF del diagnóstico' : undefined}
+            className={`w-full flex items-center gap-3 bg-[#141414] border border-[#2a2a2a] px-4 py-2.5 rounded-full ${!incluirDiagnostico ? 'opacity-40 cursor-not-allowed' : ''}`}>
             <span className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-xs font-bold transition-colors ${justReport ? 'bg-orange-500 border-orange-500 text-white' : 'border-[#666]'}`}>{justReport ? '✓' : ''}</span>
             <span className="text-white text-sm font-semibold">Enviar sólo el PDF del diagnóstico</span>
           </button>
@@ -346,8 +408,15 @@ export default function LinkUploaderModal({
           <div className="border-t border-[#222] pt-4">
             <p className="text-white font-bold text-sm mb-3 text-center">Archivos a subir</p>
 
-            {!effectiveMerge && (
-              <div className="flex items-center gap-3 bg-[#141414] border border-[#2a2a2a] rounded-xl p-2 mb-2 opacity-70">
+            {/* Reportes generados antes que van en este mismo link (cada uno se marca en su fila) */}
+            {files.some(f => f.previo) && (
+              <p className="text-[#999] text-[11px] text-center -mt-1 mb-3">
+                Se agregó el reporte que generaste antes. Puedes quitarlo si no corresponde.
+              </p>
+            )}
+
+            {!effectiveMerge && incluirDiagnostico && (
+              <div className="flex items-center gap-3 bg-[#141414] border border-[#2a2a2a] rounded-xl p-2 mb-2">
                 <div className="w-14 h-10 rounded-lg bg-[#222] border border-[#333] flex items-center justify-center shrink-0">
                   <span className="text-[10px] text-orange-400 font-bold">PDF</span>
                 </div>
@@ -355,6 +424,22 @@ export default function LinkUploaderModal({
                   <p className="text-white text-sm font-bold truncate">{pdfFilename}</p>
                   <p className="text-[#aaa] text-xs mt-0.5">PDF del diagnóstico · Auto</p>
                 </div>
+                {!generating && (
+                  <button onClick={quitarDiagnostico} className="text-xs text-white border border-[#333] bg-[#1a1a1a] px-2.5 py-1.5 rounded-lg shrink-0">Quitar</button>
+                )}
+              </div>
+            )}
+            {!incluirDiagnostico && !generating && (
+              // El diagnóstico se quitó: se puede volver a agregar
+              <div className="flex items-center gap-3 border border-dashed border-[#333] rounded-xl p-2 mb-2">
+                <div className="w-14 h-10 rounded-lg bg-[#181818] border border-[#2a2a2a] flex items-center justify-center shrink-0">
+                  <span className="text-[10px] text-[#666] font-bold">PDF</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[#888] text-sm font-bold truncate line-through">{pdfFilename}</p>
+                  <p className="text-[#777] text-xs mt-0.5">No se enviará el PDF del diagnóstico</p>
+                </div>
+                <button onClick={agregarDiagnostico} className="text-xs text-orange-400 border border-orange-500/40 bg-[#1a1a1a] px-2.5 py-1.5 rounded-lg shrink-0 hover:bg-orange-500/10">Volver a agregar</button>
               </div>
             )}
 
@@ -393,7 +478,10 @@ export default function LinkUploaderModal({
                     showOrder={effectiveMerge && !generating}
                     onMoveUp={() => moveFile(idx, -1)}
                     onMoveDown={() => moveFile(idx, 1)}
-                    onRemove={!generating && !f.isAuto ? () => removeFile(f.id) : null}
+                    onRemove={!generating ? () => removeFile(f.id) : null}
+                    aviso={f.previo && previosOtroPaciente.some(p => p.nombre === f.name)
+                      ? `Es de otro paciente (${f.paciente}). Este link es de ${nombrePaciente}.`
+                      : null}
                   />
                 ))
               : <p className="text-[#bbb] text-xs text-center py-1">{justReport ? 'Se enviará únicamente el PDF.' : 'Sin archivos adicionales'}</p>
@@ -469,4 +557,5 @@ export default function LinkUploaderModal({
       </div>
     </div>
   );
+  return montado ? createPortal(vista, document.body) : null;
 }

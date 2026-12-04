@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ExportBar from './MenuBotones';
 import './Style.css';
+import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
 
 /* ─── Galería de tablas ───────────────────────────────────────────────────── */
 const TABLAS_URL = 'https://backendmedxpro-tef2.onrender.com/pdfEducacion/Tablas';
@@ -1419,6 +1420,8 @@ export default function ReportFaceRadiculopatia() {
 
   /* ── VisualNew shell state ── */
   const [nombrePaciente, setNombrePaciente] = useState('');
+  // Si se viene del ENMG, el nombre del paciente se rellena con el del ENMG generado
+  usePacienteDeReportePrevio('enmg', setNombrePaciente);
   const [activeTab, setActiveTab] = useState('reporte');
   const [imgLista, setImgLista] = useState(null);
   const [comentarioLista, setComentarioLista] = useState('');

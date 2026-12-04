@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import ExportBar from './MenuBotones';
 import './Style.css';
+import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
 
 const TABLAS_URL = 'https://backendmedxpro-tef2.onrender.com/pdfEducacion/Tablas';
 const TABLAS = [
@@ -533,6 +534,8 @@ export default function ReportFace() {
 
   /* ── Nombre paciente ── */
   const [nombrePaciente, setNombrePaciente] = useState('');
+  // Si se viene del ENMG, el nombre del paciente se rellena con el del ENMG generado
+  usePacienteDeReportePrevio('enmg', setNombrePaciente);
 
   /* ── Tab footer ── */
   const [activeTab, setActiveTab] = useState('reporte');

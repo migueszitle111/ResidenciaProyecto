@@ -10,7 +10,7 @@ import { useSession } from "next-auth/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SuggestInput, SuggestTextarea } from "../../../Monitoreo/components/SuggestField";
 import LinkUploaderModal from "../../../components/LinkUploaderModal";
-import { guardarReportePendiente, useReportePrevio } from "@/lib/reportePendiente";
+import { guardarReportePendiente, leerReportePendiente, useReportePrevio } from "@/lib/reportePendiente";
 import { buildEnmgPdf, nombreArchivoEnmg, RECURSOS_ENMG, DESCRIPCION_ESTANDAR, tituloConclusion, crearRevisorEnmg } from "./pdfENMG.mjs";
 // Fuentes (/fonts del frontend) e imágenes del formato (backend, laminasImg/ENMGImg) para el PDF.
 // Se guardan en memoria: una vez descargadas, generar el PDF ya no depende del servidor.
@@ -840,6 +840,19 @@ export default function ReportFace() {
     } catch {}
     setHydrated(true);
   }, []);
+
+  // Si se viene de un esquema anatómico, el nombre del paciente se rellena con el del esquema
+  // generado (solo si el campo está vacío), para que el ENMG y el link salgan con el paciente.
+  useEffect(() => {
+    if (!hydrated) return;
+    leerReportePendiente("esquema").then((p) => {
+      const paciente = String(p?.paciente || "").trim();
+      if (!paciente || String(formRef.current?.nombrePaciente || "").trim()) return;
+      const siguiente = { ...formRef.current, nombrePaciente: paciente };
+      formRef.current = siguiente;
+      setForm(siguiente);
+    });
+  }, [hydrated]);
 
   // ── Datos del médico que firma, firma, logo e íconos de sección: se guardan POR USUARIO
   // (clave con su correo) y se recuerdan entre reportes. Se cargan cuando se conoce la sesión.

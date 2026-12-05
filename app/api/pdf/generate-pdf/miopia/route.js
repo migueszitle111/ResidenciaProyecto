@@ -288,12 +288,15 @@ async function buildPage1(pdfDoc, {
     .split('\n\n').map(p => p.trim()).filter(Boolean);
   let textY = TITLE_Y - 14;
 
+  // Justificado; la última línea de cada párrafo (o antes de un salto) queda a la izquierda
   for (const para of paragraphs) {
-    const lines = wrapText(para, fontRegular, FONT_SZ, DIAG_W);
-    for (const line of lines) {
-      if (textY < TEXT_FLOOR) break;
-      page.drawText(line, { x: DIAG_X, y: textY, font: fontRegular, size: FONT_SZ, color: BLACK });
-      textY -= LINE_H;
+    for (const renglon of para.split('\n')) {
+      const lines = wrapText(renglon.trim(), fontRegular, FONT_SZ, DIAG_W);
+      lines.forEach((line, i) => {
+        if (textY < TEXT_FLOOR) return;
+        justifyLine(page, line, i === lines.length - 1, DIAG_X, textY, fontRegular, FONT_SZ, DIAG_W, BLACK);
+        textY -= LINE_H;
+      });
     }
     textY -= 4;
   }

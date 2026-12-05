@@ -83,7 +83,7 @@ const BLOQUES_PDF = {
 };
 
 const FILA = { x: 41.4, w: 525, h: 104.5, paso: 113.55, textoX: 94, textoDer: 555, size: 12, lh: 14 };
-const NOTA = { x: 42.9, w: 522.8, h: 103.5, gap: 17.8, textoX: 68, textoDer: 548, off: 52.5, size: 10, lh: 12 };
+const NOTA = { x: 42.9, w: 522.8, h: 103.5, gap: 17.8, textoX: 68, textoDer: 548, margen: 28, size: 10, lh: 12 };
 const LIMITE_INFERIOR = 742; // y máxima para cajas antes de saltar de página
 
 const MESES = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
@@ -404,8 +404,10 @@ function medidaNota(nota, F) {
   ];
   const maxW = NOTA.textoDer - NOTA.textoX;
   const n = contarLineas(runs, NOTA.size, maxW);
-  const alto = Math.max(NOTA.h, NOTA.off + (n - 1) * NOTA.lh + 30);
-  return { runs, alto, exceso: Math.max(alto - ALTO_MAX_NOTA, excesoAncho(runs, NOTA.size, maxW)) };
+  // Como en los nervios: el texto se centra en su cuadro según los renglones que lleve
+  const alto = Math.max(NOTA.h, (n - 1) * NOTA.lh + 2 * NOTA.margen);
+  const offTexto = alto / 2 - ((n - 1) * NOTA.lh) / 2 + (0.7 * NOTA.size) / 2;
+  return { runs, alto, offTexto, exceso: Math.max(alto - ALTO_MAX_NOTA, excesoAncho(runs, NOTA.size, maxW)) };
 }
 
 const ETIQUETA_MEDICO = 'Médico tratante ';
@@ -796,14 +798,14 @@ export async function buildEnmgPdf(data, loadAsset) {
 
     const nota = String(b.nota || '').trim();
     if (nota) {
-      const { runs, alto } = medidaNota(nota, F);
+      const { runs, alto, offTexto } = medidaNota(nota, F);
       let top = y - (FILA.paso - FILA.h) + NOTA.gap;
       if (top + alto > limite) {
         encabezadoPagina(false);
         top = 130.3;
       }
       dibujarImg(imgNota, NOTA.x, top, NOTA.w, alto);
-      dibujarParrafo(runs, NOTA.textoX, top + NOTA.off, NOTA.textoDer - NOTA.textoX, NOTA.size, NOTA.lh, { justificar: false });
+      dibujarParrafo(runs, NOTA.textoX, top + offTexto, NOTA.textoDer - NOTA.textoX, NOTA.size, NOTA.lh, { justificar: false });
     }
   }
 

@@ -3,8 +3,21 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import ExportBar from './MenuBotones';
+import TranslateButton from '../../../components/ReportTemplate/TranslateButton';
+import { useLanguage } from '@/src/context/LanguageContext';
+import { t, tr, trSection, joinConY as joinConYi18n } from '@/lib/i18n/translate';
+import { ui } from '@/lib/i18n/ui';
+import { getReportStrings } from '@/lib/i18n/reportStrings';
 import './Style.css';
 import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
+
+/* ─── i18n ───────────────────────────────────────────────────────────────────
+ * El español sigue siendo la identidad interna (`op.n`, `value`, llaves de
+ * overlays, nombres de paso): NO se traduce. Solo se traduce lo que se
+ * muestra (botones, títulos, texto del reporte, Lista).
+ * Ver PLAN_TRADUCCION_REPORTES_WEB.md.
+ */
+const STR = getReportStrings('plexopatia');
 
 /* ─── Galería de tablas ─────────────────────────────────────────────────── */
 const TABLAS_URL = 'https://backendmedxpro-tef2.onrender.com/pdfEducacion/Tablas';
@@ -58,6 +71,7 @@ const TABLAS = [
 ];
 
 function GaleriaTablas({ onSelect, onClose }) {
+  const { lang } = useLanguage();
   const [busqueda, setBusqueda] = useState('');
   const [previewUrl, setPreviewUrl] = useState(null);
   const filtradas = TABLAS.filter(t => t.id.toLowerCase().includes(busqueda.toLowerCase()));
@@ -66,23 +80,23 @@ function GaleriaTablas({ onSelect, onClose }) {
       <div style={{ position:'fixed', inset:0, zIndex:10100, background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
         <div style={{ background:'#2a2a2a', borderRadius:14, width:'100%', maxWidth:480, maxHeight:'85vh', display:'flex', flexDirection:'column', border:'1px solid rgba(255,255,255,0.1)', overflow:'hidden' }}>
           <div style={{ padding:'18px 20px 12px', borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
-            <h3 style={{ color:'#fff', fontSize:17, fontWeight:700, margin:'0 0 12px', textAlign:'center' }}>Selecciona una imagen:</h3>
-            <input type="text" value={busqueda} onChange={e=>setBusqueda(e.target.value)} placeholder="Buscar imagen..." autoFocus
+            <h3 style={{ color:'#fff', fontSize:17, fontWeight:700, margin:'0 0 12px', textAlign:'center' }}>{t(ui.seleccionaImagen, lang)}</h3>
+            <input type="text" value={busqueda} onChange={e=>setBusqueda(e.target.value)} placeholder={t(ui.buscarImagen, lang)} autoFocus
               style={{ width:'100%', boxSizing:'border-box', background:'#444', border:'none', borderRadius:8, padding:'10px 14px', color:'#fff', fontSize:14, outline:'none' }} />
           </div>
           <div style={{ flex:1, overflowY:'auto' }}>
             {filtradas.length === 0
-              ? <p style={{ color:'rgba(255,255,255,0.4)', fontStyle:'italic', padding:20, textAlign:'center', margin:0 }}>Sin resultados.</p>
-              : filtradas.map((t,i) => (
+              ? <p style={{ color:'rgba(255,255,255,0.4)', fontStyle:'italic', padding:20, textAlign:'center', margin:0 }}>{t(ui.sinResultados, lang)}</p>
+              : filtradas.map((tabla,i) => (
                   <div key={i} style={{ display:'flex', alignItems:'center', borderBottom:'1px solid rgba(255,255,255,0.07)' }}
                     onMouseEnter={e=>e.currentTarget.style.background='rgba(249,115,22,0.12)'}
                     onMouseLeave={e=>e.currentTarget.style.background='transparent'}
                   >
-                    <button onClick={() => onSelect(`${TABLAS_URL}/${t.file}`)}
+                    <button onClick={() => onSelect(`${TABLAS_URL}/${tabla.file}`)}
                       style={{ flex:1, textAlign:'left', padding:'14px 20px', background:'transparent', border:'none', color:'#fff', fontSize:14, cursor:'pointer' }}
-                    >{t.id}</button>
-                    <button onClick={() => setPreviewUrl(`${TABLAS_URL}/${t.file}`)}
-                      title="Vista previa"
+                    >{tabla.id}</button>
+                    <button onClick={() => setPreviewUrl(`${TABLAS_URL}/${tabla.file}`)}
+                      title={t(ui.vistaPrevia, lang)}
                       style={{ flexShrink:0, marginRight:12, background:'transparent', border:'none', cursor:'pointer', padding:6, borderRadius:6, display:'flex', alignItems:'center', justifyContent:'center', color:'rgba(255,255,255,0.45)' }}
                       onMouseEnter={e=>{ e.stopPropagation(); e.currentTarget.style.color='#f97316'; }}
                       onMouseLeave={e=>{ e.stopPropagation(); e.currentTarget.style.color='rgba(255,255,255,0.45)'; }}
@@ -97,7 +111,7 @@ function GaleriaTablas({ onSelect, onClose }) {
             }
           </div>
           <div style={{ padding:'12px 20px', borderTop:'1px solid rgba(255,255,255,0.08)' }}>
-            <button onClick={onClose} style={{ width:'100%', padding:'11px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:15, cursor:'pointer' }}>Cerrar</button>
+            <button onClick={onClose} style={{ width:'100%', padding:'11px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:15, cursor:'pointer' }}>{t(ui.cerrar, lang)}</button>
           </div>
         </div>
       </div>
@@ -106,16 +120,16 @@ function GaleriaTablas({ onSelect, onClose }) {
         <div onClick={() => setPreviewUrl(null)}
           style={{ position:'fixed', inset:0, zIndex:10200, background:'rgba(0,0,0,0.88)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:20 }}>
           <div onClick={e=>e.stopPropagation()} style={{ position:'relative', maxWidth:'90vw', maxHeight:'85vh', display:'flex', flexDirection:'column', alignItems:'center', gap:14 }}>
-            <img src={previewUrl} alt="Vista previa"
+            <img src={previewUrl} alt={t(ui.vistaPrevia, lang)}
               style={{ maxWidth:'100%', maxHeight:'75vh', objectFit:'contain', borderRadius:10, boxShadow:'0 8px 40px rgba(0,0,0,0.7)', border:'1px solid rgba(255,255,255,0.12)' }} />
             <div style={{ display:'flex', gap:12 }}>
               <button onClick={() => setPreviewUrl(null)}
                 style={{ padding:'9px 24px', borderRadius:8, border:'1px solid rgba(255,255,255,0.2)', background:'rgba(255,255,255,0.08)', color:'#fff', fontSize:14, cursor:'pointer', fontWeight:600 }}>
-                Cerrar preview
+                {t(ui.cerrarPreview, lang)}
               </button>
               <button onClick={() => { onSelect(previewUrl); setPreviewUrl(null); }}
                 style={{ padding:'9px 24px', borderRadius:8, border:'none', background:'#f97316', color:'#fff', fontSize:14, cursor:'pointer', fontWeight:600 }}>
-                Seleccionar esta tabla
+                {t(ui.seleccionarTabla, lang)}
               </button>
             </div>
           </div>
@@ -127,6 +141,7 @@ function GaleriaTablas({ onSelect, onClose }) {
 
 /* ─── Crop modal ─────────────────────────────────────────────────────────── */
 function CropModal({ src, onConfirm, onClose }) {
+  const { lang } = useLanguage();
   const imgRef = useRef(null);
   const canvasRef = useRef(null);
   const overlayRef = useRef(null);
@@ -148,7 +163,7 @@ function CropModal({ src, onConfirm, onClose }) {
   };
   return (
     <div style={{ position:'fixed', inset:0, zIndex:10200, background:'rgba(0,0,0,0.9)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:16 }}>
-      <p style={{ color:'#fff', fontSize:13, marginBottom:10 }}>Arrastra para seleccionar el área a recortar</p>
+      <p style={{ color:'#fff', fontSize:13, marginBottom:10 }}>{t(ui.recorteInstrucciones, lang)}</p>
       <div ref={overlayRef} onMouseDown={onMouseDown} onMouseMove={onMouseMove} onMouseUp={onMouseUp}
         style={{ position:'relative', cursor:'crosshair', maxWidth:'90vw', maxHeight:'70vh', userSelect:'none' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -159,8 +174,8 @@ function CropModal({ src, onConfirm, onClose }) {
       </div>
       <canvas ref={canvasRef} style={{ display:'none' }} />
       <div style={{ display:'flex', gap:12, marginTop:16 }}>
-        <button onClick={applyCrop} style={{ padding:'9px 28px', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:14, cursor:'pointer' }}>Aplicar recorte</button>
-        <button onClick={onClose} style={{ padding:'9px 28px', borderRadius:10, border:'1px solid rgba(255,255,255,0.2)', background:'transparent', color:'#fff', fontSize:14, cursor:'pointer' }}>Cancelar</button>
+        <button onClick={applyCrop} style={{ padding:'9px 28px', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:14, cursor:'pointer' }}>{t(ui.aplicarRecorte, lang)}</button>
+        <button onClick={onClose} style={{ padding:'9px 28px', borderRadius:10, border:'1px solid rgba(255,255,255,0.2)', background:'transparent', color:'#fff', fontSize:14, cursor:'pointer' }}>{t(ui.cancelar, lang)}</button>
       </div>
     </div>
   );
@@ -235,6 +250,29 @@ function joinConY(arr) {
   return arr.slice(0, -1).join(', ') + conj + last;
 }
 
+/* ─── Texto de selección múltiple (raíces, divisiones, troncos, cordones) ────
+ * La selección se guarda en español (`multi: { kind, nombres }`) y el texto se
+ * arma al mostrar, porque en inglés cambia el orden:
+ *   "troncos superior y medio" → "superior and middle trunks".
+ * En español produce EXACTAMENTE el mismo texto que antes.
+ */
+const nombreEn = (x) => trSection(STR, 'nombres', x, 'en');
+// En cordones, "Medio" es el cordón medial (en troncos sí es "middle").
+const CORDON_EN = { Medio: 'medial' };
+
+function textoMulti(multi, lang) {
+  const { kind, nombres } = multi;
+  const uno = nombres.length === 1;
+  if (lang !== 'en') {
+    if (kind === 'tronco') return `${uno ? 'tronco' : 'troncos'} ${joinConY(nombres.map(x => x.toLowerCase()))}`;
+    if (kind === 'cordon') return `${uno ? 'cordón' : 'cordones'} ${joinConY(nombres.map(x => x.toLowerCase()))}`;
+    return joinConY(nombres);
+  }
+  if (kind === 'tronco') return `${joinConYi18n(nombres.map(x => nombreEn(x).toLowerCase()), 'en')} ${uno ? 'trunk' : 'trunks'}`;
+  if (kind === 'cordon') return `${joinConYi18n(nombres.map(x => (CORDON_EN[x] ?? nombreEn(x)).toLowerCase()), 'en')} ${uno ? 'cord' : 'cords'}`;
+  return joinConYi18n(nombres.map(nombreEn), 'en');
+}
+
 /* ─── Step UI helpers ────────────────────────────────────────────────────── */
 function StepTitle({ children }) {
   return <p className="text-orange-400 text-xs font-bold tracking-widest mb-3 mt-1 uppercase">{children}</p>;
@@ -260,6 +298,7 @@ function MultiBtn({ label, selected, onClick }) {
 }
 
 function NavRow({ onBack, onReset, onPdf }) {
+  const { lang } = useLanguage();
   const circleBase = {
     width: 44, height: 44, borderRadius: '50%',
     border: '1.5px solid #ff4500',
@@ -285,15 +324,15 @@ function NavRow({ onBack, onReset, onPdf }) {
         style={circleBase}
         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,69,0,0.15)'; showTip(e); }}
         onMouseLeave={e => { e.currentTarget.style.background = '#000'; hideTip(e); }}>
-        <img src="/I_Out_white.svg" alt="Regresar" style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
-        <span className="nav-tip" style={tooltipStyle}>Regresar</span>
+        <img src="/I_Out_white.svg" alt={t(ui.regresar, lang)} style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
+        <span className="nav-tip" style={tooltipStyle}>{t(ui.regresar, lang)}</span>
       </button>
       <button onClick={onReset}
         style={circleBase}
         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,69,0,0.15)'; showTip(e); }}
         onMouseLeave={e => { e.currentTarget.style.background = '#000'; hideTip(e); }}>
-        <img src="/I_Repeat_white.svg" alt="Refrescar" style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
-        <span className="nav-tip" style={tooltipStyle}>Refrescar</span>
+        <img src="/I_Repeat_white.svg" alt={t(ui.refrescar, lang)} style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
+        <span className="nav-tip" style={tooltipStyle}>{t(ui.refrescar, lang)}</span>
       </button>
       {onPdf && (
         <button onClick={onPdf}
@@ -301,7 +340,7 @@ function NavRow({ onBack, onReset, onPdf }) {
           onMouseEnter={e => { e.currentTarget.style.background = '#e05e00'; showTip(e); }}
           onMouseLeave={e => { e.currentTarget.style.background = '#FF6B00'; hideTip(e); }}>
           <span style={{ color: '#fff', fontSize: 13, fontWeight: 'bold', letterSpacing: 0.5 }}>PDF</span>
-          <span className="nav-tip" style={tooltipStyle}>Exportar PDF</span>
+          <span className="nav-tip" style={tooltipStyle}>{t(ui.exportarPdf, lang)}</span>
         </button>
       )}
     </div>
@@ -309,11 +348,12 @@ function NavRow({ onBack, onReset, onPdf }) {
 }
 
 function SiguienteBtn({ disabled, onClick }) {
+  const { lang } = useLanguage();
   return (
     <button onClick={onClick} disabled={disabled}
       className={`w-full mt-2 px-4 py-2.5 rounded-lg text-sm font-bold transition-all
         ${disabled ? 'bg-white/10 text-white/30 cursor-not-allowed' : 'bg-orange-500 hover:bg-orange-600 text-white'}`}>
-      Siguiente →
+      {t(ui.siguienteFlecha, lang)}
     </button>
   );
 }
@@ -352,6 +392,11 @@ const SIMBOLOS = [
 export default function ReportFace() {
   const { data: session } = useSession();
   const router = useRouter();
+  const { lang } = useLanguage();
+
+  // Solo DISPLAY: el valor en español sigue siendo la identidad interna.
+  const dT = (titulo) => trSection(STR, 'titulos', titulo, lang); // títulos de paso / Lista
+  const dN = (nombre) => trSection(STR, 'nombres', nombre, lang); // texto de botones
 
   /* ── State ── */
   const [step, setStep]           = useState('Plexo');
@@ -402,10 +447,11 @@ export default function ReportFace() {
     setConclusions(prev => prev.slice(0, -n)), []);
 
   // Reemplaza o agrega una conclusión con el value dado (para actualizar en tiempo real durante multi-select)
-  const upsertConclusion = useCallback((value, title, lista) =>
+  // `multi` (opcional): selección múltiple en español, ver textoMulti().
+  const upsertConclusion = useCallback((value, title, lista, multi) =>
     setConclusions(prev => {
       const idx = prev.findIndex(c => c.value === value);
-      const entry = { value, title, lista: lista ?? title };
+      const entry = { value, title, lista: lista ?? title, ...(multi ? { multi } : {}) };
       if (idx === -1) return [...prev, entry];
       const next = [...prev]; next[idx] = entry; return next;
     }), []);
@@ -432,10 +478,12 @@ export default function ReportFace() {
     setShowSimbolos(false);
   }, []);
 
-  /* ── Texto reporte ── */
+  /* ── Texto reporte ── (reactivo al idioma; es también lo que va al PDF) */
   const textoReporte = useMemo(() =>
-    limpiarTextoReporte(conclusions.map(c => c.title).join('')),
-    [conclusions]
+    limpiarTextoReporte(conclusions.map(c =>
+      c.multi ? ` ${textoMulti(c.multi, lang)}` : tr(STR, c.title, lang)
+    ).join('')),
+    [conclusions, lang]
   );
 
   // Sync editable text unless manually edited
@@ -459,27 +507,28 @@ export default function ReportFace() {
     };
     // Pasos sub-ubicación que se fusionan a la entrada Ubicación
     const SUB_UBIC = new Set(['Preganglionar_parcial','Postganglionar_total','Postganglionar_parcial']);
+    // `map` (español) decide la lógica de fusión; `mapUi` lleva lo que se muestra/exporta.
     const map = {};
+    const mapUi = {};
     const order = [];
+    const agregar = (label, v, vUi) => {
+      if (map[label] !== undefined) {
+        map[label] += ' ' + v;
+        mapUi[label] += ' ' + vUi;
+      } else {
+        map[label] = v;
+        mapUi[label] = vUi;
+        order.push(label);
+      }
+    };
     for (const c of conclusions) {
       if (!c.value) continue;
       const label = LABELS[c.value] || c.value;
       let v = (c.lista ?? c.title).trim().replace(/^[,;. ]+/, '');
       if (!v) continue;
-      if (SUB_UBIC.has(c.value)) {
-        // Fusiona con la entrada Ubicación base
-        if (map['Ubicación'] !== undefined) {
-          map['Ubicación'] += ' ' + v;
-        } else {
-          map['Ubicación'] = v;
-          order.push('Ubicación');
-        }
-      } else if (map[label] !== undefined) {
-        map[label] += ' ' + v;
-      } else {
-        map[label] = v;
-        order.push(label);
-      }
+      const vUi = c.multi ? textoMulti(c.multi, lang) : tr(STR, v, lang);
+      // Los sub-pasos de ubicación se fusionan con la entrada Ubicación base
+      agregar(SUB_UBIC.has(c.value) ? 'Ubicación' : label, v, vUi);
     }
     // Mirror mobile: append Divisiones/Tronco/Cordones value to Ubicación row
     // and remove them as standalone rows so they don't appear twice
@@ -488,11 +537,13 @@ export default function ReportFace() {
       const subKey = ['Tronco','Cordones','Divisiones'].find(k => map[k]);
       if (subKey) {
         map['Ubicación'] = map['Ubicación'].trimEnd() + ' ' + map[subKey];
+        mapUi['Ubicación'] = mapUi['Ubicación'].trimEnd() + ' ' + mapUi[subKey];
         fusionados.add(subKey);
       }
     }
-    return order.filter(k => !fusionados.has(k)).map(k => ({ k, v: map[k] }));
-  }, [conclusions]);
+    return order.filter(k => !fusionados.has(k)).map(k => ({ k: dT(k), v: mapUi[k] }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conclusions, lang]);
 
   /* ── Figura drag ── */
   const dragRef = useState(() => ({ active:null, startX:0, startY:0, origX:0, origY:0 }))[0];
@@ -547,13 +598,13 @@ export default function ReportFace() {
     // ── Plexo
     if (step === 'Plexo') return (
       <div>
-        <StepTitle>Plexo</StepTitle>
+        <StepTitle>{dT('Plexo')}</StepTitle>
         {[
           { n:'Cervical',   t:'Plexopatía cervical',   l:'Cervical'   },
           { n:'Braquial',   t:'Plexopatía braquial',   l:'Braquial'   },
           { n:'Lumbosacro', t:'Plexopatía lumbosacra', l:'Lumbosacro' },
         ].map(op => (
-          <CBtn key={op.n} label={op.n} onClick={() => {
+          <CBtn key={op.n} label={dN(op.n)} onClick={() => {
             setPlexoTipo(op.n); pushConclusion('Plexo', op.t, op.l); addOverlays([]);
             setStep('Lado');
           }} />
@@ -574,9 +625,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => { goBack1('Plexo'); setPlexoTipo(''); }} onReset={resetAll} />
-          <StepTitle>Lado</StepTitle>
+          <StepTitle>{dT('Lado')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => {
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => {
               setLadoKey(op.k); pushConclusion('Lado', op.t, op.n);
               addOverlays(expandBilateral(op.img));
               setStep(plexoTipo==='Cervical' ? 'Evolucion_C' : plexoTipo==='Braquial' ? 'Evolucion_B' : 'Evolucion_L');
@@ -590,9 +641,9 @@ export default function ReportFace() {
     if (step === 'Evolucion_C') return (
       <div>
         <NavRow onBack={() => { goBack1('Lado'); setLadoKey(''); }} onReset={resetAll} />
-        <StepTitle>Evolución</StepTitle>
+        <StepTitle>{dT('Evolución')}</StepTitle>
         {['Aguda','Subaguda','Crónica'].map(n => (
-          <CBtn key={n} label={n} onClick={() => { pushConclusion('Evolución', ` ${n.toLowerCase()}`, n); addOverlays([]); setStep('Tipos'); }} />
+          <CBtn key={n} label={dN(n)} onClick={() => { pushConclusion('Evolución', ` ${n.toLowerCase()}`, n); addOverlays([]); setStep('Tipos'); }} />
         ))}
       </div>
     );
@@ -601,9 +652,9 @@ export default function ReportFace() {
     if (step === 'Evolucion_B') return (
       <div>
         <NavRow onBack={() => { goBack1('Lado'); setLadoKey(''); }} onReset={resetAll} />
-        <StepTitle>Evolución</StepTitle>
+        <StepTitle>{dT('Evolución')}</StepTitle>
         {['Aguda','Subaguda','Crónica'].map(n => (
-          <CBtn key={n} label={n} onClick={() => { pushConclusion('Evolución', ` ${n.toLowerCase()}`, n); addOverlays([]); setStep('Ubicacion_B'); }} />
+          <CBtn key={n} label={dN(n)} onClick={() => { pushConclusion('Evolución', ` ${n.toLowerCase()}`, n); addOverlays([]); setStep('Ubicacion_B'); }} />
         ))}
       </div>
     );
@@ -612,9 +663,9 @@ export default function ReportFace() {
     if (step === 'Evolucion_L') return (
       <div>
         <NavRow onBack={() => { goBack1('Lado'); setLadoKey(''); }} onReset={resetAll} />
-        <StepTitle>Evolución</StepTitle>
+        <StepTitle>{dT('Evolución')}</StepTitle>
         {['Aguda','Subaguda','Crónica'].map(n => (
-          <CBtn key={n} label={n} onClick={() => { pushConclusion('Evolución', ` ${n.toLowerCase()}`, n); addOverlays([]); setStep('Ubicacion_L'); }} />
+          <CBtn key={n} label={dN(n)} onClick={() => { pushConclusion('Evolución', ` ${n.toLowerCase()}`, n); addOverlays([]); setStep('Ubicacion_L'); }} />
         ))}
       </div>
     );
@@ -638,9 +689,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1('Evolucion_B')} onReset={resetAll} />
-          <StepTitle>Ubicación</StepTitle>
+          <StepTitle>{dT('Ubicación')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => {
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => {
               pushConclusion('Ubicación', op.t, op.l); addOverlays(op.img ? expandGroup(op.img) : []); setStep(op.next);
             }} />
           ))}
@@ -662,7 +713,7 @@ export default function ReportFace() {
         setMultiSel(p => {
           const nuevo = p.includes(n) ? p.filter(x=>x!==n) : [...p,n];
           if (nuevo.length === 0) { removeConclusion('Preganglionar_parcial'); }
-          else { const sel = joinConY(nuevo); upsertConclusion('Preganglionar_parcial', ' '+sel, sel); }
+          else { const sel = joinConY(nuevo); upsertConclusion('Preganglionar_parcial', ' '+sel, sel, { kind:'lista', nombres: nuevo }); }
           // overlays en tiempo real
           const imgs = [...new Set(nuevo.map(x=>roots.find(r=>r.n===x)?.img).filter(Boolean))];
           setActiveOv(ov => { const sin = ov.filter(k => !roots.map(r=>r.img).includes(k)); return [...sin, ...imgs]; });
@@ -678,9 +729,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => { removeConclusion('Preganglionar_parcial'); setActiveOv(ov => ov.filter(k => !roots.map(r=>r.img).includes(k))); goBack1('Ubicacion_B'); setMultiSel([]); }} onReset={resetAll} />
-          <StepTitle>Preganglionar parcial</StepTitle>
-          <p className="text-white/40 text-xs mb-2">Selecciona uno o más</p>
-          {roots.map(r => <MultiBtn key={r.n} label={r.n} selected={multiSel.includes(r.n)} onClick={() => toggle(r.n)} />)}
+          <StepTitle>{dT('Preganglionar parcial')}</StepTitle>
+          <p className="text-white/40 text-xs mb-2">{t(ui.seleccionaUnoOMas, lang)}</p>
+          {roots.map(r => <MultiBtn key={r.n} label={dN(r.n)} selected={multiSel.includes(r.n)} onClick={() => toggle(r.n)} />)}
           <SiguienteBtn disabled={!multiSel.length} onClick={confirm} />
         </div>
       );
@@ -699,9 +750,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1('Ubicacion_B')} onReset={resetAll} />
-          <StepTitle>Postganglionar total</StepTitle>
+          <StepTitle>{dT('Postganglionar total')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => {
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => {
               pushConclusion('Postganglionar_total', op.t, op.l); addOverlays(GC[op.img]||[op.img]); setStep('Tipos');
             }} />
           ))}
@@ -721,9 +772,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1('Ubicacion_B')} onReset={resetAll} />
-          <StepTitle>Postganglionar parcial</StepTitle>
+          <StepTitle>{dT('Postganglionar parcial')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => {
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => {
               pushConclusion('Postganglionar_parcial', op.t); addOverlays(op.img?(GC[op.img]||[op.img]):[]); setStep(op.next);
             }} />
           ))}
@@ -746,7 +797,7 @@ export default function ReportFace() {
           else {
             const base = nuevo.length === 1 ? 'tronco' : 'troncos';
             const sel = joinConY(nuevo.map(x=>x.toLowerCase()));
-            upsertConclusion('Tronco', ` ${base} ${sel}`, `${base} ${sel}`);
+            upsertConclusion('Tronco', ` ${base} ${sel}`, `${base} ${sel}`, { kind:'tronco', nombres: nuevo });
           }
           const imgs = [...new Set(nuevo.map(x=>troncos.find(t=>t.n===x)?.img).filter(Boolean))];
           setActiveOv(ov => { const sin = ov.filter(k => !troncos.map(t=>t.img).includes(k)); return [...sin, ...imgs]; });
@@ -762,9 +813,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => { removeConclusion('Tronco'); setActiveOv(ov => ov.filter(k => !troncos.map(t=>t.img).includes(k))); goBack1('Postgang_parcial_B'); setMultiSel([]); }} onReset={resetAll} />
-          <StepTitle>Tronco</StepTitle>
-          <p className="text-white/40 text-xs mb-2">Selecciona uno o más</p>
-          {troncos.map(t => <MultiBtn key={t.n} label={t.n} selected={multiSel.includes(t.n)} onClick={() => toggle(t.n)} />)}
+          <StepTitle>{dT('Tronco')}</StepTitle>
+          <p className="text-white/40 text-xs mb-2">{t(ui.seleccionaUnoOMas, lang)}</p>
+          {troncos.map(t => <MultiBtn key={t.n} label={dN(t.n)} selected={multiSel.includes(t.n)} onClick={() => toggle(t.n)} />)}
           <SiguienteBtn disabled={!multiSel.length} onClick={confirm} />
         </div>
       );
@@ -785,7 +836,7 @@ export default function ReportFace() {
           else {
             const base = nuevo.length === 1 ? 'cordón' : 'cordones';
             const sel = joinConY(nuevo.map(x=>x.toLowerCase()));
-            upsertConclusion('Cordones', ` ${base} ${sel}`, `${base} ${sel}`);
+            upsertConclusion('Cordones', ` ${base} ${sel}`, `${base} ${sel}`, { kind:'cordon', nombres: nuevo });
           }
           const imgs = [...new Set(nuevo.map(x=>cordones.find(c=>c.n===x)?.img).filter(Boolean))];
           setActiveOv(ov => { const sin = ov.filter(k => !cordones.map(c=>c.img).includes(k)); return [...sin, ...imgs]; });
@@ -801,9 +852,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => { removeConclusion('Cordones'); setActiveOv(ov => ov.filter(k => !cordones.map(c=>c.img).includes(k))); goBack1('Postgang_parcial_B'); setMultiSel([]); }} onReset={resetAll} />
-          <StepTitle>Cordones</StepTitle>
-          <p className="text-white/40 text-xs mb-2">Selecciona uno o más</p>
-          {cordones.map(c => <MultiBtn key={c.n} label={c.n} selected={multiSel.includes(c.n)} onClick={() => toggle(c.n)} />)}
+          <StepTitle>{dT('Cordones')}</StepTitle>
+          <p className="text-white/40 text-xs mb-2">{t(ui.seleccionaUnoOMas, lang)}</p>
+          {cordones.map(c => <MultiBtn key={c.n} label={dN(c.n)} selected={multiSel.includes(c.n)} onClick={() => toggle(c.n)} />)}
           <SiguienteBtn disabled={!multiSel.length} onClick={confirm} />
         </div>
       );
@@ -822,9 +873,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1('Evolucion_L')} onReset={resetAll} />
-          <StepTitle>Ubicación</StepTitle>
+          <StepTitle>{dT('Ubicación')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => {
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => {
               pushConclusion('Ubicación', op.t, op.l); addOverlays(op.img?[op.img]:[]); setStep(op.next);
             }} />
           ))}
@@ -847,7 +898,7 @@ export default function ReportFace() {
         setMultiSel(p => {
           const nuevo = p.includes(n) ? p.filter(x=>x!==n) : [...p,n];
           if (nuevo.length === 0) { removeConclusion('Divisiones'); }
-          else { const sel = joinConY(nuevo); upsertConclusion('Divisiones', ' '+sel, sel); }
+          else { const sel = joinConY(nuevo); upsertConclusion('Divisiones', ' '+sel, sel, { kind:'lista', nombres: nuevo }); }
           const imgs = [...new Set(nuevo.map(x=>divs.find(d=>d.n===x)?.img).filter(Boolean))];
           setActiveOv(ov => { const sin = ov.filter(k => !divs.map(d=>d.img).includes(k)); return [...sin, ...imgs]; });
           return nuevo;
@@ -862,9 +913,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => { removeConclusion('Divisiones'); setActiveOv(ov => ov.filter(k => !divs.map(d=>d.img).includes(k))); goBack1('Ubicacion_L'); setMultiSel([]); }} onReset={resetAll} />
-          <StepTitle>Divisiones</StepTitle>
-          <p className="text-white/40 text-xs mb-2">Selecciona uno o más</p>
-          {divs.map(d2 => <MultiBtn key={d2.n} label={d2.n} selected={multiSel.includes(d2.n)} onClick={() => toggle(d2.n)} />)}
+          <StepTitle>{dT('Divisiones')}</StepTitle>
+          <p className="text-white/40 text-xs mb-2">{t(ui.seleccionaUnoOMas, lang)}</p>
+          {divs.map(d2 => <MultiBtn key={d2.n} label={dN(d2.n)} selected={multiSel.includes(d2.n)} onClick={() => toggle(d2.n)} />)}
           <SiguienteBtn disabled={!multiSel.length} onClick={confirm} />
         </div>
       );
@@ -885,9 +936,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1('Ubicacion_L')} onReset={resetAll} />
-          <StepTitle>Postganglionar parcial</StepTitle>
+          <StepTitle>{dT('Postganglionar parcial')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => {
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => {
               pushConclusion('Postganglionar_parcial', op.t, op.l); addOverlays(expand(op.img)); setStep('Tipos');
             }} />
           ))}
@@ -919,9 +970,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1(backStep())} onReset={resetAll} />
-          <StepTitle>Tipo</StepTitle>
+          <StepTitle>{dT('Tipo')}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => { pushConclusion('Tipo', op.t, op.l); addOverlays([]); setStep(op.next); }} />
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => { pushConclusion('Tipo', op.t, op.l); addOverlays([]); setStep(op.next); }} />
           ))}
         </div>
       );
@@ -940,9 +991,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1('Tipos')} onReset={resetAll} />
-          <StepTitle>{titulo}</StepTitle>
+          <StepTitle>{dT(titulo)}</StepTitle>
           {opts.map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => { pushConclusion('Axonal', op.t, op.l); addOverlays([]); setStep('Intensidad_axonal'); }} />
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => { pushConclusion('Axonal', op.t, op.l); addOverlays([]); setStep('Intensidad_axonal'); }} />
           ))}
         </div>
       );
@@ -954,9 +1005,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1(tipoAnt)} onReset={resetAll} />
-          <StepTitle>Intensidad</StepTitle>
+          <StepTitle>{dT('Intensidad')}</StepTitle>
           {['Leve','Moderada','Severa'].map(n => (
-            <CBtn key={n} label={n} onClick={() => { pushConclusion('Intensidad', ` intensidad ${n.toLowerCase()}.`, n); addOverlays([]); setStep('Reinervacion'); }} />
+            <CBtn key={n} label={dN(n)} onClick={() => { pushConclusion('Intensidad', ` intensidad ${n.toLowerCase()}.`, n); addOverlays([]); setStep('Reinervacion'); }} />
           ))}
         </div>
       );
@@ -966,9 +1017,9 @@ export default function ReportFace() {
     if (step === 'Reinervacion') return (
       <div>
         <NavRow onBack={() => goBack1('Intensidad_axonal')} onReset={resetAll} />
-        <StepTitle>Reinervación</StepTitle>
+        <StepTitle>{dT('Reinervación')}</StepTitle>
         {['Activa','Inactiva'].map(n => (
-          <CBtn key={n} label={n} onClick={() => { pushConclusion('Reinervación', `\n\nReinervación ${n.toLowerCase()}; `, n); addOverlays([]); setStep('Pronostico'); }} />
+          <CBtn key={n} label={dN(n)} onClick={() => { pushConclusion('Reinervación', `\n\nReinervación ${n.toLowerCase()}; `, n); addOverlays([]); setStep('Pronostico'); }} />
         ))}
       </div>
     );
@@ -977,13 +1028,13 @@ export default function ReportFace() {
     if (step === 'Desmielinizante') return (
       <div>
         <NavRow onBack={() => goBack1('Tipos')} onReset={resetAll} />
-        <StepTitle>Desmielinizante</StepTitle>
+        <StepTitle>{dT('Desmielinizante')}</StepTitle>
         {[
           { n:'Retardo en la conducción',          t:' por retardo en la conducción.',          l:' por retardo en la conducción'          },
           { n:'Bloqueo parcial en la conducción',  t:' por bloqueo parcial en la conducción.',  l:'por bloqueo parcial en la conducción'   },
           { n:'Bloqueo completo en la conducción', t:' por bloqueo completo en la conducción.', l:'por bloqueo completo en la conducción'  },
         ].map(op => (
-          <CBtn key={op.n} label={op.n} onClick={() => { pushConclusion('Desmielinizante', op.t, op.l); addOverlays([]); setStep('Pronostico'); }} />
+          <CBtn key={op.n} label={dN(op.n)} onClick={() => { pushConclusion('Desmielinizante', op.t, op.l); addOverlays([]); setStep('Pronostico'); }} />
         ))}
       </div>
     );
@@ -992,12 +1043,12 @@ export default function ReportFace() {
     if (step === 'Mixta') return (
       <div>
         <NavRow onBack={() => goBack1('Tipos')} onReset={resetAll} />
-        <StepTitle>Mixta</StepTitle>
+        <StepTitle>{dT('Mixta')}</StepTitle>
         {[
           { n:'Desmielinizante-Axonal', t:' de tipo mixta primariamente desmielinizante con perdida axonal secundaria,', l:'Desmielinizante con pérdida axonal secundaria' },
           { n:'Axonal-Desmielinizante', t:' de tipo mixta primariamente axonal con desmielinizacón secundaria,',         l:'Axonal con desmielinización secundaria'        },
         ].map(op => (
-          <CBtn key={op.n} label={op.n} onClick={() => { pushConclusion('Mixta', op.t, op.l); addOverlays([]); setStep('Intensidad_desm'); }} />
+          <CBtn key={op.n} label={dN(op.n)} onClick={() => { pushConclusion('Mixta', op.t, op.l); addOverlays([]); setStep('Intensidad_desm'); }} />
         ))}
       </div>
     );
@@ -1008,9 +1059,9 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1(backD)} onReset={resetAll} />
-          <StepTitle>Intensidad</StepTitle>
+          <StepTitle>{dT('Intensidad')}</StepTitle>
           {['Leve','Moderada','Severa'].map(n => (
-            <CBtn key={n} label={n} onClick={() => { pushConclusion('Intensidad', ` intensidad ${n.toLowerCase()}.`, n); addOverlays([]); setStep('Pronostico'); }} />
+            <CBtn key={n} label={dN(n)} onClick={() => { pushConclusion('Intensidad', ` intensidad ${n.toLowerCase()}.`, n); addOverlays([]); setStep('Pronostico'); }} />
           ))}
         </div>
       );
@@ -1023,14 +1074,14 @@ export default function ReportFace() {
       return (
         <div>
           <NavRow onBack={() => goBack1(backPron)} onReset={resetAll} />
-          <StepTitle>Pronóstico</StepTitle>
+          <StepTitle>{dT('Pronóstico')}</StepTitle>
           {[
             { n:'Recuperación completa',  t:' pronóstico de recuperación completa.',          l:'Recuperación completa'   },
             { n:'Recuperación parcial',   t:' pronóstico de recuperación parcial.',           l:'Recuperación parcial'    },
             { n:'Pobre no funcional',     t:' pronóstico de recuperación pobre no funcional.',l:'Pobre no funcional'      },
             { n:'Recuperación nulo',      t:' pronóstico de recuperación nulo.',              l:'Recuperación nulo'       },
           ].map(op => (
-            <CBtn key={op.n} label={op.n} onClick={() => { pushConclusion('Pronóstico', op.t, op.l); addOverlays([]); setStep('Final'); }} />
+            <CBtn key={op.n} label={dN(op.n)} onClick={() => { pushConclusion('Pronóstico', op.t, op.l); addOverlays([]); setStep('Final'); }} />
           ))}
         </div>
       );
@@ -1063,7 +1114,7 @@ export default function ReportFace() {
 
         {activeTab === 'reporte' && (
           <>
-            <StepTitle>Agrega figuras al reporte (imagen)</StepTitle>
+            <StepTitle>{t(ui.agregaFigurasImagen, lang)}</StepTitle>
             <div style={{ display:'flex', gap:10, marginBottom:16 }}>
               <label style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:0, padding:'14px 8px', borderRadius:10, cursor:'pointer', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.1)' }}>
                 <div style={{ width:52, height:52, borderRadius:'50%', border:'2px solid #f97316', display:'flex', alignItems:'center', justifyContent:'center' }}>
@@ -1078,13 +1129,13 @@ export default function ReportFace() {
                 <input type="file" accept="image/*" multiple style={{ display:'none' }} onChange={e => { Array.from(e.target.files||[]).forEach(f=>agregarFigura('square',URL.createObjectURL(f))); e.target.value=''; }} />
               </label>
             </div>
-            {figuras.length > 0 && <p style={{ color:'rgba(255,255,255,0.35)', fontSize:11, margin:'4px 0 8px', fontStyle:'italic' }}>{figuras.length} figura{figuras.length>1?'s':''} en la lámina</p>}
+            {figuras.length > 0 && <p style={{ color:'rgba(255,255,255,0.35)', fontSize:11, margin:'4px 0 8px', fontStyle:'italic' }}>{figuras.length} {t(figuras.length > 1 ? ui.figurasEnLamina : ui.figuraEnLamina, lang)}</p>}
 
             {/* ── Panel de símbolos ── */}
             <button
               onClick={() => setShowSimbolos(v => !v)}
               style={{ width:'100%', display:'flex', alignItems:'center', justifyContent:'space-between', padding:'9px 12px', marginBottom: showSimbolos ? 0 : 4, borderRadius: showSimbolos ? '8px 8px 0 0' : 8, background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', cursor:'pointer', color:'rgba(255,255,255,0.75)', fontSize:12, fontWeight:600 }}>
-              <span>Agregar símbolo</span>
+              <span>{t(ui.agregarSimbolo, lang)}</span>
               <span style={{ fontSize:10, opacity:0.6, transform: showSimbolos ? 'rotate(180deg)' : 'none', transition:'transform 0.2s', display:'inline-block' }}>▼</span>
             </button>
 
@@ -1117,19 +1168,19 @@ export default function ReportFace() {
 
         {activeTab === 'lista' && (
           <>
-            <StepTitle>Tabla</StepTitle>
+            <StepTitle>{t(ui.tabla, lang)}</StepTitle>
             <button onClick={() => setShowGaleria(true)} style={{ width:'100%', display:'flex', flexDirection:'column', alignItems:'center', gap:8, padding:'18px 12px', borderRadius:10, cursor:'pointer', marginBottom:12, background:'rgba(255,255,255,0.05)', border:'1px dashed rgba(255,255,255,0.15)' }}>
               {imgLista
                 ? <img src={imgLista.src} alt="tabla" style={{ width:'100%', maxHeight:100, objectFit:'contain', borderRadius:6 }} />
                 : <>
                     <svg xmlns="http://www.w3.org/2000/svg" width={36} height={36} fill="none" viewBox="0 0 24 24" stroke="rgba(255,255,255,0.3)" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7h18M3 12h18M3 17h18M7 3v18"/></svg>
-                    <span style={{ color:'rgba(255,255,255,0.35)', fontSize:12 }}>Sin imagen seleccionada</span>
+                    <span style={{ color:'rgba(255,255,255,0.35)', fontSize:12 }}>{t(ui.imagenListaVacia, lang)}</span>
                   </>
               }
             </button>
-            {imgLista && <button onClick={() => setImgLista(null)} style={{ width:'100%', padding:'5px 0', borderRadius:8, marginBottom:10, background:'transparent', border:'1px solid rgba(239,68,68,0.4)', color:'#ef4444', fontSize:12, cursor:'pointer' }}>Quitar imagen</button>}
+            {imgLista && <button onClick={() => setImgLista(null)} style={{ width:'100%', padding:'5px 0', borderRadius:8, marginBottom:10, background:'transparent', border:'1px solid rgba(239,68,68,0.4)', color:'#ef4444', fontSize:12, cursor:'pointer' }}>{t(ui.quitarImagen, lang)}</button>}
             <button onClick={() => { setComentarioTemp(comentarioLista); setShowComentarioModal(true); }} style={{ width:'100%', padding:'10px 0', borderRadius:10, background:'#f97316', border:'none', cursor:'pointer', color:'#fff', fontWeight:700, fontSize:14 }}>
-              {comentarioLista ? 'Editar Comentario' : 'Agregar Comentario'}
+              {t(comentarioLista ? ui.btnEditarComentario : ui.btnAgregarComentario, lang)}
             </button>
             {comentarioLista && <p style={{ color:'rgba(255,255,255,0.4)', fontSize:11, fontStyle:'italic', marginTop:8, wordBreak:'break-word', whiteSpace:'pre-wrap', textAlign:'justify' }}>{comentarioLista}</p>}
           </>
@@ -1156,10 +1207,12 @@ export default function ReportFace() {
             </button>
           </div>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'center' }}>
-            <input type="text" value={nombrePaciente} onChange={e=>setNombrePaciente(e.target.value)} placeholder="Nombre del paciente"
+            <input type="text" value={nombrePaciente} onChange={e=>setNombrePaciente(e.target.value)} placeholder={t(ui.nombrePacientePlaceholder, lang)}
               style={{ width:580, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:7, padding:'6px 14px', color:'#fff', fontSize:13, outline:'none', boxSizing:'border-box', textAlign:'center' }} />
           </div>
-          <div />
+          <div style={{ display:'flex', justifyContent:'flex-end', alignItems:'center' }}>
+            <TranslateButton />
+          </div>
         </div>
 
         {/* ── Centered area ── */}
@@ -1221,7 +1274,7 @@ export default function ReportFace() {
           {/* FOOTER */}
           <div style={{ background:'#111', borderRadius:'0 0 10px 10px', border:'1px solid rgba(255,255,255,0.08)', borderTop:'none', padding:'10px 16px 14px', marginBottom:16 }}>
             <div style={{ display:'flex', gap:4, marginBottom:8 }}>
-              {[['reporte','Reporte'],['lista','Lista']].map(([id,label]) => (
+              {[['reporte', t(ui.tabReporte, lang)], ['lista', t(ui.tabLista, lang)]].map(([id,label]) => (
                 <button key={id} onClick={() => setActiveTab(id)} style={{ padding:'4px 16px', borderRadius:7, fontSize:12, fontWeight:600, border:'none', cursor:'pointer', transition:'all 0.15s', background: activeTab===id?'#f97316':'rgba(255,255,255,0.07)', color: activeTab===id?'#fff':'rgba(255,255,255,0.4)' }}>
                   {label}
                 </button>
@@ -1230,15 +1283,21 @@ export default function ReportFace() {
 
             {activeTab === 'reporte' && (
               textoFinal
-                ? <textarea value={textoFinal} onChange={e=>{ setTextoEditado(e.target.value); setEditadoManual(true); }} rows={4}
-                    style={{ width:'100%', boxSizing:'border-box', resize:'vertical', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, padding:'7px 10px', color:'rgba(255,255,255,0.85)', fontSize:13, lineHeight:1.55, outline:'none', fontFamily:'inherit', marginTop:4 }} />
-                : <p style={{ color:'rgba(255,255,255,0.2)', fontSize:13, fontStyle:'italic', margin:'4px 0 0' }}>Sin conclusiones aún.</p>
+                ? <>
+                    <textarea value={textoFinal} onChange={e=>{ setTextoEditado(e.target.value); setEditadoManual(true); }} rows={4}
+                      style={{ width:'100%', boxSizing:'border-box', resize:'vertical', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, padding:'7px 10px', color:'rgba(255,255,255,0.85)', fontSize:13, lineHeight:1.55, outline:'none', fontFamily:'inherit', marginTop:4 }} />
+                    {/* Texto editado a mano: queda "congelado" y el cambio de idioma no lo traduce (igual que la app) */}
+                    {editadoManual && (
+                      <p style={{ color:'rgba(249,115,22,0.75)', fontSize:11, fontStyle:'italic', margin:'4px 0 0' }}>{t(ui.avisoTextoManual, lang)}</p>
+                    )}
+                  </>
+                : <p style={{ color:'rgba(255,255,255,0.2)', fontSize:13, fontStyle:'italic', margin:'4px 0 0' }}>{t(ui.sinConclusiones, lang)}</p>
             )}
 
             {activeTab === 'lista' && (
               <div style={{ marginTop:4 }}>
                 {listaVisual.length === 0
-                  ? <p style={{ color:'rgba(255,255,255,0.25)', fontSize:12, fontStyle:'italic', margin:0 }}>Sin conclusiones aún.</p>
+                  ? <p style={{ color:'rgba(255,255,255,0.25)', fontSize:12, fontStyle:'italic', margin:0 }}>{t(ui.sinConclusiones, lang)}</p>
                   : <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
                       {listaVisual.map(({k,v}) => (
                         <p key={k} style={{ color:'rgba(255,255,255,0.75)', fontSize:12, margin:0 }}>
@@ -1299,11 +1358,11 @@ export default function ReportFace() {
               boxShadow:'0 8px 32px rgba(0,0,0,0.55)', userSelect:'none' }}>
             {/* header */}
             <div style={{ padding:'4px 14px 8px', borderBottom:'1px solid rgba(255,255,255,0.08)', marginBottom:4 }}>
-              <span style={{ color:'rgba(255,255,255,0.35)', fontSize:11 }}>Símbolo</span>
+              <span style={{ color:'rgba(255,255,255,0.35)', fontSize:11 }}>{t(ui.simbolo, lang)}</span>
             </div>
             {/* tamaño */}
             <div style={{ padding:'2px 8px', display:'flex', alignItems:'center', gap:6 }}>
-              <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>Tamaño</span>
+              <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>{t(ui.tamano, lang)}</span>
               <button onClick={()=>redimensionarFigura(ctxMenu.id,-SIZE_STEP)}
                 style={{ width:28, height:28, borderRadius:7, background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,255,255,0.12)', color:'#fff', fontSize:16, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>−</button>
               <button onClick={()=>redimensionarFigura(ctxMenu.id,+SIZE_STEP)}
@@ -1312,7 +1371,7 @@ export default function ReportFace() {
             {/* rotación — solo símbolos */}
             {ctxMenu.isSymbol && (
               <div style={{ padding:'2px 8px', display:'flex', alignItems:'center', gap:6 }}>
-                <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>Rotar</span>
+                <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>{t(ui.rotar, lang)}</span>
                 <button onClick={()=>rotarFigura(ctxMenu.id,-ROTATE_STEP)}
                   style={{ width:28, height:28, borderRadius:7, background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,255,255,0.12)', color:'#fff', fontSize:13, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
@@ -1328,7 +1387,7 @@ export default function ReportFace() {
               <button onClick={()=>{ setCropState({id:ctxMenu.id, src:ctxMenu.src}); setCtxMenu(null); }}
                 style={{ width:'100%', padding:'8px 14px', background:'none', border:'none', cursor:'pointer', color:'rgba(255,255,255,0.75)', fontSize:13, textAlign:'left', display:'flex', alignItems:'center', gap:10 }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.364-6.364a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/></svg>
-                Editar foto
+                {t(ui.editarFoto, lang)}
               </button>
             )}
             {/* divisor + eliminar */}
@@ -1336,7 +1395,7 @@ export default function ReportFace() {
             <button onClick={()=>{ eliminarFigura(ctxMenu.id); setCtxMenu(null); }}
               style={{ width:'100%', padding:'8px 14px', background:'none', border:'none', cursor:'pointer', color:'#f87171', fontSize:13, textAlign:'left', display:'flex', alignItems:'center', gap:10 }}>
               <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              Eliminar
+              {t(ui.eliminar, lang)}
             </button>
           </div>
         </>
@@ -1346,15 +1405,15 @@ export default function ReportFace() {
       {showComentarioModal && (
         <div style={{ position:'fixed', inset:0, zIndex:10000, background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
           <div style={{ background:'#1a1a1a', border:'1px solid rgba(255,255,255,0.1)', borderRadius:16, padding:24, width:'100%', maxWidth:480 }}>
-            <h3 style={{ color:'#fff', fontSize:16, fontWeight:700, margin:'0 0 4px' }}>Comentario</h3>
-            <p style={{ color:'rgba(255,255,255,0.4)', fontSize:12, margin:'0 0 14px' }}>Se agregará al informe como nota adicional</p>
-            <textarea value={comentarioTemp} onChange={e=>setComentarioTemp(e.target.value)} rows={5} placeholder="Escribe aquí tu comentario..."
+            <h3 style={{ color:'#fff', fontSize:16, fontWeight:700, margin:'0 0 4px' }}>{t(ui.comentario, lang)}</h3>
+            <p style={{ color:'rgba(255,255,255,0.4)', fontSize:12, margin:'0 0 14px' }}>{t(ui.comentarioAyuda, lang)}</p>
+            <textarea value={comentarioTemp} onChange={e=>setComentarioTemp(e.target.value)} rows={5} placeholder={t(ui.comentarioPlaceholder, lang)}
               style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'10px 12px', color:'#fff', fontSize:13, resize:'vertical', outline:'none', fontFamily:'inherit' }} />
             <div style={{ display:'flex', gap:10, marginTop:14 }}>
               <button onClick={() => { setComentarioLista(comentarioTemp); setShowComentarioModal(false); }}
-                style={{ flex:1, padding:'9px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:600, fontSize:14, cursor:'pointer' }}>Guardar</button>
+                style={{ flex:1, padding:'9px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:600, fontSize:14, cursor:'pointer' }}>{t(ui.guardar, lang)}</button>
               <button onClick={() => setShowComentarioModal(false)}
-                style={{ flex:1, padding:'9px 0', borderRadius:10, border:'1px solid rgba(255,255,255,0.12)', background:'transparent', color:'rgba(255,255,255,0.5)', fontSize:14, cursor:'pointer' }}>Cancelar</button>
+                style={{ flex:1, padding:'9px 0', borderRadius:10, border:'1px solid rgba(255,255,255,0.12)', background:'transparent', color:'rgba(255,255,255,0.5)', fontSize:14, cursor:'pointer' }}>{t(ui.cancelar, lang)}</button>
             </div>
           </div>
         </div>

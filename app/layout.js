@@ -3,6 +3,7 @@ import './globals.css';
 import { AuthProvider } from './Providers';
 import PageTransition from './components/PageTransition';
 import QrSessionGuard from './components/QrSessionGuard';
+import { LanguageProvider } from '@/src/context/LanguageContext';
 
 export const metadata = {
   title: 'MEDXpro',
@@ -27,8 +28,10 @@ export default function RootLayout({ children }) {
 
       <body>
         <AuthProvider>
-          <QrSessionGuard />
-          <PageTransition>{children}</PageTransition>
+          <LanguageProvider>
+            <QrSessionGuard />
+            <PageTransition>{children}</PageTransition>
+          </LanguageProvider>
         </AuthProvider>
       </body>
     </html>

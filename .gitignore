@@ -51,3 +51,6 @@ app/graphify-out/
 
 # Playwright MCP output (capturas, PDFs, logs de pruebas)
 .playwright-mcp/
+
+#Documentacion
+PLAN_TRADUCCION_REPORTES_WEB.md

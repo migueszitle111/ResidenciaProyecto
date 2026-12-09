@@ -2,8 +2,7 @@
 export const runtime = 'nodejs';
 export const revalidate = 60;
 
-import { notFound } from 'next/navigation';
-import { getSupabaseAdmin, getBucketFromPath, getPathWithoutBucket } from '@/lib/supabaseadmin';
+import { getSupabaseAdmin } from '@/lib/supabaseadmin';
 
 /* ========= Config ========= */
 const BRAND = '#B54B00';
@@ -22,6 +21,7 @@ export async function generateMetadata({ params }) {
   if (data.expired) {
     return {
       metadataBase: new URL(baseUrl),
+      robots: { index: false, follow: false },
       title: 'Enlace expirado - MEDXpro',
       description: 'Este enlace ha expirado o no es válido.',
       openGraph: {
@@ -206,33 +206,14 @@ async function fetchData(slug) {
   const now = new Date();
   const expired = !link.is_active || (link.expiry_at && new Date(link.expiry_at) <= now);
   if (expired) {
-    // 🔥 Purga best-effort para expiración "dura"
-    try {
-      const { data: files } = await supabaseAdmin
-        .from('share_link_files')
-        .select('storage_path')
-        .eq('link_id', link.id);
-      if (files?.length) {
-        // Agrupar archivos por bucket para eliminarlos correctamente
-        const filesByBucket = files.reduce((acc, file) => {
-          const bucket = getBucketFromPath(file.storage_path);
-          const pathInBucket = getPathWithoutBucket(file.storage_path);
-          if (!acc[bucket]) acc[bucket] = [];
-          acc[bucket].push(pathInBucket);
-          return acc;
-        }, {});
-
-        // Eliminar archivos de cada bucket
-        for (const [bucket, paths] of Object.entries(filesByBucket)) {
-          await supabaseAdmin.storage.from(bucket).remove(paths);
-        }
-      }
-      await supabaseAdmin.from('share_link_files').delete().eq('link_id', link.id);
-      await supabaseAdmin.from('share_links').delete().eq('id', link.id);
-    } catch (e) {
-      console.warn('purge-on-read failed', e);
-    }
-    return { expired: true, _reason: 'expired-or-inactive' };
+    // No se borra nada aquí: el cron /api/cron/purge-expired-links elimina los
+    // links 7 días después de vencer (margen para renovarlos desde la app).
+    return {
+      expired: true,
+      _reason: 'expired-or-inactive',
+      doctor: link.meta?.doctor || link.doctor || null,
+      doctorLogo: link.meta?.doctorLogo || null,
+    };
   }
 
   const { data: files } = await supabaseAdmin
@@ -286,7 +267,7 @@ async function fetchData(slug) {
 export default async function Page({ params }) {
   const { slug } = params;
   const data = await fetchData(slug);
-  if (data.expired) notFound();
+  if (data.expired) return <ExpiredLink doctor={data.doctor} doctorLogo={data.doctorLogo} />;
 
   const { link, items } = data;
 
@@ -466,6 +447,60 @@ export default async function Page({ params }) {
             </div>
           </footer>
         </div>
+      </div>
+    </main>
+  );
+}
+
+/* ========= Link vencido / inexistente ========= */
+// No muestra datos del paciente: solo el médico (si el link aún existe) para
+// que el paciente sepa a quién pedir uno nuevo.
+function ExpiredLink({ doctor, doctorLogo }) {
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900 flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md rounded-3xl border border-slate-300 bg-white/80 backdrop-blur shadow-[0_20px_50px_-20px_rgba(2,6,23,0.12)] p-6 md:p-8 text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/Logo/L_V_P_Naranja.png"
+          alt="MEDXpro"
+          width={64}
+          height={64}
+          className="mx-auto mb-5 object-contain"
+        />
+
+        <div
+          className="mx-auto mb-4 w-12 h-12 rounded-full flex items-center justify-center"
+          style={{ backgroundColor: 'rgba(181,75,0,0.1)' }}
+          aria-hidden
+        >
+          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke={BRAND} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </div>
+
+        <h1 className="text-xl md:text-2xl font-semibold tracking-tight">Este enlace expiró</h1>
+        <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+          Por seguridad, los enlaces para compartir reportes tienen una vigencia limitada.
+          Solicita uno nuevo a tu médico.
+        </p>
+
+        {doctor ? (
+          <div className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 shadow-sm">
+            {doctorLogo ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={doctorLogo}
+                alt="Logo médico"
+                width={28}
+                height={28}
+                className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0"
+              />
+            ) : null}
+            <span className="text-sm text-slate-500">Médico:</span>
+            <span className="text-sm font-semibold text-slate-900">{doctor}</span>
+          </div>
+        ) : null}
       </div>
     </main>
   );

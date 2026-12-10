@@ -27,7 +27,9 @@ import {
 import { enforceRateLimit, handleApiError } from "@/lib/api/security";
 
 const KNOWN_BUCKETS = ["report-packages", "monitoreo-packages", "reportesnormales-packages"];
-const EXPIRED_GRACE_DAYS = 7;      // margen para renovar un link recién vencido
+// Margen para "Renovar" un link vencido desde el historial de la app móvil
+// (renewShareLink reutiliza los mismos archivos de Storage).
+const EXPIRED_GRACE_DAYS = 90;
 const ORPHAN_MIN_AGE_HOURS = 24;   // no tocar uploads en curso
 const MAX_LINKS_PER_RUN = 300;
 const MAX_ORPHAN_DEPTH = 3;

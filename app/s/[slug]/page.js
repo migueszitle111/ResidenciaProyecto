@@ -207,7 +207,7 @@ async function fetchData(slug) {
   const expired = !link.is_active || (link.expiry_at && new Date(link.expiry_at) <= now);
   if (expired) {
     // No se borra nada aquí: el cron /api/cron/purge-expired-links elimina los
-    // links 7 días después de vencer (margen para renovarlos desde la app).
+    // links 90 días después de vencer (margen para renovarlos desde la app).
     return {
       expired: true,
       _reason: 'expired-or-inactive',

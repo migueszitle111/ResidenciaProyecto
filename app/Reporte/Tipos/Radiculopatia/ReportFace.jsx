@@ -10,7 +10,16 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ExportBar from './MenuBotones';
+import TranslateButton from '../../../components/ReportTemplate/TranslateButton';
+import { useLanguage } from '@/src/context/LanguageContext';
+import { t, tr, trSection, trPorValor, joinConY as joinConYi18n } from '@/lib/i18n/translate';
+import { ui } from '@/lib/i18n/ui';
+import { getReportStrings } from '@/lib/i18n/reportStrings';
 import './Style.css';
+
+/* ─── i18n ─── El español sigue siendo la identidad interna (values, overlays);
+ * solo se traduce lo que se muestra. Ver PLAN_TRADUCCION_REPORTES_WEB.md. */
+const STR = getReportStrings('radiculopatia');
 import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
 
 /* ─── Galería de tablas ───────────────────────────────────────────────────── */
@@ -66,6 +75,7 @@ const TABLAS = [
 
 /* ─── Crop Modal ──────────────────────────────────────────────────────────── */
 function CropModal({ src, onConfirm, onClose }) {
+  const { lang } = useLanguage();
   const imgRef    = useRef(null);
   const canvasRef = useRef(null);
   const overlayRef = useRef(null);
@@ -96,7 +106,7 @@ function CropModal({ src, onConfirm, onClose }) {
 
   return (
     <div style={{ position:'fixed', inset:0, zIndex:10200, background:'rgba(0,0,0,0.9)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:16 }}>
-      <p style={{ color:'#fff', fontSize:13, marginBottom:10 }}>Arrastra para seleccionar el área a recortar</p>
+      <p style={{ color:'#fff', fontSize:13, marginBottom:10 }}>{t(ui.recorteInstrucciones, lang)}</p>
       <div ref={overlayRef} onMouseDown={onMouseDown} onMouseMove={onMouseMove} onMouseUp={onMouseUp}
         style={{ position:'relative', cursor:'crosshair', maxWidth:'90vw', maxHeight:'70vh', userSelect:'none' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -107,8 +117,8 @@ function CropModal({ src, onConfirm, onClose }) {
       </div>
       <canvas ref={canvasRef} style={{ display:'none' }} />
       <div style={{ display:'flex', gap:12, marginTop:16 }}>
-        <button onClick={applyCrop} style={{ padding:'9px 28px', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:14, cursor:'pointer' }}>Aplicar recorte</button>
-        <button onClick={onClose}  style={{ padding:'9px 28px', borderRadius:10, border:'1px solid rgba(255,255,255,0.2)', background:'transparent', color:'#fff', fontSize:14, cursor:'pointer' }}>Cancelar</button>
+        <button onClick={applyCrop} style={{ padding:'9px 28px', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:14, cursor:'pointer' }}>{t(ui.aplicarRecorte, lang)}</button>
+        <button onClick={onClose}  style={{ padding:'9px 28px', borderRadius:10, border:'1px solid rgba(255,255,255,0.2)', background:'transparent', color:'#fff', fontSize:14, cursor:'pointer' }}>{t(ui.cancelar, lang)}</button>
       </div>
     </div>
   );
@@ -116,6 +126,7 @@ function CropModal({ src, onConfirm, onClose }) {
 
 /* ─── GaleriaTablas ───────────────────────────────────────────────────────── */
 function GaleriaTablas({ onSelect, onClose }) {
+  const { lang } = useLanguage();
   const [busqueda, setBusqueda] = useState('');
   const [previewUrl, setPreviewUrl] = useState(null);
   const filtradas = TABLAS.filter(t => t.id.toLowerCase().includes(busqueda.toLowerCase()));
@@ -124,23 +135,23 @@ function GaleriaTablas({ onSelect, onClose }) {
       <div style={{ position:'fixed', inset:0, zIndex:10100, background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
         <div style={{ background:'#2a2a2a', borderRadius:14, width:'100%', maxWidth:480, maxHeight:'85vh', display:'flex', flexDirection:'column', border:'1px solid rgba(255,255,255,0.1)', overflow:'hidden' }}>
           <div style={{ padding:'18px 20px 12px', borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
-            <h3 style={{ color:'#fff', fontSize:17, fontWeight:700, margin:'0 0 12px', textAlign:'center' }}>Selecciona una imagen:</h3>
-            <input type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar imagen..." autoFocus
+            <h3 style={{ color:'#fff', fontSize:17, fontWeight:700, margin:'0 0 12px', textAlign:'center' }}>{t(ui.seleccionaImagen, lang)}</h3>
+            <input type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={t(ui.buscarImagen, lang)} autoFocus
               style={{ width:'100%', boxSizing:'border-box', background:'#444', border:'none', borderRadius:8, padding:'10px 14px', color:'#fff', fontSize:14, outline:'none' }} />
           </div>
           <div style={{ flex:1, overflowY:'auto' }}>
             {filtradas.length === 0
-              ? <p style={{ color:'rgba(255,255,255,0.4)', fontStyle:'italic', padding:20, textAlign:'center', margin:0 }}>Sin resultados.</p>
-              : filtradas.map((t, i) => (
+              ? <p style={{ color:'rgba(255,255,255,0.4)', fontStyle:'italic', padding:20, textAlign:'center', margin:0 }}>{t(ui.sinResultados, lang)}</p>
+              : filtradas.map((tabla, i) => (
                   <div key={i} style={{ display:'flex', alignItems:'center', borderBottom:'1px solid rgba(255,255,255,0.07)' }}
                     onMouseEnter={e => e.currentTarget.style.background='rgba(249,115,22,0.12)'}
                     onMouseLeave={e => e.currentTarget.style.background='transparent'}
                   >
-                    <button onClick={() => onSelect(`${TABLAS_URL}/${t.file}`)}
+                    <button onClick={() => onSelect(`${TABLAS_URL}/${tabla.file}`)}
                       style={{ flex:1, textAlign:'left', padding:'14px 20px', background:'transparent', border:'none', color:'#fff', fontSize:14, cursor:'pointer' }}
-                    >{t.id}</button>
-                    <button onClick={() => setPreviewUrl(`${TABLAS_URL}/${t.file}`)}
-                      title="Vista previa"
+                    >{tabla.id}</button>
+                    <button onClick={() => setPreviewUrl(`${TABLAS_URL}/${tabla.file}`)}
+                      title={t(ui.vistaPrevia, lang)}
                       style={{ flexShrink:0, marginRight:12, background:'transparent', border:'none', cursor:'pointer', padding:6, borderRadius:6, display:'flex', alignItems:'center', justifyContent:'center', color:'rgba(255,255,255,0.45)' }}
                       onMouseEnter={e => { e.stopPropagation(); e.currentTarget.style.color='#f97316'; }}
                       onMouseLeave={e => { e.stopPropagation(); e.currentTarget.style.color='rgba(255,255,255,0.45)'; }}
@@ -155,7 +166,7 @@ function GaleriaTablas({ onSelect, onClose }) {
             }
           </div>
           <div style={{ padding:'12px 20px', borderTop:'1px solid rgba(255,255,255,0.08)' }}>
-            <button onClick={onClose} style={{ width:'100%', padding:'11px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:15, cursor:'pointer' }}>Cerrar</button>
+            <button onClick={onClose} style={{ width:'100%', padding:'11px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:700, fontSize:15, cursor:'pointer' }}>{t(ui.cerrar, lang)}</button>
           </div>
         </div>
       </div>
@@ -164,16 +175,16 @@ function GaleriaTablas({ onSelect, onClose }) {
         <div onClick={() => setPreviewUrl(null)}
           style={{ position:'fixed', inset:0, zIndex:10200, background:'rgba(0,0,0,0.88)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:20 }}>
           <div onClick={e => e.stopPropagation()} style={{ position:'relative', maxWidth:'90vw', maxHeight:'85vh', display:'flex', flexDirection:'column', alignItems:'center', gap:14 }}>
-            <img src={previewUrl} alt="Vista previa"
+            <img src={previewUrl} alt={t(ui.vistaPrevia, lang)}
               style={{ maxWidth:'100%', maxHeight:'75vh', objectFit:'contain', borderRadius:10, boxShadow:'0 8px 40px rgba(0,0,0,0.7)', border:'1px solid rgba(255,255,255,0.12)' }} />
             <div style={{ display:'flex', gap:12 }}>
               <button onClick={() => setPreviewUrl(null)}
                 style={{ padding:'9px 24px', borderRadius:8, border:'1px solid rgba(255,255,255,0.2)', background:'rgba(255,255,255,0.08)', color:'#fff', fontSize:14, cursor:'pointer', fontWeight:600 }}>
-                Cerrar preview
+                {t(ui.cerrarPreview, lang)}
               </button>
               <button onClick={() => { onSelect(previewUrl); setPreviewUrl(null); }}
                 style={{ padding:'9px 24px', borderRadius:8, border:'none', background:'#f97316', color:'#fff', fontSize:14, cursor:'pointer', fontWeight:600 }}>
-                Seleccionar esta tabla
+                {t(ui.seleccionarTabla, lang)}
               </button>
             </div>
           </div>
@@ -698,12 +709,104 @@ const buildDiagnostico = (items) => {
   return tail ? `${head}\n${tail}` : head;
 };
 
+/* ─── i18n: versión en inglés del diagnóstico y de la Lista ──────────────────
+ * Misma estructura que buildDiagnostico() (web); frases en inglés tomadas de la app.
+ * La lógica sigue leyendo las frases en español (getPair); solo cambia la salida.
+ */
+const NOMBRE_EN = (es) => trSection(STR, 'nombres', es, 'en');
+// Palabras conectoras dentro de un nivel ya armado en español ("C5, C6 izquierda y C7 derecha (multinivel)")
+const NIVEL_EN = (s) => (s || '')
+  .replace(/\bizquierda\b/gi, 'left').replace(/\bderecha\b/gi, 'right')
+  .replace(/\(multinivel\)/gi, '(multilevel)').replace(/\s+y\s+/g, ' and ');
+const REGION_EN = (s) => (s || '')
+  .replace(/\btorácica\b/gi, 'thoracic').replace(/\blumbosacra\b/gi, 'lumbosacral').replace(/\s+y\s+/g, ' and ');
+const PRON_EN = {
+  'Recuperación completa': 'complete recovery',
+  'Recuperación parcial funcional': 'partial functional recovery',
+  'Recuperación pobre no funcional': 'poor non-functional recovery',
+  'Recuperación nula (en fase de secuela)': 'no recovery (sequela phase)',
+};
+const PROG_EN = (p) => /^con/i.test(p) ? 'with distal progression to myotomes' : /^sin/i.test(p) ? 'without distal progression to myotomes' : p;
+
+const buildDiagnosticoEN = (items) => {
+  const dict = {};
+  items.forEach(t => { const p = getPair(t); if (p) dict[p[0]] = p[1]; });
+  const evolucion = dict['Evolución'] || 'Radiculopatía';
+  const evolWord = /subaguda/i.test(evolucion) ? 'subacute' : /aguda/i.test(evolucion) ? 'acute'
+    : /cr[oó]nica/i.test(evolucion) ? 'chronic' : /sensitiva/i.test(evolucion) ? 'sensory' : '';
+  const fase      = (dict['Fase'] || '').trim();
+  const nivel     = (dict['Nivel'] || '').trim();
+  const nivelAgu  = (dict['Agudización'] || '').trim();
+  const intenRaw  = (dict['Intensidad'] || '').replace(/^Intensidad\s+/i, '').trim();
+  const prog      = (dict['Progresión'] || '').trim();
+  const reinRaw   = (dict['Reinervación'] || '').trim();
+  const pronRaw   = (dict['Pronóstico'] || '').trim();
+  const ubic      = (dict['Ubicación'] || '').trim();
+
+  const parts = [`${evolWord ? capWord(evolWord) + ' ' : ''}radiculopathy`];
+  if (fase) parts.push(`${NOMBRE_EN(capWord(fase.toLowerCase())).toLowerCase()} phase`);
+  if (ubic) parts.push(`multisegmental at ${REGION_EN(ubicacionAplanadaParaReporte(ubic))} level`);
+  else if (nivel) parts.push(nivelAgu ? `${NIVEL_EN(nivel)} with exacerbation at ${NIVEL_EN(nivelAgu)}` : NIVEL_EN(nivel));
+  if (intenRaw) {
+    const m = intenRaw.match(/^(leve|moderada|severa|difusa)/i);
+    if (m) {
+      const k = m[1].toLowerCase();
+      const signos = parseIntensidadConParentesis(intenRaw).match(/\(.+?\)/)?.[0] || INTENSITY_SIGNS[k];
+      parts.push(`${NOMBRE_EN(capWord(k)).toLowerCase()} intensity ${signos}`);
+    } else parts.push(`intensity ${intenRaw}`);
+  }
+  let head = parts.join(', ');
+  if (prog) head += ` ${PROG_EN(prog)}`;
+  head = head.replace(/\s+/g, ' ').trim() + '.';
+
+  let rein = '';
+  if (reinRaw) {
+    const r = reinRaw.toLowerCase();
+    rein = (r.includes('sin') || r.startsWith('ausente')) ? 'No collateral reinnervation'
+      : (r.includes('mínima') || r.includes('minima')) ? 'Minimal collateral reinnervation'
+      : r.includes('abundante') ? 'Abundant collateral reinnervation' : reinRaw;
+  }
+  const pron = pronRaw ? `Prognosis of ${PRON_EN[canonicalizePrognosis(pronRaw)] || pronRaw.toLowerCase()}.` : '';
+  let tail = '';
+  if (rein && pron) tail = `${rein}; ${pron}`;
+  else if (rein)    tail = `${rein}.`;
+  else if (pron)    tail = pron;
+  return tail ? `${head}\n${tail}` : head;
+};
+
+// Lista en inglés: mismas filas que formatLista() (español), traducidas por etiqueta.
+const listaItemEN = ({ label, txt }) => {
+  const L = trSection(STR, 'titulos', label, 'en');
+  if (label === 'Nivel' || label === 'Agudización') return { label: L, txt: NIVEL_EN(txt) };
+  if (label === 'Ubicación') {
+    const u = txt.replace(/^Polisegmentaria a nivel\s*/i, '');
+    return { label: L, txt: `${tr(STR, 'Polisegmentaria a nivel', 'en')} ${REGION_EN(u)}` };
+  }
+  if (label === 'Intensidad') {
+    const m = txt.match(/^(Leve|Moderada|Severa|Difusa)\s*(\(.+?\))?\s*(.*)$/i);
+    if (m) return { label: L, txt: `${NOMBRE_EN(capWord(m[1].toLowerCase()))}${m[2] ? ' ' + m[2] : ''}${m[3] ? ' ' + PROG_EN(m[3]) : ''}` };
+  }
+  return { label: L, txt: NOMBRE_EN(txt) };
+};
+
+// Botones: etiqueta en MAYÚSCULAS (o Tipo Título) → inglés con el mismo formato.
+const NOMBRES_MAYUS = new Map(Object.entries(STR.nombres || {}).map(([k, e]) => [k.toUpperCase(), e]));
+const btnLabel = (label, lang) => {
+  if (lang !== 'en' || typeof label !== 'string') return label;
+  const e = NOMBRES_MAYUS.get(label.toUpperCase());
+  if (!e) return label;
+  return label === label.toUpperCase() ? e.en.toUpperCase() : e.en;
+};
+
 /* ─── UI helpers ──────────────────────────────────────────────────────────── */
 function StepTitle({ children }) {
-  return <p className="text-orange-400 text-xs font-bold tracking-widest mb-3 mt-1 uppercase">{children}</p>;
+  const { lang } = useLanguage();
+  const texto = typeof children === 'string' ? trSection(STR, 'titulos', children, lang) : children;
+  return <p className="text-orange-400 text-xs font-bold tracking-widest mb-3 mt-1 uppercase">{texto}</p>;
 }
 
 function NavRow({ onBack, onReset, onPdf }) {
+  const { lang } = useLanguage();
   const circleBase = {
     width: 44, height: 44, borderRadius: '50%',
     border: '1.5px solid #ff4500', background: '#000',
@@ -723,14 +826,14 @@ function NavRow({ onBack, onReset, onPdf }) {
       <button onClick={onBack} style={circleBase}
         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,69,0,0.15)'; showTip(e); }}
         onMouseLeave={e => { e.currentTarget.style.background = '#000'; hideTip(e); }}>
-        <img src="/I_Out_white.svg" alt="Regresar" style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
-        <span className="nav-tip" style={tooltipStyle}>Regresar</span>
+        <img src="/I_Out_white.svg" alt={t(ui.regresar, lang)} style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
+        <span className="nav-tip" style={tooltipStyle}>{t(ui.regresar, lang)}</span>
       </button>
       <button onClick={onReset} style={circleBase}
         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,69,0,0.15)'; showTip(e); }}
         onMouseLeave={e => { e.currentTarget.style.background = '#000'; hideTip(e); }}>
-        <img src="/I_Repeat_white.svg" alt="Refrescar" style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
-        <span className="nav-tip" style={tooltipStyle}>Refrescar</span>
+        <img src="/I_Repeat_white.svg" alt={t(ui.refrescar, lang)} style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
+        <span className="nav-tip" style={tooltipStyle}>{t(ui.refrescar, lang)}</span>
       </button>
       {onPdf && (
         <button onClick={onPdf}
@@ -738,7 +841,7 @@ function NavRow({ onBack, onReset, onPdf }) {
           onMouseEnter={e => { e.currentTarget.style.background = '#e05e00'; showTip(e); }}
           onMouseLeave={e => { e.currentTarget.style.background = '#FF6B00'; hideTip(e); }}>
           <span style={{ color: '#fff', fontSize: 13, fontWeight: 'bold', letterSpacing: 0.5 }}>PDF</span>
-          <span className="nav-tip" style={tooltipStyle}>Exportar PDF</span>
+          <span className="nav-tip" style={tooltipStyle}>{t(ui.exportarPdf, lang)}</span>
         </button>
       )}
     </div>
@@ -746,11 +849,12 @@ function NavRow({ onBack, onReset, onPdf }) {
 }
 
 function ChoiceBtn({ label, onPress }) {
+  const { lang } = useLanguage();
   return (
     <button
       className="w-full text-left px-4 py-2.5 mb-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-orange-500 hover:border-orange-500 text-white text-sm font-medium transition-all"
       onClick={onPress}>
-      {label}
+      {btnLabel(label, lang)}
     </button>
   );
 }
@@ -771,6 +875,7 @@ function ToggleBtn({ label, active, onPress }) {
 
 /* A – Evolución */
 function StepA({ goTo, setEvo, addText, setFlowType, resetAll }) {
+  const { lang } = useLanguage();
   const opciones = [
     { nombre: 'Aguda',             texto: 'Radiculopatía aguda',     flow: 'Aguda'    },
     { nombre: 'Subaguda',          texto: 'Radiculopatía subaguda',  flow: 'Subaguda' },
@@ -797,6 +902,7 @@ function StepA({ goTo, setEvo, addText, setFlowType, resetAll }) {
 
 /* E_FASE – Solo Crónica */
 function StepEFase({ goTo, addText, resetAll }) {
+  const { lang } = useLanguage();
   return (
     <div>
       <NavRow onBack={() => goTo('A')} onReset={resetAll} />
@@ -824,6 +930,7 @@ function StepBNivel({
   agudiPhase, setAgudiPhase,
   agudiTargetNivel, setAgudiTargetNivel,
 }) {
+  const { lang } = useLanguage();
   const [expandedNivel, setExpandedNivel] = useState(null);
   const [expandedVertC, setExpandedVertC] = useState(null);
   const [expandedVertL, setExpandedVertL] = useState(null);
@@ -916,7 +1023,7 @@ function StepBNivel({
   /* Checkbox row – igual que la app móvil: cuadro + número al lado */
   const ChkRow = ({ lvl, side, checked, setList }) => (
     <div style={{ marginBottom:6 }}>
-      <span style={{ color:'rgba(255,255,255,0.55)', fontSize:10, display:'block', marginBottom:3 }}>{side}</span>
+      <span style={{ color:'rgba(255,255,255,0.55)', fontSize:10, display:'block', marginBottom:3 }}>{btnLabel(side, lang)}</span>
       <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
         {[1,2,3,4].map(i => {
           const id = `${lvl}_${side[0] === 'I' ? 'L' : 'R'}${i}`;
@@ -958,7 +1065,7 @@ function StepBNivel({
         fontSize:12, fontWeight:600, cursor: blocked ? 'not-allowed' : 'pointer',
         display:'flex', justifyContent:'space-between', opacity: blocked ? 0.45 : 1,
       }}>
-      {label}<span>{open ? '−' : '+'}</span>
+      {btnLabel(label, lang)}<span>{open ? '−' : '+'}</span>
     </button>
   );
 
@@ -997,7 +1104,7 @@ function StepBNivel({
           ))}
           {((agudiPhase ? checkedL_C_A : checkedL_C).length > 0 || (agudiPhase ? checkedR_C_A : checkedR_C).length > 0) && (
             <button onClick={finalizarCervical} style={{ width:'100%', marginTop:6, padding:'8px 0', borderRadius:8, background:'#f97316', border:'none', color:'#fff', fontWeight:700, fontSize:13, cursor:'pointer' }}>
-              Siguiente →
+              {t(ui.siguienteFlecha, lang)}
             </button>
           )}
         </div>
@@ -1014,11 +1121,11 @@ function StepBNivel({
       )}
       {expandedNivel === 'Torácica' && (!agudiPhase || agudiTargetNivel === 'Torácica') && (
         <div style={{ padding:'6px 4px 8px', marginBottom:4 }}>
-          <textarea value={toracicoTxt} onChange={e => setToracicoTxt(e.target.value)} placeholder="Describe nivel Torácica..." rows={3}
+          <textarea value={toracicoTxt} onChange={e => setToracicoTxt(e.target.value)} placeholder={t(ui.describeNivelToracica, lang)} rows={3}
             style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:8, padding:'6px 10px', color:'#fff', fontSize:12, resize:'none', outline:'none', fontFamily:'inherit' }} />
           {toracicoTxt.trim().length > 0 && (
             <button onClick={finalizarToracica} style={{ width:'100%', marginTop:6, padding:'8px 0', borderRadius:8, background:'#f97316', border:'none', color:'#fff', fontWeight:700, fontSize:13, cursor:'pointer' }}>
-              Siguiente →
+              {t(ui.siguienteFlecha, lang)}
             </button>
           )}
         </div>
@@ -1048,7 +1155,7 @@ function StepBNivel({
           ))}
           {((agudiPhase ? checkedL_L_A : checkedL_L).length > 0 || (agudiPhase ? checkedR_L_A : checkedR_L).length > 0) && (
             <button onClick={finalizarLumbo} style={{ width:'100%', marginTop:6, padding:'8px 0', borderRadius:8, background:'#f97316', border:'none', color:'#fff', fontWeight:700, fontSize:13, cursor:'pointer' }}>
-              Siguiente →
+              {t(ui.siguienteFlecha, lang)}
             </button>
           )}
         </div>
@@ -1059,6 +1166,7 @@ function StepBNivel({
 
 /* E – Intensidad */
 function StepEIntensidad({ goTo, addText, evo, resetAll }) {
+  const { lang } = useLanguage();
   const opciones = [
     { nombre: 'Leve (+/+)',    texto: 'Intensidad leve (+/+)' },
     { nombre: 'Moderada (++)', texto: 'Intensidad moderada (++)' },
@@ -1082,6 +1190,7 @@ function StepEIntensidad({ goTo, addText, evo, resetAll }) {
 
 /* F – Reinervación */
 function StepFReinervacion({ goTo, addText, evo, resetAll }) {
+  const { lang } = useLanguage();
   const goNext = (evo === 'Crónica' || evo === 'Crónica agudizada') ? 'F2_PROGRESION' : 'G_PRONOSTICO'; // Subaguda va directo a Pronóstico
   return (
     <div>
@@ -1096,6 +1205,7 @@ function StepFReinervacion({ goTo, addText, evo, resetAll }) {
 
 /* F2 – Progresión (Crónica y Crónica agudizada) */
 function StepF2Progresion({ goTo, addText, setProgresion, resetAll }) {
+  const { lang } = useLanguage();
   return (
     <div>
       <NavRow onBack={() => goTo('F_REINERVACION')} onReset={resetAll} />
@@ -1108,6 +1218,7 @@ function StepF2Progresion({ goTo, addText, setProgresion, resetAll }) {
 
 /* G – Pronóstico */
 function StepGPronostico({ goTo, addText, evo, resetAll }) {
+  const { lang } = useLanguage();
   // Aguda → back a Intensidad; Subaguda → back a Reinervación; Crónica/CroAgu → back a Progresión
   const backStep = (evo === 'Crónica' || evo === 'Crónica agudizada') ? 'F2_PROGRESION' : (evo === 'Subaguda' ? 'F_REINERVACION' : 'E_INTENSIDAD');
   const opciones = [
@@ -1129,6 +1240,7 @@ function StepGPronostico({ goTo, addText, evo, resetAll }) {
 
 /* S_PATOLOGIA – Sensitiva: patología */
 function StepSPatologia({ goTo, setSensPatologia, addText, resetAll }) {
+  const { lang } = useLanguage();
   return (
     <div>
       <NavRow onBack={() => goTo('A')} onReset={resetAll} />
@@ -1141,6 +1253,7 @@ function StepSPatologia({ goTo, setSensPatologia, addText, resetAll }) {
 
 /* S_NIVEL – Sensitiva: selección simultánea de nivel y lado (igual que en móvil) */
 function StepSNivel({ goTo, selectedSensitiva, setSelectedSensitiva, applySensOverlays, resetAll, onFinalizar }) {
+  const { lang } = useLanguage();
   const lados = ['Izquierda', 'Derecha', 'Bilateral'];
   const tieneSelecc = Object.values(selectedSensitiva).some(v => v !== null);
 
@@ -1176,7 +1289,7 @@ function StepSNivel({ goTo, selectedSensitiva, setSelectedSensitiva, applySensOv
               return (
                 <button key={l} onClick={() => handleSelect(lvl, l)}
                   style={{ padding: '5px 12px', borderRadius: 7, border: `1.5px solid ${active ? '#f97316' : 'rgba(255,255,255,0.2)'}`, background: active ? '#f97316' : 'rgba(255,255,255,0.05)', color: '#fff', fontSize: 12, fontWeight: active ? 700 : 400, cursor: 'pointer' }}>
-                  {l}
+                  {btnLabel(l, lang)}
                 </button>
               );
             })}
@@ -1185,7 +1298,7 @@ function StepSNivel({ goTo, selectedSensitiva, setSelectedSensitiva, applySensOv
       ))}
       {tieneSelecc && (
         <button onClick={onFinalizar} style={{ width: '100%', marginTop: 8, padding: '9px 0', borderRadius: 8, background: '#f97316', border: 'none', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
-          Finalizar →
+          {t(ui.finalizarFlecha, lang)}
         </button>
       )}
     </div>
@@ -1194,6 +1307,7 @@ function StepSNivel({ goTo, selectedSensitiva, setSelectedSensitiva, applySensOv
 
 /* ──────────── Panel FINAL ──────────────────────────────────────── */
 function StepFinal({ goTo, flowType, figuras, agregarFigura, setPdfOpen, listaVisual, postOverlays, antOverlays, crosses, laminaRef, nombrePaciente, textoFinal, imgLista, setImgLista, comentarioLista, setShowGaleria, onOpenComentario, resetAll, pdfOpen, activeOv, activeTab, showSimbolos, setShowSimbolos, arteId }) {
+  const { lang } = useLanguage();
   const backStep = flowType === 'Sensitiva' ? 'S_NIVEL' : 'G_PRONOSTICO';
 
   return (
@@ -1203,7 +1317,7 @@ function StepFinal({ goTo, flowType, figuras, agregarFigura, setPdfOpen, listaVi
       {/* Tab REPORTE: figuras arrastrables */}
       {activeTab === 'reporte' && (
         <div>
-          <StepTitle>Agrega figuras al reporte (imagen)</StepTitle>
+          <StepTitle>{t(ui.agregaFigurasImagen, lang)}</StepTitle>
           <div style={{ display:'flex', gap:10, marginBottom:10 }}>
             <label style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:0, padding:'14px 8px', borderRadius:10, cursor:'pointer', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.1)' }}>
               <div style={{ width:52, height:52, borderRadius:'50%', border:'2px solid #f97316', display:'flex', alignItems:'center', justifyContent:'center' }}>
@@ -1229,7 +1343,7 @@ function StepFinal({ goTo, flowType, figuras, agregarFigura, setPdfOpen, listaVi
           <button
             onClick={() => setShowSimbolos(v => !v)}
             style={{ width:'100%', display:'flex', alignItems:'center', justifyContent:'space-between', padding:'9px 12px', marginBottom: showSimbolos ? 0 : 4, borderRadius: showSimbolos ? '8px 8px 0 0' : 8, background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', cursor:'pointer', color:'rgba(255,255,255,0.75)', fontSize:12, fontWeight:600 }}>
-            <span>Agregar símbolo</span>
+            <span>{t(ui.agregarSimbolo, lang)}</span>
             <span style={{ fontSize:10, opacity:0.6, transform: showSimbolos ? 'rotate(180deg)' : 'none', transition:'transform 0.2s', display:'inline-block' }}>▼</span>
           </button>
 
@@ -1258,14 +1372,14 @@ function StepFinal({ goTo, flowType, figuras, agregarFigura, setPdfOpen, listaVi
             </div>
           )}
 
-          {figuras.length > 0 && <p style={{ color:'rgba(255,255,255,0.35)', fontSize:11, margin:'4px 0 6px', fontStyle:'italic' }}>{figuras.length} figura{figuras.length > 1 ? 's' : ''} en la lámina</p>}
+          {figuras.length > 0 && <p style={{ color:'rgba(255,255,255,0.35)', fontSize:11, margin:'4px 0 6px', fontStyle:'italic' }}>{figuras.length} {t(figuras.length > 1 ? ui.figurasEnLamina : ui.figuraEnLamina, lang)}</p>}
         </div>
       )}
 
       {/* Tab LISTA: galería de tabla + comentario */}
       {activeTab === 'lista' && (
         <div>
-          <StepTitle>Tabla</StepTitle>
+          <StepTitle>{t(ui.tabla, lang)}</StepTitle>
           <button onClick={() => setShowGaleria(true)} style={{ width:'100%', display:'flex', flexDirection:'column', alignItems:'center', gap:8, padding:'14px 10px', borderRadius:10, cursor:'pointer', marginBottom:8, background:'rgba(255,255,255,0.04)', border:'1px dashed rgba(255,255,255,0.15)' }}>
             {imgLista ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -1273,17 +1387,17 @@ function StepFinal({ goTo, flowType, figuras, agregarFigura, setPdfOpen, listaVi
             ) : (
               <>
                 <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} fill="none" viewBox="0 0 24 24" stroke="rgba(255,255,255,0.25)" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7h18M3 12h18M3 17h18M7 3v18" /></svg>
-                <span style={{ color:'rgba(255,255,255,0.3)', fontSize:12 }}>Sin imagen seleccionada</span>
+                <span style={{ color:'rgba(255,255,255,0.3)', fontSize:12 }}>{t(ui.imagenListaVacia, lang)}</span>
               </>
             )}
           </button>
           {imgLista && (
             <button onClick={() => setImgLista(null)} style={{ width:'100%', padding:'5px 0', borderRadius:8, marginBottom:8, background:'transparent', border:'1px solid rgba(239,68,68,0.4)', color:'#ef4444', fontSize:12, cursor:'pointer' }}>
-              Quitar imagen
+              {t(ui.quitarImagen, lang)}
             </button>
           )}
           <button onClick={onOpenComentario} style={{ width:'100%', padding:'10px 0', borderRadius:10, background:'#f97316', border:'none', cursor:'pointer', color:'#fff', fontWeight:700, fontSize:13, marginBottom:6 }}>
-            {comentarioLista ? 'Editar Comentario' : 'Agregar Comentario'}
+            {t(comentarioLista ? ui.btnEditarComentario : ui.btnAgregarComentario, lang)}
           </button>
           {comentarioLista && <p style={{ color:'rgba(255,255,255,0.35)', fontSize:11, fontStyle:'italic', marginBottom:8, wordBreak:'break-word', whiteSpace:'pre-wrap', textAlign:'justify' }}>{comentarioLista}</p>}
         </div>
@@ -1320,6 +1434,7 @@ function StepFinal({ goTo, flowType, figuras, agregarFigura, setPdfOpen, listaVi
 export default function ReportFaceRadiculopatia() {
   const { data: session } = useSession();
   const router = useRouter();
+  const { lang } = useLanguage();
 
   /* --- Estado del wizard --- */
   const [step, setStep]               = useState('A');
@@ -1515,8 +1630,12 @@ export default function ReportFaceRadiculopatia() {
   /* --- buildSensitivaFrases (igual que en móvil) --- */
   const buildSensitivaFrases = useCallback(() => {
     if (!sensPatologia) return [];
-    const mapSide = { Izquierda: 'izquierdo', Derecha: 'derecho', Bilateral: 'bilateral' };
-    const base = sensPatologia === 'Retardo' ? 'Retardo aferente' : 'Bloqueo aferente';
+    const mapSide = lang === 'en'
+      ? { Izquierda: 'left', Derecha: 'right', Bilateral: 'bilateral' }
+      : { Izquierda: 'izquierdo', Derecha: 'derecho', Bilateral: 'bilateral' };
+    const base = lang === 'en'
+      ? (sensPatologia === 'Retardo' ? 'Afferent delay' : 'Afferent block')
+      : (sensPatologia === 'Retardo' ? 'Retardo aferente' : 'Bloqueo aferente');
     const out = [];
     ['C6-C7', 'S1'].forEach(lvl => {
       const side = selectedSensitiva[lvl];
@@ -1524,7 +1643,7 @@ export default function ReportFaceRadiculopatia() {
       out.push(`${base} ${lvl} ${mapSide[side]}.`);
     });
     return out;
-  }, [sensPatologia, selectedSensitiva]);
+  }, [sensPatologia, selectedSensitiva, lang]);
 
   /* --- texto del reporte --- */
   const textoReporte = useMemo(() => {
@@ -1532,8 +1651,9 @@ export default function ReportFaceRadiculopatia() {
       const frases = buildSensitivaFrases();
       return frases.length ? frases.join(' ') : '';
     }
-    return textos.length ? buildDiagnostico(textos) : '';
-  }, [flowType, textos, buildSensitivaFrases]);
+    // Reactivo al idioma; es también lo que va al PDF.
+    return textos.length ? (lang === 'en' ? buildDiagnosticoEN(textos) : buildDiagnostico(textos)) : '';
+  }, [flowType, textos, buildSensitivaFrases, lang]);
   const textoFinal = editadoManual ? textoEditado : textoReporte;
   useEffect(() => { if (!editadoManual) setTextoEditado(textoReporte); }, [textoReporte, editadoManual]);
 
@@ -1547,8 +1667,9 @@ export default function ReportFaceRadiculopatia() {
       dict['Intensidad'] = `${intenTxt} ${esSin ? 'sin progresión distal a miotomas' : 'con progresión distal a miotomas'}`;
       delete dict['Progresión'];
     }
-    return ORDER.filter(lbl => dict[lbl]).map(lbl => formatLista(lbl, dict[lbl]));
-  }, [textos]);
+    const filas = ORDER.filter(lbl => dict[lbl]).map(lbl => formatLista(lbl, dict[lbl]));
+    return lang === 'en' ? filas.map(listaItemEN) : filas;
+  }, [textos, lang]);
 
   const listaVisual = useMemo(() => listaRender.map(({ label, txt }) => ({ k: label, v: txt })), [listaRender]);
 
@@ -1660,13 +1781,15 @@ export default function ReportFaceRadiculopatia() {
             <button onClick={() => router.push('/Reporte')} style={{ display:'flex', alignItems:'center', justifyContent:'center', width:38, height:38, borderRadius:'50%', background:'#1C1C1C', border:'2px solid #c44900', cursor:'pointer', padding:8, transition:'background 0.15s' }}
               onMouseEnter={e => { e.currentTarget.style.background='#c44900'; }}
               onMouseLeave={e => { e.currentTarget.style.background='#1C1C1C'; }}>
-              <img src="/assets/IconSVG/I_Crop.svg" alt="Regresar" style={{ width:18, height:18, filter:'invert(1)' }} />
+              <img src="/assets/IconSVG/I_Crop.svg" alt={t(ui.regresar, lang)} style={{ width:18, height:18, filter:'invert(1)' }} />
             </button>
           </div>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'center' }}>
-            <input type="text" value={nombrePaciente} onChange={e => setNombrePaciente(e.target.value)} placeholder="Nombre del paciente" style={{ width:580, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:7, padding:'6px 14px', color:'#fff', fontSize:13, outline:'none', boxSizing:'border-box', textAlign:'center' }} />
+            <input type="text" value={nombrePaciente} onChange={e => setNombrePaciente(e.target.value)} placeholder={t(ui.nombrePacientePlaceholder, lang)} style={{ width:580, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:7, padding:'6px 14px', color:'#fff', fontSize:13, outline:'none', boxSizing:'border-box', textAlign:'center' }} />
           </div>
-          <div />
+          <div style={{ display:'flex', justifyContent:'flex-end', alignItems:'center' }}>
+            <TranslateButton />
+          </div>
         </div>
 
         {/* ── Zona centrada ── */}
@@ -1692,13 +1815,13 @@ export default function ReportFaceRadiculopatia() {
 
               {/* Selector de arte de la base */}
               <div style={{ position:'absolute', top:8, right:8, zIndex:30 }}>
-                <button onClick={() => setShowArteMenu(v => !v)} title="Cambiar arte de la base" style={{ width:28, height:28, borderRadius:'50%', background:'rgba(0,0,0,0.45)', border:'1px solid rgba(255,255,255,0.15)', color:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', padding:0, fontSize:18, lineHeight:1, fontWeight:700 }}>⋮</button>
+                <button onClick={() => setShowArteMenu(v => !v)} title={t(ui.cambiarArte, lang)} style={{ width:28, height:28, borderRadius:'50%', background:'rgba(0,0,0,0.45)', border:'1px solid rgba(255,255,255,0.15)', color:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', padding:0, fontSize:18, lineHeight:1, fontWeight:700 }}>⋮</button>
                 {showArteMenu && (
                   <>
                     <div onClick={() => setShowArteMenu(false)} style={{ position:'fixed', inset:0, zIndex:30 }} />
                     <div style={{ position:'absolute', top:34, right:0, zIndex:31, background:'#1a1a1a', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:6, minWidth:160, boxShadow:'0 6px 24px rgba(0,0,0,0.5)' }}>
-                      <p style={{ color:'rgba(255,255,255,0.45)', fontSize:10, textTransform:'uppercase', letterSpacing:0.6, margin:'4px 10px 6px' }}>Arte de la base</p>
-                      {[['normal','Esquemático'],['artistico','Artístico']].map(([id,label]) => (
+                      <p style={{ color:'rgba(255,255,255,0.45)', fontSize:10, textTransform:'uppercase', letterSpacing:0.6, margin:'4px 10px 6px' }}>{t(ui.arteBase, lang)}</p>
+                      {[['normal', t(ui.arteEsquematico, lang)],['artistico', t(ui.arteArtistico, lang)]].map(([id,label]) => (
                         <button key={id} onClick={() => { setArteId(id); setShowArteMenu(false); }} style={{ display:'flex', alignItems:'center', gap:8, width:'100%', textAlign:'left', padding:'8px 10px', borderRadius:7, border:'none', background: arteId===id ? 'rgba(249,115,22,0.18)' : 'transparent', color: arteId===id ? '#f97316' : '#fff', fontSize:13, fontWeight:600, cursor:'pointer' }}
                           onMouseEnter={e => { if (arteId!==id) e.currentTarget.style.background='rgba(255,255,255,0.06)'; }}
                           onMouseLeave={e => { if (arteId!==id) e.currentTarget.style.background='transparent'; }}>
@@ -1770,7 +1893,7 @@ export default function ReportFaceRadiculopatia() {
 
             {/* Selector de pestaña */}
             <div style={{ display:'flex', borderBottom:'1px solid rgba(255,255,255,0.07)', padding:'8px 16px 0' }}>
-              {[['reporte','Reporte'],['lista','Lista']].map(([id, label]) => (
+              {[['reporte', t(ui.tabReporte, lang)], ['lista', t(ui.tabLista, lang)]].map(([id, label]) => (
                 <button key={id} onClick={() => setActiveTab(id)} style={{ padding:'6px 20px', marginRight:4, borderRadius:'7px 7px 0 0', fontSize:12, fontWeight:600, border:'none', cursor:'pointer', background: activeTab === id ? '#f97316' : 'rgba(255,255,255,0.06)', color: activeTab === id ? '#fff' : 'rgba(255,255,255,0.4)', borderBottom: activeTab === id ? '2px solid #f97316' : '2px solid transparent' }}>{label}</button>
               ))}
             </div>
@@ -1779,8 +1902,14 @@ export default function ReportFaceRadiculopatia() {
             {activeTab === 'reporte' && (
               <div style={{ padding:'10px 16px 14px' }}>
                 {textoFinal
-                  ? <textarea value={textoFinal} onChange={e => { setTextoEditado(e.target.value); setEditadoManual(true); }} rows={3} style={{ width:'100%', boxSizing:'border-box', resize:'vertical', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, padding:'7px 10px', color:'rgba(255,255,255,0.85)', fontSize:13, lineHeight:1.55, outline:'none', fontFamily:'inherit' }} />
-                  : <p style={{ color:'rgba(255,255,255,0.2)', fontSize:13, fontStyle:'italic', margin:'2px 0' }}>Sin conclusiones aún.</p>
+                  ? <>
+                      <textarea value={textoFinal} onChange={e => { setTextoEditado(e.target.value); setEditadoManual(true); }} rows={3} style={{ width:'100%', boxSizing:'border-box', resize:'vertical', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, padding:'7px 10px', color:'rgba(255,255,255,0.85)', fontSize:13, lineHeight:1.55, outline:'none', fontFamily:'inherit' }} />
+                      {/* Texto editado a mano: queda "congelado" y el cambio de idioma no lo traduce (igual que la app) */}
+                      {editadoManual && (
+                        <p style={{ color:'rgba(249,115,22,0.75)', fontSize:11, fontStyle:'italic', margin:'4px 0 0' }}>{t(ui.avisoTextoManual, lang)}</p>
+                      )}
+                    </>
+                  : <p style={{ color:'rgba(255,255,255,0.2)', fontSize:13, fontStyle:'italic', margin:'2px 0' }}>{t(ui.sinConclusiones, lang)}</p>
                 }
                 {(session?.user?.name || session?.user?.email) && (
                   <div style={{ marginTop:7, paddingTop:6, borderTop:'1px solid rgba(255,255,255,0.06)', display:'flex', gap:16, flexWrap:'wrap' }}>
@@ -1799,14 +1928,14 @@ export default function ReportFaceRadiculopatia() {
                   <div>
                     <div style={{ display:'flex', alignItems:'center', gap:8, padding:'5px 8px', marginBottom:4, borderRadius:7, background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)' }}>
                       <span style={{ width:6, height:6, borderRadius:'50%', background:'#f97316', flexShrink:0 }} />
-                      <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80 }}>Fibras</span>
-                      <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12 }}>Sensitiva</span>
+                      <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80 }}>{lang === 'en' ? NOMBRE_EN('Fibras') : 'Fibras'}</span>
+                      <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12 }}>{lang === 'en' ? NOMBRE_EN('Sensitiva') : 'Sensitiva'}</span>
                     </div>
                     {sensPatologia && (
                       <div style={{ display:'flex', alignItems:'center', gap:8, padding:'5px 8px', marginBottom:4, borderRadius:7, background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)' }}>
                         <span style={{ width:6, height:6, borderRadius:'50%', background:'#f97316', flexShrink:0 }} />
-                        <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80 }}>Patología</span>
-                        <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12 }}>{sensPatologia}</span>
+                        <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80 }}>{trSection(STR, 'titulos', 'Patología', lang)}</span>
+                        <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12 }}>{lang === 'en' ? NOMBRE_EN(sensPatologia) : sensPatologia}</span>
                       </div>
                     )}
                     {['C6-C7','S1'].map(lvl => {
@@ -1816,8 +1945,8 @@ export default function ReportFaceRadiculopatia() {
                       return (
                         <div key={lvl} style={{ display:'flex', alignItems:'center', gap:8, padding:'5px 8px', marginBottom:4, borderRadius:7, background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)' }}>
                           <span style={{ width:6, height:6, borderRadius:'50%', background:'#f97316', flexShrink:0 }} />
-                          <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80 }}>Nivel</span>
-                          <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12 }}>{lvl} {sideTxt}</span>
+                          <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80 }}>{trSection(STR, 'titulos', 'Nivel', lang)}</span>
+                          <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12 }}>{lvl} {lang === 'en' ? NOMBRE_EN(sideTxt) : sideTxt}</span>
                         </div>
                       );
                     })}
@@ -1831,7 +1960,7 @@ export default function ReportFaceRadiculopatia() {
                         <span style={{ color:'rgba(255,255,255,0.45)', fontSize:11, fontWeight:600, minWidth:80, flexShrink:0 }}>{label}</span>
                         <span style={{ color:'rgba(255,255,255,0.85)', fontSize:12, flex:1 }}>{txt}</span>
                       </div>
-                    )) : <p style={{ color:'rgba(255,255,255,0.2)', fontSize:13, fontStyle:'italic', margin:'2px 0' }}>Sin datos aún.</p>}
+                    )) : <p style={{ color:'rgba(255,255,255,0.2)', fontSize:13, fontStyle:'italic', margin:'2px 0' }}>{t(ui.sinDatosAun, lang)}</p>}
                   </div>
                 )}
               </div>
@@ -1861,16 +1990,16 @@ export default function ReportFaceRadiculopatia() {
           <div onClick={()=>setCtxMenu(null)} style={{ position:'fixed', inset:0, zIndex:9998 }} />
           <div onMouseDown={e=>e.stopPropagation()} style={{ position:'fixed', left:ctxMenu.x, top:ctxMenu.y, zIndex:9999, background:'#1e1e1e', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'6px 0', minWidth:170, boxShadow:'0 8px 32px rgba(0,0,0,0.55)', userSelect:'none' }}>
             <div style={{ padding:'4px 14px 8px', borderBottom:'1px solid rgba(255,255,255,0.08)', marginBottom:4 }}>
-              <span style={{ color:'rgba(255,255,255,0.35)', fontSize:11 }}>Símbolo</span>
+              <span style={{ color:'rgba(255,255,255,0.35)', fontSize:11 }}>{t(ui.simbolo, lang)}</span>
             </div>
             <div style={{ padding:'2px 8px', display:'flex', alignItems:'center', gap:6 }}>
-              <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>Tamaño</span>
+              <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>{t(ui.tamano, lang)}</span>
               <button onClick={()=>redimensionarFigura(ctxMenu.id,-SIZE_STEP)} style={{ width:28, height:28, borderRadius:7, background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,255,255,0.12)', color:'#fff', fontSize:16, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>−</button>
               <button onClick={()=>redimensionarFigura(ctxMenu.id,+SIZE_STEP)} style={{ width:28, height:28, borderRadius:7, background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,255,255,0.12)', color:'#fff', fontSize:16, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>+</button>
             </div>
             {ctxMenu.isSymbol && (
               <div style={{ padding:'2px 8px', display:'flex', alignItems:'center', gap:6 }}>
-                <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>Rotar</span>
+                <span style={{ color:'rgba(255,255,255,0.5)', fontSize:12, flex:1, paddingLeft:6 }}>{t(ui.rotar, lang)}</span>
                 <button onClick={()=>rotarFigura(ctxMenu.id,-ROTATE_STEP)} style={{ width:28, height:28, borderRadius:7, background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,255,255,0.12)', color:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 </button>
@@ -1882,13 +2011,13 @@ export default function ReportFaceRadiculopatia() {
             {!ctxMenu.isSymbol && (
               <button onClick={()=>{ setCropState({id:ctxMenu.id,src:ctxMenu.src}); setCtxMenu(null); }} style={{ width:'100%', padding:'8px 14px', background:'none', border:'none', cursor:'pointer', color:'rgba(255,255,255,0.75)', fontSize:13, textAlign:'left', display:'flex', alignItems:'center', gap:10 }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.364-6.364a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/></svg>
-                Editar foto
+                {t(ui.editarFoto, lang)}
               </button>
             )}
             <div style={{ borderTop:'1px solid rgba(255,255,255,0.08)', margin:'6px 0 2px' }} />
             <button onClick={()=>{ eliminarFigura(ctxMenu.id); setCtxMenu(null); }} style={{ width:'100%', padding:'8px 14px', background:'none', border:'none', cursor:'pointer', color:'#f87171', fontSize:13, textAlign:'left', display:'flex', alignItems:'center', gap:10 }}>
               <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              Eliminar
+              {t(ui.eliminar, lang)}
             </button>
           </div>
         </>
@@ -1898,12 +2027,12 @@ export default function ReportFaceRadiculopatia() {
       {showComentarioModal && (
         <div style={{ position:'fixed', inset:0, zIndex:10000, background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
           <div style={{ background:'#1a1a1a', border:'1px solid rgba(255,255,255,0.1)', borderRadius:16, padding:24, width:'100%', maxWidth:480 }}>
-            <h3 style={{ color:'#fff', fontSize:16, fontWeight:700, margin:'0 0 4px' }}>Comentario</h3>
-            <p style={{ color:'rgba(255,255,255,0.4)', fontSize:12, margin:'0 0 14px' }}>Se agregará al informe como nota adicional</p>
-            <textarea value={comentarioTemp} onChange={e => setComentarioTemp(e.target.value)} rows={5} placeholder="Escribe aquí tu comentario..." style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'10px 12px', color:'#fff', fontSize:13, resize:'vertical', outline:'none', fontFamily:'inherit' }} />
+            <h3 style={{ color:'#fff', fontSize:16, fontWeight:700, margin:'0 0 4px' }}>{t(ui.comentario, lang)}</h3>
+            <p style={{ color:'rgba(255,255,255,0.4)', fontSize:12, margin:'0 0 14px' }}>{t(ui.comentarioAyuda, lang)}</p>
+            <textarea value={comentarioTemp} onChange={e => setComentarioTemp(e.target.value)} rows={5} placeholder={t(ui.comentarioPlaceholder, lang)} style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'10px 12px', color:'#fff', fontSize:13, resize:'vertical', outline:'none', fontFamily:'inherit' }} />
             <div style={{ display:'flex', gap:10, marginTop:14 }}>
-              <button onClick={() => { setComentarioLista(comentarioTemp); setShowComentarioModal(false); }} style={{ flex:1, padding:'9px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:600, fontSize:14, cursor:'pointer' }}>Guardar</button>
-              <button onClick={() => setShowComentarioModal(false)} style={{ flex:1, padding:'9px 0', borderRadius:10, border:'1px solid rgba(255,255,255,0.12)', background:'transparent', color:'rgba(255,255,255,0.5)', fontSize:14, cursor:'pointer' }}>Cancelar</button>
+              <button onClick={() => { setComentarioLista(comentarioTemp); setShowComentarioModal(false); }} style={{ flex:1, padding:'9px 0', borderRadius:10, border:'none', background:'#f97316', color:'#fff', fontWeight:600, fontSize:14, cursor:'pointer' }}>{t(ui.guardar, lang)}</button>
+              <button onClick={() => setShowComentarioModal(false)} style={{ flex:1, padding:'9px 0', borderRadius:10, border:'1px solid rgba(255,255,255,0.12)', background:'transparent', color:'rgba(255,255,255,0.5)', fontSize:14, cursor:'pointer' }}>{t(ui.cancelar, lang)}</button>
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import fs from 'fs';
 import path from 'path';
+import { pdfLabel } from '@/lib/i18n/pdfLabels';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -156,7 +157,7 @@ function wrapText(text, font, fontSize, maxWidth) {
 
 async function buildPage1(pdfDoc, {
   finalConclusion, userData, baseImgBytes, overlayBytesArr, figurasData,
-  topLeftText, plantillaId, fontRegular, fontBold, fontLight, laminaSize,
+  topLeftText, plantillaId, fontRegular, fontBold, fontLight, laminaSize, lang,
 }) {
   const page = pdfDoc.addPage([PW, PH]);
 
@@ -280,7 +281,7 @@ async function buildPage1(pdfDoc, {
   const BLACK      = rgb(0.07, 0.07, 0.07);
   const TEXT_FLOOR = FTR_Y + FTR_SZ + 10;
 
-  page.drawText('Diagnóstico', {
+  page.drawText(pdfLabel('diagnostico', lang), {
     x: DIAG_X, y: TITLE_Y,
     font: fontBold, size: 9,
     color: BLACK,
@@ -376,6 +377,7 @@ export async function POST(req) {
       userData        = {},
       topLeftText     = '',
       plantillaId     = 'none',
+      lang            = 'es',   // idioma del reporte; solo afecta los rótulos fijos
     } = body;
 
     const pdfDoc = await PDFDocument.create();
@@ -407,7 +409,7 @@ export async function POST(req) {
     await buildPage1(pdfDoc, {
       finalConclusion, userData, baseImgBytes, overlayBytesArr,
       figurasData: figuras, topLeftText, plantillaId,
-      fontRegular, fontBold, fontLight, laminaSize,
+      fontRegular, fontBold, fontLight, laminaSize, lang,
     });
 
     const pdfBytes = await pdfDoc.save({ useObjectStreams: false, addDefaultPage: false });

@@ -3,6 +3,7 @@ import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import fs from 'fs';
 import path from 'path';
+import { pdfLabel } from '@/lib/i18n/pdfLabels';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -252,7 +253,7 @@ function justifyLine(page, line, isLast, x, y, font, fontSize, colWidth, color) 
 
 async function buildPage1(pdfDoc, {
   finalConclusion, userData, baseImgBytes, overlayBytesArr, figurasData,
-  topLeftText, plantillaId, fontRegular, fontBold, fontLight, laminaSize,
+  topLeftText, plantillaId, fontRegular, fontBold, fontLight, laminaSize, lang,
 }) {
   const page = pdfDoc.addPage([PW, PH]);
 
@@ -376,7 +377,7 @@ async function buildPage1(pdfDoc, {
   const BLACK      = rgb(0.07, 0.07, 0.07);
   const TEXT_FLOOR = FTR_Y + FTR_SZ + 10;
 
-  page.drawText('Diagnóstico', {
+  page.drawText(pdfLabel('diagnostico', lang), {
     x: DIAG_X, y: TITLE_Y,
     font: fontBold, size: 9,
     color: BLACK,
@@ -463,7 +464,7 @@ async function buildPage1(pdfDoc, {
 
 async function buildPage2(pdfDoc, {
   listaVisual, comentarioLista, imgListaBytes, plantillaId,
-  fontRegular, fontBold,
+  fontRegular, fontBold, lang,
 }) {
   const page = pdfDoc.addPage([PW, PH]);
 
@@ -490,7 +491,7 @@ async function buildPage2(pdfDoc, {
   const RX         = LX + COL_W + COL_GAP;
 
   let ly = TOP_Y - 30;
-  page.drawText('Estudio', {
+  page.drawText(pdfLabel('estudio', lang), {
     x: LX, y: ly,
     font: fontBold, size: 9, color: rgb(0.07, 0.07, 0.07),
   });
@@ -513,7 +514,7 @@ async function buildPage2(pdfDoc, {
   }
 
   let ry = TOP_Y - 30;
-  page.drawText('Comentario', {
+  page.drawText(pdfLabel('comentario', lang), {
     x: RX, y: ry,
     font: fontBold, size: 9, color: rgb(0.07, 0.07, 0.07),
   });
@@ -567,6 +568,7 @@ export async function POST(req) {
       userData        = {},
       topLeftText     = '',
       plantillaId     = 'none',
+      lang            = 'es',   // idioma del reporte; solo afecta los rótulos fijos
     } = body;
 
     const pdfDoc = await PDFDocument.create();
@@ -606,14 +608,14 @@ export async function POST(req) {
     await buildPage1(pdfDoc, {
       finalConclusion, userData, baseImgBytes, overlayBytesArr,
       figurasData: figuras, topLeftText, plantillaId,
-      fontRegular, fontBold, fontLight, laminaSize,
+      fontRegular, fontBold, fontLight, laminaSize, lang,
     });
 
     const hayPag2 = (comentarioLista && comentarioLista.trim().length > 0) || !!imgListaBytes;
     if (hayPag2) {
       await buildPage2(pdfDoc, {
         listaVisual, comentarioLista, imgListaBytes, plantillaId,
-        fontRegular, fontBold,
+        fontRegular, fontBold, lang,
       });
     }
 

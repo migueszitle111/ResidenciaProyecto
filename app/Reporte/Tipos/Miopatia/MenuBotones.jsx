@@ -3,16 +3,21 @@ import { useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import LinkUploaderModal from '../../../components/LinkUploaderModal';
 import { guardarReportePendiente, useReportePrevio } from '@/lib/reportePendiente';
+import { useLanguage } from '@/src/context/LanguageContext';
+import { t } from '@/lib/i18n/translate';
+import { ui } from '@/lib/i18n/ui';
+import { getReportStrings } from '@/lib/i18n/reportStrings';
 import './Style.css';
 
 const STUDY_KEY    = 'Miopatia';
 const STUDY_PREFIX = `mEDXpro${STUDY_KEY}`;
+const STUDY_TITLE  = getReportStrings('miopatia').studyTitle;
 
 const PLANTILLAS = [
-  { id: 'A',    label: 'Plantilla A',  ring: '#ffffff', dot: '#111111' },
-  { id: 'B',    label: 'Plantilla B',  ring: '#f97316', dot: '#f97316' },
-  { id: 'C',    label: 'Plantilla C',  ring: '#888888', dot: '#888888' },
-  { id: 'none', label: 'Sin plantilla',ring: '#cccccc', dot: '#cccccc' },
+  { id: 'A',    label: ui.plantillaA,   ring: '#ffffff', dot: '#111111' },
+  { id: 'B',    label: ui.plantillaB,   ring: '#f97316', dot: '#f97316' },
+  { id: 'C',    label: ui.plantillaC,   ring: '#888888', dot: '#888888' },
+  { id: 'none', label: ui.sinPlantilla, ring: '#cccccc', dot: '#cccccc' },
 ];
 
 let _unnamedCounter = 0;
@@ -31,18 +36,19 @@ const buildBaseName = (paciente) => {
 };
 
 function PlantillaModal({ onSelect, onClose }) {
+  const { lang } = useLanguage();
   return (
     <div className="fixed inset-0 bg-black/60 z-[99999] flex items-center justify-center p-4">
       <div className="bg-[#1a1a1a] border-2 border-orange-500 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-5">
-          <h3 className="text-white font-bold text-xl">Elige una plantilla</h3>
+          <h3 className="text-white font-bold text-xl">{t(ui.eligePlantilla, lang)}</h3>
           <button onClick={onClose} className="text-white text-2xl font-bold leading-none">✕</button>
         </div>
         <div className="grid grid-cols-2 gap-3 mb-5">
           {PLANTILLAS.map(p => (
             <button key={p.id} onClick={() => onSelect(p.id)}
               className="flex flex-col items-center justify-between gap-4 bg-[#0d0d0d] rounded-2xl py-5 px-3 hover:bg-[#1a1a1a] transition-all border border-white/5">
-              <span className="text-white font-bold text-sm">{p.label}</span>
+              <span className="text-white font-bold text-sm">{t(p.label, lang)}</span>
               <span style={{ width:64, height:64, borderRadius:'50%', border:`5px solid ${p.ring}`, background: p.ring==='#ccc'?'#b0b0b0':'transparent', display:'flex', alignItems:'center', justifyContent:'center' }}>
                 <span style={{ width:36, height:36, borderRadius:'50%', background: p.dot }} />
               </span>
@@ -50,7 +56,7 @@ function PlantillaModal({ onSelect, onClose }) {
           ))}
         </div>
         <button onClick={onClose} className="w-full border-2 border-orange-500 text-orange-500 font-bold py-3 rounded-full text-sm hover:bg-orange-500/10 transition-colors tracking-widest">
-          CANCELAR
+          {t(ui.cancelarMayus, lang)}
         </button>
       </div>
     </div>
@@ -58,11 +64,12 @@ function PlantillaModal({ onSelect, onClose }) {
 }
 
 function ProgressModal({ progress, onClose }) {
+  const { lang } = useLanguage();
   return (
     <div className="fixed inset-0 bg-black/80 z-[99999] flex items-center justify-center p-4">
       <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl w-full max-w-xs p-6 shadow-2xl text-center">
         <div className="w-12 h-12 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-white font-semibold mb-2">Procesando…</p>
+        <p className="text-white font-semibold mb-2">{t(ui.procesando, lang)}</p>
         <div className="w-full bg-white/10 rounded-full h-2 mb-1">
           <div className="bg-orange-500 h-2 rounded-full transition-all" style={{ width: `${progress}%` }} />
         </div>
@@ -73,27 +80,28 @@ function ProgressModal({ progress, onClose }) {
 }
 
 function SuccessModal({ filename, pdfUrl, onAbrir, onLink, onClose, onEnmg }) {
+  const { lang } = useLanguage();
   return (
     <div className="fixed inset-0 bg-black/70 z-[99999] flex items-center justify-center p-4">
       <div className="bg-[#111] border-2 border-orange-500 rounded-2xl w-full max-w-sm p-6 shadow-2xl text-center relative">
         <button onClick={onClose} className="absolute top-3 right-4 text-white text-xl font-bold leading-none">✕</button>
-        <p className="text-orange-400 font-bold text-xl mb-1">¡Reporte listo!</p>
+        <p className="text-orange-400 font-bold text-xl mb-1">{t(ui.reporteListo, lang)}</p>
         <p className="text-white font-semibold text-sm mb-1 break-all">{filename}</p>
-        <p className="text-slate-400 text-xs mb-2">Guardado en Descargas</p>
+        <p className="text-slate-400 text-xs mb-2">{t(ui.guardadoDescargas, lang)}</p>
         <div className="flex gap-3 mt-4">
           {pdfUrl && (
             <button onClick={onAbrir} className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-full text-sm transition-colors">
-              ABRIR
+              {t(ui.abrirMayus, lang)}
             </button>
           )}
           <button onClick={onLink} className="flex-1 border-2 border-white/30 text-white font-bold py-3 rounded-full text-sm hover:bg-white/10 transition-colors">
-            LINK
+            {t(ui.linkMayus, lang)}
           </button>
         </div>
         {/* Ir al reporte ENMG (redactar) para hacer el otro reporte del mismo estudio */}
         <button type="button" onClick={onEnmg}
           className="w-full mt-3 border-2 border-white/15 text-slate-200 font-bold py-3 rounded-full text-sm hover:border-orange-500 hover:text-orange-400 transition-colors">
-          Agregar reporte de Electroneuromiografía
+          {t(ui.agregarReporteEnmg, lang)}
         </button>
       </div>
     </div>
@@ -160,6 +168,7 @@ const PDF_LAM_H = 620;
 
 export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [], figuras = [], laminaSize = { w: 690, h: 620 }, listaVisual = [], imgLista = null, comentarioLista = '', arteId = 'normal', onBack: _onBack, onReset, isOpen = false, onClose: notifyClose }) {
   const { data: session } = useSession();
+  const { lang } = useLanguage();
   // ENMG generado antes (se envía en el mismo link que este esquema)
   const previoEnmg = useReportePrevio('enmg');
 
@@ -200,6 +209,7 @@ export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [],
       comentarioLista,
       plantillaId,
       arteId,
+      lang, // la ruta traduce sus rótulos fijos (Diagnóstico/Estudio/Comentario)
       userData: {
         name:         session?.user?.name,
         lastname:     session?.user?.lastname,
@@ -239,7 +249,7 @@ export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [],
       // Si hay un ENMG generado antes, se abre el Link con los dos reportes
       if (await previoEnmg.buscar()) setShowLinkUploader(true); else setShowSuccess(true);
     } catch (e) {
-      alert('Error al exportar PDF: ' + e.message);
+      alert(t(ui.errorExportarPdf, lang) + e.message);
       setProcessing(false);
     }
   };
@@ -270,8 +280,8 @@ export default function ExportBar({ nombrePaciente, textoReporte, activeOv = [],
           session={session}
           onClose={closeLinkUploader}
           studyKey={STUDY_KEY}
-          defaultTitle={nombrePaciente ? `Miopatía – ${nombrePaciente}` : 'Miopatía'}
-          fallbackTitle={`Miopatía – ${nombrePaciente || 'Paciente'}`}
+          defaultTitle={nombrePaciente ? `${t(STUDY_TITLE, lang)} – ${nombrePaciente}` : t(STUDY_TITLE, lang)}
+          fallbackTitle={`${t(STUDY_TITLE, lang)} – ${nombrePaciente || (lang === 'en' ? 'Patient' : 'Paciente')}`}
         />
       )}
     </>

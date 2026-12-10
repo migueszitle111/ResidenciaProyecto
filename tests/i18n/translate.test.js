@@ -1,7 +1,7 @@
 // Fase 0 del plan de traducción (PLAN_TRADUCCION_REPORTES_WEB.md):
 // helpers puros de lib/i18n.
 import { describe, it, expect } from 'vitest';
-import { t, tr, trSection, joinConY, isLang } from '@/lib/i18n/translate';
+import { t, tr, trSection, trPorValor, joinConY, isLang } from '@/lib/i18n/translate';
 import { getReportStrings, REPORT_STRINGS } from '@/lib/i18n/reportStrings';
 import { ui } from '@/lib/i18n/ui';
 import { pdfLabel, PDF_LABELS } from '@/lib/i18n/pdfLabels';
@@ -65,6 +65,26 @@ describe('trSection()', () => {
     expect(trSection(NEURO, 'nombres', 'Hereditaria', 'en')).toBe('Hereditary');
     expect(trSection(NEURO, 'nombres', 'Hereditaria', 'es')).toBe('Hereditaria');
     expect(trSection(NEURO, 'nombres', 'NoExiste', 'en')).toBe('NoExiste');
+  });
+});
+
+describe('trPorValor()', () => {
+  const AUD = getReportStrings('auditiva');
+  it('traduce por value cuando el español coincide', () => {
+    expect(trPorValor(AUD, 'textos', 'rostral', ' A través de región rostral del tallo cerebral', 'en'))
+      .toBe(' Through the rostral region of the brainstem');
+  });
+  it('acepta el value sin el lado (izquierdo/derecho/bilateral)', () => {
+    expect(trPorValor(AUD, 'textos', 'izquierdonervio_auditivo', '; topográficamente a nivel de nervio auditivo.', 'en'))
+      .toBe('; topographically at the level of the auditory nerve.');
+  });
+  it('si el value se reutiliza con otro texto, NO usa esa traducción (cae al texto)', () => {
+    expect(trPorValor(AUD, 'textos', 'rostral', 'Topográficamente en región rostral (III-V),', 'en'))
+      .toBe('Topographically in the rostral region (III-V),');
+  });
+  it('en español devuelve el texto tal cual y sin traducción deja el español', () => {
+    expect(trPorValor(AUD, 'textos', 'rostral', 'X', 'es')).toBe('X');
+    expect(trPorValor(AUD, 'textos', 'no_existe', 'texto raro', 'en')).toBe('texto raro');
   });
 });
 

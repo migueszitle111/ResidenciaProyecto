@@ -73,9 +73,29 @@ export async function POST(req) {
 
     console.log("[purge] Archivos encontrados:", files?.length ?? 0);
 
-    if (files?.length) {
+    // No borrar de Storage archivos que otro link sigue usando (p. ej. un link
+    // renovado desde la app reutiliza los mismos storage_path).
+    let filesToRemove = files || [];
+    if (filesToRemove.length) {
+      const { data: shared, error: sharedError } = await supabaseAdmin
+        .from("share_link_files")
+        .select("storage_path")
+        .in("storage_path", filesToRemove.map((f) => f.storage_path))
+        .neq("link_id", link.id);
+      if (sharedError) {
+        console.error("[purge] Error verificando archivos compartidos:", sharedError.message);
+        return NextResponse.json({ ok: false, error: "No se pudo verificar los archivos" }, { status: 500 });
+      }
+      const sharedPaths = new Set((shared || []).map((s) => s.storage_path));
+      if (sharedPaths.size) {
+        console.log("[purge] Archivos conservados (usados por otro link):", sharedPaths.size);
+      }
+      filesToRemove = filesToRemove.filter((f) => !sharedPaths.has(f.storage_path));
+    }
+
+    if (filesToRemove.length) {
       const KNOWN_BUCKETS = ['report-packages', 'monitoreo-packages', 'reportesnormales-packages'];
-      const filesByBucket = files.reduce((acc, file) => {
+      const filesByBucket = filesToRemove.reduce((acc, file) => {
         const bucket = getBucketFromPath(file.storage_path);
         const pathInBucket = getPathWithoutBucket(file.storage_path);
         if (!acc[bucket]) acc[bucket] = [];

@@ -3,6 +3,7 @@ import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import fs from 'fs';
 import path from 'path';
+import { pdfLabel } from '@/lib/i18n/pdfLabels';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -41,7 +42,9 @@ async function fetchLocalBytes(publicPath) {
     if (fs.existsSync(fsPath)) return new Uint8Array(fs.readFileSync(fsPath));
   } catch {}
   const imgPath = publicPath.startsWith('/assets/') ? publicPath.slice(7) : publicPath;
-  return fetchBytes(`${BACKEND_URL}/laminasImg${imgPath}`);
+  // Codificar cada segmento: los paths artísticos llevan espacios y acentos
+  const encoded = imgPath.split('/').map(encodeURIComponent).join('/');
+  return fetchBytes(`${BACKEND_URL}/laminasImg${encoded}`);
 }
 
 async function fetchRemoteBytes(url) {
@@ -363,7 +366,7 @@ async function buildPage1(pdfDoc, {
 
 async function buildPage2(pdfDoc, {
   listaVisual, comentarioLista, imgListaBytes, plantillaId,
-  fontRegular, fontBold,
+  fontRegular, fontBold, lang,
 }) {
   // Page 2 is also landscape (same dimensions as page 1)
   const page = pdfDoc.addPage([PW, PH]);
@@ -381,7 +384,8 @@ async function buildPage2(pdfDoc, {
 
   const hasPlantilla = plantillaId && plantillaId !== 'none';
   const TOP_Y    = hasPlantilla ? PH - 90 : PH - 75;
-  const BOT_Y    = hasPlantilla ? 40 : 20;
+  // La barra del pie de las plantillas llega hasta ~60pt (B) / ~50pt (A, C)
+  const BOT_Y    = hasPlantilla ? 75 : 20;
   const MARGIN_L = 184;
   const MARGIN_R = 108;
   const CONTENT_W = PW - MARGIN_L - MARGIN_R;
@@ -394,7 +398,7 @@ async function buildPage2(pdfDoc, {
 
   // Left col: Radiculopatia
   let ly = TOP_Y - 16;
-  page.drawText('Radiculopatía', {
+  page.drawText(pdfLabel('radiculopatia', lang), {
     x: LX, y: ly,
     font: fontBold, size: 9, color: rgb(0.07, 0.07, 0.07),
   });
@@ -418,7 +422,7 @@ async function buildPage2(pdfDoc, {
 
   // Right col: Comentario
   let ry = TOP_Y - 16;
-  page.drawText('Comentario', {
+  page.drawText(pdfLabel('comentario', lang), {
     x: RX, y: ry,
     font: fontBold, size: 9, color: rgb(0.07, 0.07, 0.07),
   });
@@ -440,8 +444,8 @@ async function buildPage2(pdfDoc, {
     if (tablaImg) {
       const { width: iw, height: ih } = tablaImg;
       const lowestCol  = Math.min(ly, ry);
-      const tablaTopY  = lowestCol - 120;
-      const maxH = Math.min(tablaTopY - BOT_Y - 10, 360);
+      const tablaTopY  = lowestCol - 40;
+      const maxH = Math.min(tablaTopY - BOT_Y, 360);
       if (maxH > 30) {
         const scale = Math.min(CONTENT_W / iw, maxH / ih, 0.55);
         const dw = iw * scale;
@@ -478,6 +482,7 @@ export async function POST(req) {
       postBase        = null,
       antBase         = null,
       laminaSize      = { w: 690, h: 620 },
+      lang            = 'es',   // idioma del reporte; solo afecta los rótulos fijos
     } = body;
 
     const pdfDoc = await PDFDocument.create();
@@ -552,7 +557,7 @@ export async function POST(req) {
     if (hayPag2) {
       await buildPage2(pdfDoc, {
         listaVisual, comentarioLista, imgListaBytes, plantillaId,
-        fontRegular, fontBold,
+        fontRegular, fontBold, lang,
       });
     }
 
@@ -562,7 +567,7 @@ export async function POST(req) {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': 'attachment; filename=reporte_radiculopatia.pdf',
+        'Content-Disposition': 'attachment; filename="Reporte radiculopatia.pdf"',
       },
     });
   } catch (err) {

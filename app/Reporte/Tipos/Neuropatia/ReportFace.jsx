@@ -16,6 +16,7 @@ import { checkDivsSegmentar2 } from './SelecSegmentariaNerv2';
 import { checkBILATERAL } from './SelectBILATERAL';
 import { checkSegtarBilateral } from './SelectBILATERALSEG';
 import './Style.css';
+import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
 
 // ── DropArea ───────────────────────────────────────────────────────
 const DropArea = ({ topLeftText, expandedDivs, setExpandedDivs }) => {
@@ -202,6 +203,8 @@ const Reporte = () => {
   const [copyConclusions, setCopyConclusions] = useState('');
   const [selectedImages, setSelectedImages] = useState([]);
   const [topLeftText, setTopLeftText]   = useState('');
+  // Si se viene del ENMG, el nombre del paciente se rellena con el del ENMG generado
+  usePacienteDeReportePrevio('enmg', setTopLeftText);
   const [expandedDivs, setExpandedDivs] = useState({});
   const imgRef    = useRef(null);
   const reportRef = useRef(null);

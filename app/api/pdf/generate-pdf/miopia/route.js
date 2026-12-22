@@ -3,6 +3,7 @@ import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import fs from 'fs';
 import path from 'path';
+import { pdfLabel } from '@/lib/i18n/pdfLabels';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -40,10 +41,33 @@ const OVERLAYS_MIO = {
   'Oculofaringea':        '/MiopatiaImg/MI_Oculofaringea.png',
 };
 
+const OVERLAYS_MIO_ARTISTICO = {
+  'Proximal':             '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Proximal.png',
+  'Distal':               '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distal.png',
+  'FacialImg':            '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia Facial.png',
+  'Cinturas':             '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia de Anillo Oseo.png',
+  'Duchenne/Becker':      '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia de Duchenne e Becker.png',
+  'Emery-Dreifuss':       '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia de Emery-Dreifuss.png',
+  'Facioescapulohumeral': '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia Facioescapulohumeral.png',
+  'Oculofaringea':        '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia Oculofaringea.png',
+  'GenePx':               '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Proximal.png',
+  'GeneDs':               '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distal.png',
+  'GeneFc':               '/MiopatiaImg/MiopatiaArtistico/Miopatia/A_MI_Distrofia Facial.png',
+};
+
+const OVERLAY_GROUPS = {
+  'Generalizada': ['GenePx', 'GeneDs', 'GeneFc'],
+};
+
 const PLANTILLAS_PDF = {
   A: { p1: 'PLANTILLA_A_VERTICAL-1.pdf', p2: 'PLANTILLA_A_VERTICAL-2.pdf' },
   B: { p1: 'PLANTILLA_B_VERTICAL-1.pdf', p2: 'PLANTILLA_B_VERTICAL-2.pdf' },
   C: { p1: 'PLANTILLA_C_VERTICAL-1.pdf', p2: 'PLANTILLA_C_VERTICAL-2.pdf' },
+};
+
+const ARTES_MIO_PATHS = {
+  normal:    '/MiopatiaImg/MI_Base_TR.png',
+  artistico: '/MiopatiaImg/MiopatiaArtistico/Elementos Individuales/A_Completo.png',
 };
 
 // ── helpers ──────────────────────────────────────────────────────────────────
@@ -65,7 +89,8 @@ async function fetchLocalBytes(publicPath) {
   // In production, images live in the backend under /laminasImg/
   // Strip leading /assets/ prefix if present (trigeminofacial uses /assets/TrigeminoFacialImg/...)
   const imgPath = publicPath.startsWith('/assets/') ? publicPath.slice(7) : publicPath;
-  return fetchBytes(`${BACKEND_URL}/laminasImg${imgPath}`);
+  const encoded = imgPath.split('/').map(encodeURIComponent).join('/');
+  return fetchBytes(`${BACKEND_URL}/laminasImg${encoded}`);
 }
 
 async function fetchRemoteBytes(url) {
@@ -139,7 +164,7 @@ function justifyLine(page, line, isLast, x, y, font, fontSize, colWidth, color) 
 
 async function buildPage1(pdfDoc, {
   finalConclusion, userData, baseImgBytes, overlayBytesArr, figurasData,
-  topLeftText, plantillaId, fontRegular, fontBold, fontLight, laminaSize,
+  topLeftText, plantillaId, fontRegular, fontBold, fontLight, laminaSize, lang,
 }) {
   const page = pdfDoc.addPage([PW, PH]);
 
@@ -254,7 +279,7 @@ async function buildPage1(pdfDoc, {
   const BLACK      = rgb(0.07, 0.07, 0.07);
   const TEXT_FLOOR = FTR_Y + FTR_SZ + 10;
 
-  page.drawText('Diagnóstico', {
+  page.drawText(pdfLabel('diagnostico', lang), {
     x: DIAG_X, y: TITLE_Y,
     font: fontBold, size: 9,
     color: BLACK,
@@ -264,12 +289,15 @@ async function buildPage1(pdfDoc, {
     .split('\n\n').map(p => p.trim()).filter(Boolean);
   let textY = TITLE_Y - 14;
 
+  // Justificado; la última línea de cada párrafo (o antes de un salto) queda a la izquierda
   for (const para of paragraphs) {
-    const lines = wrapText(para, fontRegular, FONT_SZ, DIAG_W);
-    for (const line of lines) {
-      if (textY < TEXT_FLOOR) break;
-      page.drawText(line, { x: DIAG_X, y: textY, font: fontRegular, size: FONT_SZ, color: BLACK });
-      textY -= LINE_H;
+    for (const renglon of para.split('\n')) {
+      const lines = wrapText(renglon.trim(), fontRegular, FONT_SZ, DIAG_W);
+      lines.forEach((line, i) => {
+        if (textY < TEXT_FLOOR) return;
+        justifyLine(page, line, i === lines.length - 1, DIAG_X, textY, fontRegular, FONT_SZ, DIAG_W, BLACK);
+        textY -= LINE_H;
+      });
     }
     textY -= 4;
   }
@@ -341,7 +369,7 @@ async function buildPage1(pdfDoc, {
 
 async function buildPage2(pdfDoc, {
   listaVisual, comentarioLista, imgListaBytes, plantillaId,
-  fontRegular, fontBold,
+  fontRegular, fontBold, lang,
 }) {
   const page = pdfDoc.addPage([PW, PH]);
 
@@ -368,7 +396,7 @@ async function buildPage2(pdfDoc, {
   const RX         = LX + COL_W + COL_GAP;
 
   let ly = TOP_Y - 30;
-  page.drawText('Estudio', {
+  page.drawText(pdfLabel('estudio', lang), {
     x: LX, y: ly,
     font: fontBold, size: 9, color: rgb(0.07, 0.07, 0.07),
   });
@@ -391,7 +419,7 @@ async function buildPage2(pdfDoc, {
   }
 
   let ry = TOP_Y - 30;
-  page.drawText('Comentario', {
+  page.drawText(pdfLabel('comentario', lang), {
     x: RX, y: ry,
     font: fontBold, size: 9, color: rgb(0.07, 0.07, 0.07),
   });
@@ -445,7 +473,11 @@ export async function POST(req) {
       userData        = {},
       topLeftText     = '',
       plantillaId     = 'none',
+      arteId          = 'normal',
+      lang            = 'es',   // idioma del reporte; solo afecta los rótulos fijos
     } = body;
+
+    const basePath = ARTES_MIO_PATHS[arteId] || ARTES_MIO_PATHS.normal;
 
     const pdfDoc = await PDFDocument.create();
     pdfDoc.registerFontkit(fontkit);
@@ -463,13 +495,15 @@ export async function POST(req) {
       return b ? pdfDoc.embedFont(b) : fontRegular;
     })();
 
-    const ovPaths = activeOv
-      .map(key => OVERLAYS_MIO[key])
+    const resolveOv = (k) => (arteId === 'artistico' ? OVERLAYS_MIO_ARTISTICO[k] : null) || OVERLAYS_MIO[k];
+    const expandedKeys = activeOv.flatMap(k => OVERLAY_GROUPS[k] || [k]);
+    const ovPaths = expandedKeys
+      .map(resolveOv)
       .filter(Boolean)
       .filter((p, i, arr) => arr.indexOf(p) === i);
 
     const [baseImgBytes, imgListaBytes, ...overlayBytesArr] = await Promise.all([
-      fetchLocalBytes('/MiopatiaImg/MI_Base_TR.png'),
+      fetchLocalBytes(basePath),
       fetchRemoteBytes(imgListaUrl),
       ...ovPaths.map(p => fetchLocalBytes(p)),
     ]);
@@ -477,14 +511,14 @@ export async function POST(req) {
     await buildPage1(pdfDoc, {
       finalConclusion, userData, baseImgBytes, overlayBytesArr,
       figurasData: figuras, topLeftText, plantillaId,
-      fontRegular, fontBold, fontLight, laminaSize,
+      fontRegular, fontBold, fontLight, laminaSize, lang,
     });
 
     const hayPag2 = (comentarioLista && comentarioLista.trim().length > 0) || !!imgListaBytes;
     if (hayPag2) {
       await buildPage2(pdfDoc, {
         listaVisual, comentarioLista, imgListaBytes, plantillaId,
-        fontRegular, fontBold,
+        fontRegular, fontBold, lang,
       });
     }
 
@@ -494,7 +528,7 @@ export async function POST(req) {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': 'attachment; filename=reporte_miopatia.pdf',
+        'Content-Disposition': 'attachment; filename="Reporte miopatia.pdf"',
       },
     });
   } catch (err) {

@@ -103,7 +103,7 @@ function getListItem(c) {
 
   if (/^evolucion/i.test(val))
     return { k: 'Evolución', v: clean(title) };
-  if (/^(MEDIANO|INTEROSEOANTERIOR|ACCESORIO|AXILAR|MUSCULOCUTANEO|RADIAL|RADIAL_SUPERFICIAL|INTEROSEO_POSTERIOR|SUPRAESCAPULAR|ULNAR|DORSAL_CUTANEO|FRENICO|TORACODORSAL|TORACICO_LARGO|ANTEBRAQUIAL_CUTANEO|ANTEBRAQUIAL_LATERAL|CIATICO|GLUTEO_INFERIOR|GLUTEO_MEDIO|FEMORAL|FEMOROCUTÁNEO_LATERAL|SAFENO|OBTURADOR|NERVIO_PERONEO|PERONEO_SUPERFICIAL|PERONEO_PROFUNDO|TIBIAL|SURAL|PLANTAR_MEDIAL|PLANTAR_LATERAL|ILIOINGUINAL|PUDENDO|FACIAL)/i.test(val))
+  if (/^(MEDIANO|INTERANT|ACCESORIO|AXILAR|MUSCULOCUTANEO|RADIAL|RADIALSUP|INTEROSEOPOST|SUPRAESCAPULAR|ULNAR|DORSALCUTANEO|FRENICO|TORACODORSAL|TORACICOLA|ANTEBRAQUIALCUT|ANTEBRLATE|CIATICO|GLUTEOINF|GLUTEOMED|FEMORAL|FEMOROCUTÁNEO_LATERAL|SAFENO|OBTURADOR|NERVIO_PERONEO|PERONEO_SUPERFICIAL|PERONEO_PROFUNDO|TIBIAL|SURAL|PLANTAR_MEDIAL|PLANTAR_LATERAL|ILIOINGUINAL|PUDENDO|FACIAL)/i.test(val))
     return { k: 'Nervio', v: clean(title.replace(/^DE NERVIO\s*/i, '')) };
   if (/BILATERAL/i.test(title))
     return { k: 'Lado', v: clean(title) };
@@ -542,7 +542,7 @@ const Reporte = () => {
 
                   },
                   {
-                    expectedValue: 'INTEROSEOANTERIOR',
+                    expectedValue: 'INTERANT',
                     image: {
                       src: 'NeuropatiaImg/NO_Interoseo Anterior.png',
                       alt: 'Modelo',
@@ -550,7 +550,7 @@ const Reporte = () => {
 
                   },
                   {
-                    expectedValue: 'INTEROSEOANTERIOR2',
+                    expectedValue: 'INTERANT2',
                     image: {
                       src: 'NeuropatiaImg/NO_Interoseo Anterior.png',
                       alt: 'Modelo',
@@ -572,14 +572,14 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'ANTEBRAQUIAL_CUTANEO',
+                    expectedValue: 'ANTEBRAQUIALCUT',
                     image: {
                       src: 'NeuropatiaImg/NO_Antebraquial.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'ANTEBRAQUIAL_CUTANEO2',
+                    expectedValue: 'ANTEBRAQUIALCUT2',
                     image: {
                       src: 'NeuropatiaImg/NO_Antebraquial.png',
                       alt: 'Modelo',
@@ -614,28 +614,28 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'RADIAL_SUPERFICIAL',
+                    expectedValue: 'RADIALSUP',
                     image: {
                       src: 'NeuropatiaImg/NO_Radial Superficial.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'RADIAL_SUPERFICIAL2',
+                    expectedValue: 'RADIALSUP2',
                     image: {
                       src: 'NeuropatiaImg/NO_Radial Superficial.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'INTEROSEO_POSTERIOR',
+                    expectedValue: 'INTEROSEOPOST',
                     image: {
                       src: 'NeuropatiaImg/NO_Interoseo Posterior.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'INTEROSEO_POSTERIOR2',
+                    expectedValue: 'INTEROSEOPOST2',
                     image: {
                       src: 'NeuropatiaImg/NO_Interoseo Posterior.png',
                       alt: 'Modelo',
@@ -684,14 +684,14 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'DORSAL_CUTANEO',
+                    expectedValue: 'DORSALCUTANEO',
                     image: {
                       src: 'NeuropatiaImg/NO_Dorsal Cutaneo.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'DORSAL_CUTANEO2',
+                    expectedValue: 'DORSALCUTANEO2',
                     image: {
                       src: 'NeuropatiaImg/NO_Dorsal Cutaneo.png',
                       alt: 'Modelo',
@@ -726,14 +726,14 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'TORACICO_LARGO',
+                    expectedValue: 'TORACICOLA',
                     image: {
                       src: 'NeuropatiaImg/NO_Toracico_largo.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'TORACICO_LARGO2',
+                    expectedValue: 'TORACICOLA2',
                     image: {
                       src: 'NeuropatiaImg/NO_Toracico_largo.png',
                       alt: 'Modelo',
@@ -768,28 +768,28 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'GLUTEO_MEDIO',
+                    expectedValue: 'GLUTEOMED',
                     image: {
                       src: 'NeuropatiaImg/NO_Gluteo Medio.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'GLUTEO_MEDIO2',
+                    expectedValue: 'GLUTEOMED2',
                     image: {
                       src: 'NeuropatiaImg/NO_Gluteo Medio.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'GLUTEO_INFERIOR',
+                    expectedValue: 'GLUTEOINF',
                     image: {
                       src: 'NeuropatiaImg/NO_Gluteo Sup.Inf FC.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'GLUTEO_INFERIOR2',
+                    expectedValue: 'GLUTEOINF2',
                     image: {
                       src: 'NeuropatiaImg/NO_Gluteo Sup.Inf FC.png',
                       alt: 'Modelo',
@@ -1000,9 +1000,9 @@ const Reporte = () => {
                   },
                   // FALTA EL NERVIO 
                   {
-                    expectedValue: 'INTEROSEO_POSTERIOR_DERgeneralizada',
+                    expectedValue: 'INTEROSEOPOST_DERgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Mediano.png',
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/InteroseoPos.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1017,14 +1017,14 @@ const Reporte = () => {
                   {
                     expectedValue: 'ANTEBRLATE_DERgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Antebraquial medial.png',
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/AntebraquialLa.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'ANTEBRMEDIAL_DERgeneralizada',
+                    expectedValue: 'ANTEBRAQUIALCUT_DERgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Antebraquial medial.png',
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/AntebraquialMe.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1035,6 +1035,10 @@ const Reporte = () => {
                       alt: 'Modelo',
                     }
                   },
+
+
+
+                  
                   {
                     expectedValue: 'CIATICO_DERgeneralizada',
                     image: {
@@ -1073,7 +1077,7 @@ const Reporte = () => {
                   {
                     expectedValue: 'ILIO_DERgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/DERECHA/GF-ILIO.png',
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/ILIO.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1135,7 +1139,7 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'TORACICO_DERgeneralizada',
+                    expectedValue: 'TORACICOLA_DERgeneralizada',
                     image: {
                       src: 'NeuropatiaImg/NervioRojo/DERECHA/Toracico largo.png',
                       alt: 'Modelo',
@@ -1155,6 +1159,99 @@ const Reporte = () => {
                       alt: 'Modelo',
                     }
                   },
+                  {
+                    expectedValue: 'GLUTEOINF_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/GluteoInf.png',
+                      alt: 'Modelo',
+                    }
+                  },
+
+                  {
+                    expectedValue: 'GLUTEOMED_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/GluteoMedio.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'ILIOINGUINAL_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Ilioinguinal.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'INTERANT_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/InteroseoAnt.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'INTERPOS_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/InteroseoPos.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PERONEOPR_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/PeroneoPro.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PERONEOSU_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/PeroneoSup.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PLANTARLA_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/PlantarLat.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PLANTARME_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/PlantarMed.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'RADIALSUP_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/RadialSup.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'SAFENO_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Safeno.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'SURAL_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Sural.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'ULNAR_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/Ulnar.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  
 
 
                   // Imagenes de Generalizada IZQUIERDA
@@ -1176,14 +1273,14 @@ const Reporte = () => {
                   {
                     expectedValue: 'ANTEBRLATE_IZQgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Antebraquial medial.png',
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/AntebraquialLa.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'ANTEBRMEDIAL_IZQgeneralizada',
+                    expectedValue: 'ANTEBRAQUIALCUT_IZQgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Antebraquial medial.png',
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/AntebraquialMe.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1232,7 +1329,7 @@ const Reporte = () => {
                   {
                     expectedValue: 'ILIO_IZQgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/GF-ILIO.png',
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/ILIO.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1293,9 +1390,9 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'TORACICO_IZQgeneralizada',
+                    expectedValue: 'TORACICOLA_IZQgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Toracico largo.png',
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Toracicola.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1303,6 +1400,104 @@ const Reporte = () => {
                     expectedValue: 'TORACODORSAL_IZQgeneralizada',
                     image: {
                       src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Toracodorsal.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'ULNAR_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Ulnar.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'GLUTEOINF_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/GluteoInf.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'GLUTEOMED_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/GluteoMedio.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'GLUTEOSUP_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/GluteoSup.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'ILIOINGUINAL_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Ilioinguinal.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'INTERANT_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/InteroseoAnt.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'INTEROSEOPOST_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/InteroseoPos.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PERONEOPR_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/PeroneoPro.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PERONEOSU_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/PeroneoSup.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PLANTARLA_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/PlantarLat.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'PLANTARME_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/PlantarMed.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'RADIALSUP_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/RadialSup.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'SAFENO_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Safeno.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'SURAL_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/Sural.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1323,9 +1518,9 @@ const Reporte = () => {
                       alt: 'Modelo',
                     }
                   },
-                  //C:\Users\Estefanny Cruz.B\Documents\RESIDENCIA\ResidenciaProyecto\public\assets\NeuropatiaImg\NervioRojo\COMPLETO\NO_Interoseo-Anterior(1).png
+                  
                   {
-                    expectedValue: 'INTEROSEOANTERIOR_COMPgeneralizada',
+                    expectedValue: 'INTERANT_COMPgeneralizada',
                     image: {
                       src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Interoseo-Anterior(1).png',
                       alt: 'Modelo',
@@ -1342,14 +1537,14 @@ const Reporte = () => {
                   {
                     expectedValue: 'ANTEBRLATE_COMPgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Antebraquial medial.png',
+                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Musculocutaneo.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'ANTEBRMEDIAL_COMPgeneralizada',
+                    expectedValue: 'ANTEBRAQUIALCUT_COMPgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Antebraquial medial.png',
+                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Antebraquial.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1439,14 +1634,14 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'RADIAL_SUPERFICIAL_COMPgeneralizada',
+                    expectedValue: 'RADIALSUP_COMPgeneralizada',
                     image: {
                       src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Radial-Superficial(1).png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'INTEROSEO_POSTERIOR_COMPgeneralizada',
+                    expectedValue: 'INTEROSEOPOST_COMPgeneralizada',
                     image: {
                       src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Interoseo-Posterior (1).png',
                       alt: 'Modelo',
@@ -1455,9 +1650,23 @@ const Reporte = () => {
 
                 //FALTA NERVIO
                   {
-                    expectedValue: 'DORSAL_CUTANEO_COMPgeneralizada',
+                    expectedValue: 'DORSALCUTANEO_COMPgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Radial-Superficial(1).png',
+                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/DorsalCutaneo.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'DORSALCUTANEO_IZQgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/IZQUIERDA/DorsalCutaneo.png',
+                      alt: 'Modelo',
+                    }
+                  },
+                  {
+                    expectedValue: 'DORSALCUTANEO_DERgeneralizada',
+                    image: {
+                      src: 'NeuropatiaImg/NervioRojo/DERECHA/DorsalCutaneo.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1518,23 +1727,23 @@ const Reporte = () => {
                     }
                   },
                   {
-                    expectedValue: 'GLUTEO_INFERIOR_COMPgeneralizada',
+                    expectedValue: 'GLUTEOINF_COMPgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Gluteo Sup.Inf (1).png',
+                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/GluteoInf.png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'GLUTEO_MEDIO_COMPgeneralizada',
+                    expectedValue: 'GLUTEOMED_COMPgeneralizada',
                     image: {
                       src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Gluteo Medio (1).png',
                       alt: 'Modelo',
                     }
                   },
                   {
-                    expectedValue: 'TORACICO_COMPgeneralizada',
+                    expectedValue: 'TORACICOLA_COMPgeneralizada',
                     image: {
-                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Toracico largo.png',
+                      src: 'NeuropatiaImg/NervioRojo/COMPLETO/NO_Torácicolargo.png',
                       alt: 'Modelo',
                     }
                   },
@@ -1570,7 +1779,7 @@ const Reporte = () => {
                       transformOrigin:     '50% 0%',
                       pointerEvents:       'none',
                       zIndex:              8,
-                      //border:              '2px solid black',
+                      border:              '2px solid black',
                     }}
                   />
                 )}

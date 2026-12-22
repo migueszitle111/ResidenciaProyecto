@@ -748,89 +748,89 @@ export function checkDivsSegmentar(copyConclusions) {
         <div style={{ position: 'absolute', top: '17.9%', left: '56.3%', transform: 'rotate(50deg)', }}
           className={`dont-print-Nervius`}><SegmentariaButton value='cari2' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='18.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '18.1%', left: '57.0%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari3' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='19.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari3' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='19.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '18.5%', left: '57.3%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari4' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='19.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari4' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='19.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '18.8%', left: '57.8%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari5' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='19.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari5' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='19.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '19.1%', left: '58.3%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari6' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='20.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari6' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='20.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '19.3%', left: '58.8%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari7' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='20.3%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari7' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='20.3%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '19.7%', left: '59.2%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari8' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='20.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari8' title='DE AXILA,' displayText=' ' buttonTop='20.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '19.8%', left: '59.8%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari9' title='APROXIMAL A SU EMERGENCIA,' displayText=' ' buttonTop='20.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari9' title='DE AXILA,' displayText=' ' buttonTop='20.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '20.1%', left: '60.3%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari10' title='APROXIMAL A SU EMERGENCIA,' displayText=' ' buttonTop='21.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari10' title='DE AXILA,' displayText=' ' buttonTop='21.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '20.5%', left: '60.7%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari11' title='INFRACLAVICULAR,' displayText=' ' buttonTop='21.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari11' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='21.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '20.8%', left: '61.2%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari12' title='INFRACLAVICULAR,' displayText=' ' buttonTop='21.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari12' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='21.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '21.2%', left: '61.7%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari13' title='INFRACLAVICULAR,' displayText=' ' buttonTop='22.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari13' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='22.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '21.5%', left: '62.2%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari14' title='INFRACLAVICULAR,' displayText=' ' buttonTop='22.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari14' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='22.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '21.7%', left: '62.4%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari15' title='INFRACLAVICULAR,' displayText=' ' buttonTop='22.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari15' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='22.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '22.0%', left: '62.9%', transform: 'rotate(50deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari16' title='INFRACLAVICULAR,' displayText=' ' buttonTop='23.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari16' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='23.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '22.6%', left: '63.2%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari17' title='INFRACLAVICULAR,' displayText=' ' buttonTop='23.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari17' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='23.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '23.0%', left: '63.5%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari18' title='INFRACLAVICULAR,' displayText=' ' buttonTop='24.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari18' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='24.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '23.4%', left: '63.7%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari19' title='INFRACLAVICULAR,' displayText=' ' buttonTop='24.4%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari19' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='24.4%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '23.7%', left: '63.7%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari20' title='DE AXILA,' displayText=' ' buttonTop='24.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari20' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='24.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '24.1%', left: '64.2%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari21' title='DE AXILA,' displayText=' ' buttonTop='25.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari21' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='25.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '24.5%', left: '64.3%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari22' title='DE AXILA,' displayText=' ' buttonTop='25.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari22' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='25.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '24.9%', left: '64.6%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari23' title='DE AXILA,' displayText=' ' buttonTop='25.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari23' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='25.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '25.2%', left: '64.9%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari24' title='DE AXILA,' displayText=' ' buttonTop='26.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari24' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='26.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '25.6%', left: '65.2%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari25' title='DE AXILA,' displayText=' ' buttonTop='26.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari25' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='26.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '25.9%', left: '65.3%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari26' title='DE AXILA,' displayText=' ' buttonTop='26.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari26' title='DEL CODO,' displayText=' ' buttonTop='26.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '26.3%', left: '65.6%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari27' title='DE AXILA,' displayText=' ' buttonTop='27.3%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari27' title='DEL CODO,' displayText=' ' buttonTop='27.3%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '26.7%', left: '65.6%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari28' title='DE AXILA,' displayText=' ' buttonTop='27.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari28' title='DEL CODO,' displayText=' ' buttonTop='27.7%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '27.1%', left: '65.9%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari29' title='DE AXILA,' displayText=' ' buttonTop='28.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari29' title='DEL CODO,' displayText=' ' buttonTop='28.1%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '27.5%', left: '66.1%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari30' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='28.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari30' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='28.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '27.9%', left: '66.4%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari31' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='28.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari31' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='28.9%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '28.3%', left: '66.4%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari32' title='DEL TERCIO PROXIMAL DE BRAZO' displayText=' ' buttonTop='29.3%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari32' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='29.3%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '28.6%', left: '66.7%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari33' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='29.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari33' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='29.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '29.0%', left: '66.7%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari34' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='30.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari34' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='30.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '29.4%', left: '67.0%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari35' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='30.4%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari35' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='30.4%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '29.8%', left: '67.2%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari36' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='30.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari36' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='30.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '30.2%', left: '67.5%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari37' title='DEL CODO,' displayText=' ' buttonTop='31.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari37' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='31.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '30.6%', left: '67.8%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari38' title='DEL CODO,' displayText=' ' buttonTop='31.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari38' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='31.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '31.0%', left: '68.1%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari39' title='DEL CODO,' displayText=' ' buttonTop='32.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari39' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='32.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '31.5%', left: '67.9%', transform: 'rotate(70deg)', }}
           className={`dont-print-Nervius`}><SegmentariaButton value='cari40' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='32.5%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '31.8%', left: '68.3%', transform: 'rotate(70deg)', }}
           className={`dont-print-Nervius`}><SegmentariaButton value='cari41' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='32.8%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '32.2%', left: '68.3%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari42' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='33.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari42' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='33.2%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '32.6%', left: '68.6%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari43' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='33.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari43' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='33.6%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '33.0%', left: '68.6%', transform: 'rotate(70deg)', }}
-          className={`dont-print-Nervius`}><SegmentariaButton value='cari44' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='34.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
+          className={`dont-print-Nervius`}><SegmentariaButton value='cari44' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='34.0%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '33.4%', left: '68.9%', transform: 'rotate(70deg)', }}
           className={`dont-print-Nervius`}><SegmentariaButton value='cari45' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='34.4%' filtroRojo={{top: '15%', left: '50%', width: '30%', height: '35%', }} /></div>
         <div style={{ position: 'absolute', top: '33.8%', left: '68.8%', transform: 'rotate(70deg)', }}
@@ -849,91 +849,91 @@ export function checkDivsSegmentar(copyConclusions) {
       <div style={{ position: 'absolute', top: '17.9%', left: '41.8%', transform: 'rotate(110deg)', }}
         className={`dont-print-Nervius`}><SegmentariaButton value='car2' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='18.9%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '18.2%', left: '41.2%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car3' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='19.2%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car3' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='19.2%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '18.5%', left: '40.9%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car4' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='19.5%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car4' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='19.5%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '18.8%', left: '40.3%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car5' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='19.8%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car5' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='19.8%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '19.1%', left: '40.0%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car6' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='20.1%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car6' title='INMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='20.1%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '19.3%', left: '39.2%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car7' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='20.3%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car7' title='SINMEDIATO A SU EMERGENCIA,' displayText=' ' buttonTop='20.3%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '19.6%', left: '38.9%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car8' title='SUPRACLAVICULAR,' displayText=' ' buttonTop='20.6%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car8' title='DE AXILA,' displayText=' ' buttonTop='20.6%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '19.8%', left: '38.5%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car9' title='INFRACLAVICULAR,' displayText=' ' buttonTop='20.8%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car9' title='DE AXILA,' displayText=' ' buttonTop='20.8%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '20.1%', left: '38.3%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car10' title='INFRACLAVICULAR,' displayText=' ' buttonTop='21.1%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car10' title='DE AXILA,' displayText=' ' buttonTop='21.1%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '20.4%', left: '37.6%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car11' title='INFRACLAVICULAR,' displayText=' ' buttonTop='21.4%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car11' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='21.4%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '20.8%', left: '37.1%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car12' title='INFRACLAVICULAR,' displayText=' ' buttonTop='21.8%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car12' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='21.8%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '21.1%', left: '36.5%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car13' title='INFRACLAVICULAR,' displayText=' ' buttonTop='22.1%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car13' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='22.1%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '21.4%', left: '36.2%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car14' title='INFRACLAVICULAR,' displayText=' ' buttonTop='22.4%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car14' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='22.4%' filtroRojo={{top: '15%', left: '20%', width: '30%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '21.7%', left: '35.9%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car15' title='INFRACLAVICULAR,' displayText=' ' buttonTop='22.7%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car15' title='DEL TERCIO PROXIMAL DEL BRAZO,,' displayText=' ' buttonTop='22.7%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '22.0%', left: '35.6%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car16' title='INFRACLAVICULAR,' displayText=' ' buttonTop='23.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car16' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='23.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '22.3%', left: '35.2%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car17' title='INFRACLAVICULAR,' displayText=' ' buttonTop='23.3%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car17' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='23.3%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '22.6%', left: '34.9%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car18' title='INFRACLAVICULAR,' displayText=' ' buttonTop='23.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car18' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='23.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '23.0%', left: '34.7%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car19' title='INFRACLAVICULAR,' displayText=' ' buttonTop='24.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car19' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='24.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '23.4%', left: '34.4%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car20' title='INFRACLAVICULAR,' displayText=' ' buttonTop='24.4%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car20' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='24.4%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '23.7%', left: '34.2%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car21' title='DE AXILA,' displayText=' ' buttonTop='24.7%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car21' title='DEL TERCIO MEDIO DEL BRAZO,' displayText=' ' buttonTop='24.7%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '24.1%', left: '33.9%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car22' title='DE AXILA,' displayText=' ' buttonTop='25.1%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car22' title='DEL TERCIO DISTAL DEL BRAZO,,' displayText=' ' buttonTop='25.1%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '24.5%', left: '34.0%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car23' title='DE AXILA,' displayText=' ' buttonTop='25.5%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car23' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='25.5%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '24.9%', left: '33.7%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car24' title='DE AXILA,' displayText=' ' buttonTop='25.9%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car24' title='DEL TERCIO DISTAL DEL BRAZO,,' displayText=' ' buttonTop='25.9%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '25.2%', left: '33.8%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car25' title='DE AXILA,' displayText=' ' buttonTop='26.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car25' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='26.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '25.6%', left: '33.7%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car26' title='DE AXILA,' displayText=' ' buttonTop='26.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car26' title='DEL CODO,' displayText=' ' buttonTop='26.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '25.9%', left: '33.4%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car27' title='DE AXILA,' displayText=' ' buttonTop='26.9%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car27' title='DEL CODO,' displayText=' ' buttonTop='26.9%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '26.3%', left: '33.2%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car28' title='DE AXILA,' displayText=' ' buttonTop='27.3%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car28' title='DEL CODO,' displayText=' ' buttonTop='27.3%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '26.7%', left: '33.0%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car29' title='DE AXILA,' displayText=' ' buttonTop='27.7%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car29' title='DEL CODO,' displayText=' ' buttonTop='27.7%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '27.1%', left: '32.8%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car30' title='DE AXILA,' displayText=' ' buttonTop='28.1%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car30' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='28.1%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '27.5%', left: '32.6%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car31' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='28.5%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car31' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='28.5%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '27.9%', left: '32.4%', transform: 'rotate(110deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car32' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='28.9%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car32' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='28.9%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '28.2%', left: '32.5%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car33' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='29.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car33' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='29.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '28.6%', left: '32.2%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car34' title='DEL TERCIO PROXIMAL DEL BRAZO,' displayText=' ' buttonTop='29.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car34' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='29.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '29.0%', left: '32.1%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car35' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='30.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car35' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='30.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '29.4%', left: '31.8%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car36' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='30.4%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car36' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='30.4%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '29.8%', left: '31.6%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car37' title='DEL TERCIO DISTAL DEL BRAZO,' displayText=' ' buttonTop='30.8%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car37' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='30.8%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '30.2%', left: '31.4%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car38' title='DEL CODO,' displayText=' ' buttonTop='31.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car38' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='31.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '30.6%', left: '31.3%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car39' title='DEL CODO,' displayText=' ' buttonTop='31.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car39' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='31.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '31.0%', left: '31.0%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car40' title='DEL CODO,' displayText=' ' buttonTop='32.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car40' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='32.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '31.4%', left: '30.8%', transform: 'rotate(100deg)', }}
         className={`dont-print-Nervius`}><SegmentariaButton value='car41' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='32.4%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '31.8%', left: '30.5%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car42' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='32.8%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car42' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='32.8%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '32.2%', left: '30.5%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car43' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='33.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car43' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='33.2%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '32.6%', left: '30.2%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car44' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='33.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car44' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='33.6%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '33.0%', left: '30.3%', transform: 'rotate(100deg)', }}
-        className={`dont-print-Nervius`}><SegmentariaButton value='car45' title='DEL TERCIO PROXIMAL DEL ANTEBRAZO,' displayText=' ' buttonTop='34.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
+        className={`dont-print-Nervius`}><SegmentariaButton value='car45' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='34.0%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '33.4%', left: '30.2%', transform: 'rotate(100deg)', }}
         className={`dont-print-Nervius`}><SegmentariaButton value='car46' title='DEL TERCIO MEDIO DEL ANTEBRAZO,' displayText=' ' buttonTop='34.4%' filtroRojo={{top: '15%', left: '20%', width: '20%', height: '35%', }} /></div>
       <div style={{ position: 'absolute', top: '33.8%', left: '29.9%', transform: 'rotate(100deg)', }}
@@ -5416,136 +5416,136 @@ export function checkDivsSegmentar(copyConclusions) {
   if (copyConclusions.includes('facial izquierdo, segmentaria a nivel') || copyConclusions.includes('facial bilateral con predominio izquierdo, segmentaria a nivel')) {/* SEGUIR AQUI */
     return (<>
       <div style={{ position: 'absolute', top: '5.2%', left: '51.0%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari1' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '51.8%', width: '10%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.2%', left: '51.7%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari2' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '52%', width: '10%', height: '3%', }} /> </div>
 
       <div style={{ position: 'absolute', top: '5.3%', left: '52.2%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari3' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari3' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '52.3%', width: '10%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.4%', left: '52.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari4' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari4' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '52.6%', width: '10%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.7%', left: '53.0%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari5' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari5' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '53%', width: '10%', height: '3%', }} /> </div>
 
       <div style={{ position: 'absolute', top: '5.9%', left: '53.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari6' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari6' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '53.6%', width: '10%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.4%', left: '54.2%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari7' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari7' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '54.2%', width: '10%', height: '3%', }} /> </div>
 
       <div style={{ position: 'absolute', top: '8.2%', left: '50.4%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari8' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari8' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '1%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.2%', left: '50.9%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari9' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari9' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '1.2%', height: '5%', }} /></div>
 
       <div style={{ position: 'absolute', top: '8.0%', left: '51.4%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari10' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari10' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '1.4%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.0%', left: '52.1%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari11' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari11' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '2.1%', height: '5%', }} /></div>
 
       <div style={{ position: 'absolute', top: '8.0%', left: '52.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari12' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari12' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '2.9%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.0%', left: '53.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari13' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari13' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '3.8%', height: '5%', }} /></div>
 
       <div style={{ position: 'absolute', top: '8.3%', left: '54.0%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari14' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari14' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '4%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '9.0%', left: '54.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari15' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari15' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
       <div style={{ position: 'absolute', top: '10.0%', left: '54.5%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari16' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari16' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
       <div style={{ position: 'absolute', top: '10.6%', left: '53.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari17' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari17' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '50.2%', width: '5%', height: '4%', }} /></div>
 
       <div style={{ position: 'absolute', top: '9.2%', left: '53.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari18' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari18' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
       <div style={{ position: 'absolute', top: '9.4%', left: '53.1%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari19' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari19' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
 
       <div style={{ position: 'absolute', top: '9.8%', left: '52.5%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari20' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari20' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
       <div style={{ position: 'absolute', top: '9.8%', left: '52.0%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari21' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari21' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
 
       <div style={{ position: 'absolute', top: '9.7%', left: '51.3%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari22' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari22' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '50.2%', width: '5%', height: '8%', }} /></div>
 
 
       <div style={{ position: 'absolute', top: '10.9%', left: '52.9%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari23' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari23' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '50.2%', width: '4%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '10.9%', left: '53.5%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari24' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari24' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '50.2%', width: '3.8%', height: '4%', }} /> </div>
 
 
       <div style={{ position: 'absolute', top: '11.1%', left: '51.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari25' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari25' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '50.2%', width: '2.5%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.1%', left: '52.2%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari26' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari26' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '50.2%', width: '2.4%', height: '4%', }} /> </div>
 
       <div style={{ position: 'absolute', top: '11.2%', left: '50.9%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari27' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari27' title='DE RAMA CERVICOFACIAL,' displayText=' ' filtroRojo={{top: '9%', left: '50.2%', width: '1.1%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.2%', left: '50.3%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='cari28' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='cari28' title='DE RAMA CERVICOFACIAL,' displayText=' ' filtroRojo={{top: '9%', left: '50.2%', width: '1%', height: '4%', }} /> </div>
 
     </>);
   }
   if (copyConclusions.includes('facial derecho, segmentaria a nivel') || copyConclusions.includes('facial bilateral con predominio derecho, segmentaria a nivel')) {/* SEGUIR AQUI */
     return (<>
       <div style={{ position: 'absolute', top: '5.1%', left: '48.2%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '44%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.3%', left: '47.8%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car2' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '43.7%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.2%', left: '47.3%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car3' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car3' title='DE RAMA TEMPOROFACIAL,' displayText=' '  buttonTop='5.9%' filtroRojo={{top: '5%', left: '43.3%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.3%', left: '46.7%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car4' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car4' title='DE RAMA TEMPOROFACIAL,' displayText=' 'buttonTop='5.9%' filtroRojo={{top: '5%', left: '42.8%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.6%', left: '46.0%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car5' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car5' title='DE RAMA TEMPOROFACIAL,' displayText=' 'buttonTop='5.9%' filtroRojo={{top: '5%', left: '42.3%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.0%', left: '45.5%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car6' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car6' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='5.9%' filtroRojo={{top: '5%', left: '41.8%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.6%', left: '44.9%', transform: 'rotate(180deg)' }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car7' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car7' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='5.9%' filtroRojo={{top: '5%', left: '41.3%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '8.2%', left: '48.4%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car8' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car8' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '48.2%', width: '1%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.2%', left: '47.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car9' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car9' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '48.2%', width: '1%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.1%', left: '47.1%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car10' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car10' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '47.7%', width: '2%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.1%', left: '46.4%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car11' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car11' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '47.0%', width: '2.8%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.0%', left: '45.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car12' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car12' title='INTRAPETROSO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '46.2%', width: '3.4%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.0%', left: '45.3%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car13' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car13' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.9%' filtroRojo={{top: '5%', left: '45.7%', width: '4%', height: '5%', }} /></div>
       <div style={{ position: 'absolute', top: '8.6%', left: '44.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car14' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car14' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '45.2%', width: '5%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '9.2%', left: '44.2%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car15' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car15' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.7%', width: '5.5%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.0%', left: '44.5%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car16' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car16' title='DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.7%', width: '5.5%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.6%', left: '45.2%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car17' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car17' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '45%', width: '5%', height: '4%', }} /></div>
       <div style={{ position: 'absolute', top: '9.5%', left: '45.6%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car18' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car18' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.0%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.0%', left: '46.2%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car19' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car19' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.0%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.0%', left: '46.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car20' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car20' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.0%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.1%', left: '47.4%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car21' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car21' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.0%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.1%', left: '47.9%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car22' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car22' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='8.0%' filtroRojo={{top: '8%', left: '44.0%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '11.0%', left: '45.9%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car23' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car23' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '45.9%', width: '4.2%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.0%', left: '46.3%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car24' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car24' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '46.4%', width: '3.5%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.2%', left: '46.9%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car25' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car25' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '46.9%', width: '3.0%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.2%', left: '47.5%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car26' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car26' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '47.4%', width: '2.5%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.2%', left: '48.3%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car27' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car27' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '48.6%', width: '1%', height: '4%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.2%', left: '48.8%', }}
-        className={`dont-print-Nervius`} > <SegmentariaButton value='car28' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <SegmentariaButton value='car28' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='11.4%' filtroRojo={{top: '9%', left: '48.8%', width: '0%', height: '4%', }} /> </div>
 
 
 

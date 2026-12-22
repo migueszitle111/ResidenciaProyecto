@@ -6292,15 +6292,15 @@ export function checkDivsBILATERAL2(copyConclusions) {
   if (copyConclusions.includes('facial bilateral con predominio derecho, focal a nivel')) {
     return (<>
       <div style={{ position: 'absolute', top: '5.6%', left: '46.5%', }}
-        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar1' title='DE DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
       <div style={{ position: 'absolute', top: '6.3%', left: '45.7%', }}
-        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar2' title='DE DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
       <div style={{ position: 'absolute', top: '6.2%', left: '47.0%', }}
-        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar3' title='DE DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar3' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
       <div style={{ position: 'absolute', top: '6.2%', left: '47.9%', }}
-        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar4' title='DE DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar4' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
       <div style={{ position: 'absolute', top: '7.0%', left: '44.8%', }}
-        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar5' title='DE DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar5' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
 
       <div style={{ position: 'absolute', top: '8.9%', left: '48.4%', }}
         className={`.dont-print-Nerviusgrande`} > <NerviusButtonBILATERAL2 value='caar6' title='INTRAPETROSO,' displayText=' ' /></div>

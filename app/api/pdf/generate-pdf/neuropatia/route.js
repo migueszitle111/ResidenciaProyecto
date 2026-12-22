@@ -1,11 +1,11 @@
 // app/api/pdf/generate-pdf/neuropatia/route.js
 
-import { NextResponse }  from 'next/server';
-import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import fs from 'fs';
+import { NextResponse } from 'next/server';
 import path from 'path';
-import { inflateSync, deflateSync } from 'zlib';
+import { degrees, PDFDocument, rgb } from 'pdf-lib';
+import { deflateSync, inflateSync } from 'zlib';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -80,14 +80,14 @@ const OVERLAYS_NEURO_P = {
   'FemoralIzqge':         '/NeuropatiaImg/FemoralI.png',
   'FemorocutaneoIzqge':   '/NeuropatiaImg/Femorocutáneo lateralI.png',
   'FrenicoIzqge':         '/NeuropatiaImg/FrenicoI.png',
-  'IlioinguinalIzqge':    '/NeuropatiaImg/GF-ILIOI.png',
+  'IlioinguinalIzqge':    '/NeuropatiaImg/NervioRojo/IZQUIERDA/ILIO.png',
   'MusculocutaneoIzqge':  '/NeuropatiaImg/MusculocutaneoI.png',
   'ObturadorIzqge':       '/NeuropatiaImg/ObturadorI.png',
   'PeroneoIzqge':         '/NeuropatiaImg/PeroneoI.png',
   'PudendoIzqge':         '/NeuropatiaImg/Pudendo.png',
   'SupraescapularIzqge':  '/NeuropatiaImg/SupraescapularI.png',
   'TibialIzqge':          '/NeuropatiaImg/TibialI.png',
-  'ToracicoIzqge':        '/NeuropatiaImg/Toracico largoI.png',
+  'ToracicoIzqge':        '/NeuropatiaImg/NervioRojo/IZQUIERDA/ToracicoLa.png',
   'ToracodorsalIzqge':    '/NeuropatiaImg/ToracodorsalI.png',
   'UlnarIzqge':           '/NeuropatiaImg/UlnarI.png',
 
@@ -95,13 +95,13 @@ const OVERLAYS_NEURO_P = {
   'AccesorioDerge':       '/NeuropatiaImg/AccesorioD.png',
   'AnteLateDerge':        '/NeuropatiaImg/Antebraquial medialD.png',
   'AnteBraqDerge':        '/NeuropatiaImg/Antebraquial medialD.png',
-  'AxilaDerge':           '/NeuropatiaImg/AxilarD.png',
+  'AxilaDerge':           '/NeuropatiaImg/GluteoInfD.png',
   'CiaticoDerge':         '/NeuropatiaImg/CiaticoD.png',
   'FacialDerge':          '/NeuropatiaImg/FacialD.png',
   'FemoralDerge':         '/NeuropatiaImg/FemoralD.png',
   'FemorocutaneoDerge':   '/NeuropatiaImg/Femorocutáneo lateralD.png',
   
-  'IlioinguinalDerge':    '/NeuropatiaImg/GF-ILIO.png',
+  'IlioinguinalDerge':    '/NeuropatiaImg/Mediano.png',
   'MedianoDerge':         '/NeuropatiaImg/MedianoD.png',
   'MusculocutaneoDerge':  '/NeuropatiaImg/MusculocutaneoD.png',
   'ObturadorDerge':       '/NeuropatiaImg/ObturadorD.png',
@@ -110,9 +110,46 @@ const OVERLAYS_NEURO_P = {
   
   'SupraescapularDerge':  '/NeuropatiaImg/SupraescapularD.png',
   'TibialDerge':          '/NeuropatiaImg/TibialD.png',
-  'ToracicoDerge':        '/NeuropatiaImg/Toracico largoD.png',
+  'ToracicoDerge':        '/NeuropatiaImg/NervioRojo/DERECHA/ToracicoLa.png',
   'ToracodorsalDerge':    '/NeuropatiaImg/ToracodorsalD.png',
-  'UlnarDerge':           '/NeuropatiaImg/UlnarD.png',
+  'UlnarDerge1':           '/NeuropatiaImg/UlnarD.png',
+  'GluteoInfIzqge':     '/NeuropatiaImg/GluteoInfD.png',
+
+
+  // Lado izquierdo
+//'GluteoInfIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/GluteoInf.png',//x
+'GluteoMIzqge':       '/NeuropatiaImg/NervioRojo/IZQUIERDA/GluteoMedio.png',//x
+'GluteoSupIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/GluteoSup.png',
+'IlioguipIzqge':      '/NeuropatiaImg/NervioRojo/IZQUIERDA/ILIO.png',
+'InterAntIzqge':      '/NeuropatiaImg/NervioRojo/IZQUIERDA/InteroseoAnt.png',
+'InterPosIzqge':      '/NeuropatiaImg/NervioRojo/IZQUIERDA/InteroseoPos.png',
+'PeroneoPrIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/PeroneoPro.png',
+'PeroneoSuIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/PeroneoSup.png',
+'PlantarLaIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/PlantarLat.png',
+'PlantarMeIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/PlantarMed.png',
+'RadialSupIzqge':     '/NeuropatiaImg/NervioRojo/IZQUIERDA/RadialSup.png',
+'SafenoIzqge':        '/NeuropatiaImg/NervioRojo/IZQUIERDA/Safeno.png',
+'SuralIzqge':         '/NeuropatiaImg/NervioRojo/IZQUIERDA/Sural.png',
+'UlnarIzqge':         '/NeuropatiaImg/NervioRojo/IZQUIERDA/Ulnar.png',
+'DorsalCutanIzqge': '/NeuropatiaImg/NervioRojo/IZQUIERDA/DorsalCutaneo.png',
+
+
+// DERECHA
+//'GluteoInfDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/GluteoInf.png',
+'GluteoMDerge':       '/NeuropatiaImg/NervioRojo/DERECHA/GluteoMedio.png',
+'GluteoSupDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/GluteoMedio.png',
+'IlioguipDerge':      '/NeuropatiaImg/NervioRojo/DERECHA/Ilioinguinal.png',
+'InterAntDerge':      '/NeuropatiaImg/NervioRojo/DERECHA/InteroseoAnt.png',
+'InterPosDerge':      '/NeuropatiaImg/NervioRojo/DERECHA/InteroseoPos.png',
+'PeroneoPrDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/PeroneoPro.png',
+'PeroneoSuDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/PeroneoSup.png',
+'PlantarLaDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/PlantarLat.png',
+'PlantarMeDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/PlantarMed.png',
+'RadialSupDerge':     '/NeuropatiaImg/NervioRojo/DERECHA/RadialSup.png',
+'SafenoDerge':        '/NeuropatiaImg/NervioRojo/DERECHA/Safeno.png',
+'SuralDerge':         '/NeuropatiaImg/NervioRojo/DERECHA/Axilar.png',
+'UlnarDerge':         '/NeuropatiaImg/NervioRojo/DERECHA/Ulnar.png',
+'DorsalCutanDerge': '/NeuropatiaImg/NervioRojo/DERECHA/DorsalCutaneo.png',
 
   
 
@@ -153,7 +190,7 @@ const OVERLAYS_NEURO_P = {
   'MedIzquierda':         '/NeuropatiaImg/Mediano.png',
   'MedDerecha':           '/NeuropatiaImg/Mediano.png',
   'IntAntDegene':         '/NeuropatiaImg/Mediano.png',
-  'IntPostDegene':        '/NeuropatiaImg/Mediano.png',
+  'IntPostDegene':        '/NeuropatiaImg/NervioRojo/DERECHA/InteroseoPos.png',
 
   
   // BILATERAL COMPLETO
@@ -187,6 +224,7 @@ const OVERLAYS_NEURO_P = {
   'GluteoMedCompgen':          '/assets/NeuropatiaImg/NervioRojo/COMPLETO/NO_Gluteo Medio (1).png',
   'ToracodorsalCompgen':       '/assets/NeuropatiaImg/NervioRojo/COMPLETO/NO_Toracodorsal.png',
   'UlnarCompgen':              '/assets/NeuropatiaImg/NervioRojo/COMPLETO/NO_Ulnar.png',
+  'DorsalCutanCompgen':        '/assets/NeuropatiaImg/NervioRojo/COMPLETO/DorsalCutaneo.png',
 };
 
 const PLANTILLAS_PDF = {

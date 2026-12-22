@@ -244,7 +244,7 @@ function getListItem(c) {
 
   if (/^evolucion/i.test(val))
     return { k: 'Evolución', v: clean(title) };
-  if (/^(MEDIANO|INTEROSEOANTERIOR|ACCESORIO|AXILAR|MUSCULOCUTANEO|RADIAL|RADIAL_SUPERFICIAL|INTEROSEO_POSTERIOR|SUPRAESCAPULAR|ULNAR|DORSAL_CUTANEO|FRENICO|TORACODORSAL|TORACICO_LARGO|ANTEBRAQUIAL_CUTANEO|ANTEBRAQUIAL_LATERAL|CIATICO|GLUTEO_INFERIOR|GLUTEO_MEDIO|FEMORAL|FEMOROCUTÁNEO_LATERAL|SAFENO|OBTURADOR|NERVIO_PERONEO|PERONEO_SUPERFICIAL|PERONEO_PROFUNDO|TIBIAL|SURAL|PLANTAR_MEDIAL|PLANTAR_LATERAL|ILIOINGUINAL|PUDENDO|FACIAL)/i.test(val))
+  if (/^(MEDIANO|INTERANT|ACCESORIO|AXILAR|MUSCULOCUTANEO|RADIAL|RADIALSUP|INTEROSEOPOST|SUPRAESCAPULAR|ULNAR|DORSALCUTANEO|FRENICO|TORACODORSAL|TORACICOLA|ANTEBRAQUIALCUT|ANTEBRLATE|CIATICO|GLUTEOINF|GLUTEOMED|FEMORAL|FEMOROCUTÁNEO_LATERAL|SAFENO|OBTURADOR|NERVIO_PERONEO|PERONEO_SUPERFICIAL|PERONEO_PROFUNDO|TIBIAL|SURAL|PLANTAR_MEDIAL|PLANTAR_LATERAL|ILIOINGUINAL|PUDENDO|FACIAL)/i.test(val))
     return { k: 'Nervio', v: clean(title.replace(/^DE NERVIO\s*/i, '')) };
   if (/BILATERAL/i.test(title))
     return { k: 'Lado', v: clean(title) };
@@ -287,7 +287,7 @@ const SimpleMultiStepForm = ({ showStepNumber, conclusionDivRef, elementRef, han
       {step === 'CG'   && <StepCG setStep={setStep} selectedSide={selectedSide} />}
       {step === 'CD'   && <StepCD setStep={setStep} />}
       {step === 'CDD'  && <StepCDD setStep={setStep} />}
-      {step === 'CGI'  && <StepCGI setStep={setStep} />}
+      {step === 'CGI'  && <StepCGI setStep={setStep} selectedSide={selectedSide}/>}
       {step === 'CDI'  && <StepCDI setStep={setStep} />}
       {step === 'D'    && <StepD setStep={setStep} />}
       {step === 'DB'    && <StepDB setStep={setStep} />}
@@ -318,7 +318,7 @@ const SimpleMultiStepForm = ({ showStepNumber, conclusionDivRef, elementRef, han
       {step === 'CG2'  && <StepCG2 setStep={setStep} selectedSide={selectedSide} />}
       {step === 'CD2'  && <StepCD2 setStep={setStep} />}
       {step === 'CDD2' && <StepCDD2 setStep={setStep} />}
-      {step === 'CGI2' && <StepCGI2 setStep={setStep} />}
+      {step === 'CGI2' && <StepCGI2 setStep={setStep} selectedSide={selectedSide} />}
       {step === 'CDI2' && <StepCDI2 setStep={setStep} />}
       {step === 'D2'   && <StepD2 setStep={setStep} />}
       {step === 'E2'   && <StepE2 setStep={setStep} />}
@@ -360,24 +360,24 @@ const StepB = ({ setStep, setSelectedSide }) => {
             removeConclusion('evolucion_cronica');
             
             removeConclusion('MEDIANO');
-            removeConclusion('INTEROSEOANTERIOR');
+            removeConclusion('INTERANT');
             removeConclusion('ACCESORIO');
             removeConclusion('AXILAR');
             removeConclusion('MUSCULOCUTANEO');
             removeConclusion('RADIAL');
-            removeConclusion('RADIAL_SUPERFICIAL');
-            removeConclusion('INTEROSEO_POSTERIOR');
+            removeConclusion('RADIALSUP');
+            removeConclusion('INTEROSEOPOST');
             removeConclusion('SUPRAESCAPULAR');
             removeConclusion('ULNAR');
-            removeConclusion('DORSAL_CUTANEO');
+            removeConclusion('DORSALCUTANEO');
             removeConclusion('FRENICO');
             removeConclusion('TORACODORSAL');
-            removeConclusion('TORACICO_LARGO');
-            removeConclusion('ANTEBRAQUIAL_CUTANEO');
-            removeConclusion('ANTEBRAQUIAL_LATERAL');
+            removeConclusion('TORACICOLA');
+            removeConclusion('ANTEBRAQUIALCUT');
+            removeConclusion('ANTEBRLATE');
             removeConclusion('CIATICO');
-            removeConclusion('GLUTEO_INFERIOR');
-            removeConclusion('GLUTEO_MEDIO');
+            removeConclusion('GLUTEOINF');
+            removeConclusion('GLUTEOMED');
             removeConclusion('FEMORAL');
             removeConclusion('FEMOROCUTÁNEO_LATERAL');
             removeConclusion('SAFENO');
@@ -401,8 +401,8 @@ const StepB = ({ setStep, setSelectedSide }) => {
       <Accordion title='MIEMBROS SUPERIORES' value='NERVIOS SUPERIORES' type='external'>
         <div onClick={() => { setSelectedSide('MEDIANO'); setStep('B1'); }}>
           <ConclusionButton value='MEDIANO' title=' DE NERVIO MEDIANO' displayText='MEDIANO' /></div>
-        <div onClick={() => { setSelectedSide('INTEROSEOANTERIOR'); setStep('BB'); }}>
-          <ConclusionButton value='INTEROSEOANTERIOR' title=' DE NERVIO INTERÓSEO ANTERIOR' displayText='INTERÓSEO ANTERIOR' /></div>
+        <div onClick={() => { setSelectedSide('INTERANT'); setStep('BB'); }}>
+          <ConclusionButton value='INTERANT' title=' DE NERVIO INTERÓSEO ANTERIOR' displayText='INTERÓSEO ANTERIOR' /></div>
         {/* <div onClick={() => { setSelectedSide('ACCESORIO'); setStep('B1'); }}>
           <ConclusionButton value='ACCESORIO' title=' DE NERVIO ACCESORIO' displayText='ACCESORIO' /></div> */}
         <div onClick={() => { setSelectedSide('AXILAR'); setStep('BB'); }}>
@@ -411,25 +411,25 @@ const StepB = ({ setStep, setSelectedSide }) => {
           <ConclusionButton value='MUSCULOCUTANEO' title=' DE NERVIO MUSCULOCUTÁNEO' displayText='MUSCULOCUTÁNEO' /></div>
         <div onClick={() => { setSelectedSide('RADIAL'); setStep('B1'); }}>
           <ConclusionButton value='RADIAL' title=' DE NERVIO RADIAL' displayText='RADIAL' /></div>
-        <div onClick={() => { setSelectedSide('RADIAL_SUPERFICIAL'); setStep('BC'); }}>
-          <ConclusionButton value='RADIAL_SUPERFICIAL' title=' DE NERVIO RADIAL SUPERFICIAL' displayText='RADIAL SUPERFICIAL' /></div>
-        <div onClick={() => { setSelectedSide('INTEROSEO_POSTERIOR'); setStep('BB'); }}>
-          <ConclusionButton value='INTEROSEO_POSTERIOR' title=' DE NERVIO INTERÓSEO POSTERIOR' displayText='INTERÓSEO POSTERIOR' /></div>
+        <div onClick={() => { setSelectedSide('RADIALSUP'); setStep('BC'); }}>
+          <ConclusionButton value='RADIALSUP' title=' DE NERVIO RADIAL SUPERFICIAL' displayText='RADIAL SUPERFICIAL' /></div>
+        <div onClick={() => { setSelectedSide('INTEROSEOPOST'); setStep('BB'); }}>
+          <ConclusionButton value='INTEROSEOPOST' title=' DE NERVIO INTERÓSEO POSTERIOR' displayText='INTERÓSEO POSTERIOR' /></div>
         <div onClick={() => { setSelectedSide('SUPRAESCAPULAR'); setStep('BB'); }}>
           <ConclusionButton value='SUPRAESCAPULAR' title=' DE NERVIO SUPRAESCAPULAR' displayText='SUPRAESCAPULAR' /></div>
         <div onClick={() => { setSelectedSide('ULNAR'); setStep('B1'); }}>
           <ConclusionButton value='ULNAR' title=' DE NERVIO ULNAR' displayText='ULNAR' /></div>
-        <div onClick={() => { setSelectedSide('DORSAL_CUTANEO'); setStep('BC'); }}>
-          <ConclusionButton value='DORSAL_CUTANEO' title=' DE NERVIO DORSAL CUTÁNEO' displayText='DORSAL CUTÁNEO' /></div>
+        <div onClick={() => { setSelectedSide('DORSALCUTANEO'); setStep('BC'); }}>
+          <ConclusionButton value='DORSALCUTANEO' title=' DE NERVIO DORSAL CUTÁNEO' displayText='DORSAL CUTÁNEO' /></div>
         {/* <div onClick={() => { setSelectedSide('FRENICO'); setStep('B1'); }}>
           <ConclusionButton value='FRENICO' title=' DE NERVIO FRÉNICO' displayText='FRÉNICO' /></div> */}
         <div onClick={() => { setSelectedSide('TORACODORSAL'); setStep('BB'); }}>
           <ConclusionButton value='TORACODORSAL' title=' DE NERVIO TORACODORSAL' displayText='TORACODORSAL' /></div>
-        <div onClick={() => { setSelectedSide('TORACICO_LARGO'); setStep('BB'); }}>
-          <ConclusionButton value='TORACICO_LARGO' title=' DE NERVIO TORÁCICO LARGO' displayText='TORÁCICO LARGO' /></div>
-          <div onClick={() => { setSelectedSide('ANTEBRAQUIAL_CUTANEO'); setStep('BC'); }}>
-          <ConclusionButton value='ANTEBRAQUIAL_CUTANEO' title=' DE NERVIO ANTEBRAQUIAL MEDIAL' displayText='ANTEBRAQUIAL MEDIAL' /></div>
-          <div onClick={() => { setSelectedSide('ANTEBRAQUIAL LATERAL'); setStep('BC'); }}>
+        <div onClick={() => { setSelectedSide('TORACICOLA'); setStep('BB'); }}>
+          <ConclusionButton value='TORACICOLA' title=' DE NERVIO TORÁCICO LARGO' displayText='TORÁCICO LARGO' /></div>
+          <div onClick={() => { setSelectedSide('ANTEBRAQUIALCUT'); setStep('BC'); }}>
+          <ConclusionButton value='ANTEBRAQUIALCUT' title=' DE NERVIO ANTEBRAQUIAL MEDIAL' displayText='ANTEBRAQUIAL MEDIAL' /></div>
+          <div onClick={() => { setSelectedSide('ANTEBRLATE'); setStep('BC'); }}>
           <ConclusionButton value='MUSCULOCUTANEO' title=' DE NERVIO ANTEBRAQUIAL LATERAL' displayText='ANTEBRAQUIAL LATERAL' /></div>
               
       </Accordion>
@@ -445,10 +445,10 @@ const StepB = ({ setStep, setSelectedSide }) => {
 
       <Accordion title='MIEMBROS INFERIORES' value='NERVIOS INFERIORES' type='external'>
 
-        <div onClick={() => { setSelectedSide('GLUTEO_INFERIOR'); setStep('BB'); }}>
-          <ConclusionButton value='GLUTEO_INFERIOR' title=' DE NERVIO GLÚTEO INFERIOR' displayText='GLÚTEO INFERIOR' /></div>
-        <div onClick={() => { setSelectedSide('GLUTEO_MEDIO'); setStep('BB'); }}>
-          <ConclusionButton value='GLUTEO_MEDIO' title=' DE NERVIO GLÚTEO SUPERIOR' displayText='GLÚTEO SUPERIOR' /></div>
+        <div onClick={() => { setSelectedSide('GLUTEOINF'); setStep('BB'); }}>
+          <ConclusionButton value='GLUTEOINF' title=' DE NERVIO GLÚTEO INFERIOR' displayText='GLÚTEO INFERIOR' /></div>
+        <div onClick={() => { setSelectedSide('GLUTEOMED'); setStep('BB'); }}>
+          <ConclusionButton value='GLUTEOMED' title=' DE NERVIO GLÚTEO SUPERIOR' displayText='GLÚTEO SUPERIOR' /></div>
         <div onClick={() => { setSelectedSide('FEMORAL'); setStep('B1'); }}>
           <ConclusionButton value='FEMORAL' title=' DE NERVIO FEMORAL' displayText='FEMORAL' /></div>
         <div onClick={() => { setSelectedSide('FEMOROCUTÁNEO_LATERAL'); setStep('BC'); }}>
@@ -497,24 +497,24 @@ const StepB1 = ({ setStep }) => {
               removeConclusion('DERECHO')
               removeConclusion('BILATERAL')
               removeConclusion('MEDIANO');
-              removeConclusion('INTEROSEOANTERIOR');
+              removeConclusion('INTERANT');
               removeConclusion('ACCESORIO');
               removeConclusion('AXILAR');
               removeConclusion('MUSCULOCUTANEO');
               removeConclusion('RADIAL');
-              removeConclusion('RADIAL_SUPERFICIAL');
-              removeConclusion('INTEROSEO_POSTERIOR');
+              removeConclusion('RADIALSUP');
+              removeConclusion('INTEROSEOPOST');
               removeConclusion('SUPRAESCAPULAR');
               removeConclusion('ULNAR');
-              removeConclusion('DORSAL_CUTANEO');
+              removeConclusion('DORSALCUTANEO');
               removeConclusion('FRENICO');
               removeConclusion('TORACODORSAL');
-              removeConclusion('TORACICO_LARGO');
-              removeConclusion('ANTEBRAQUIAL_CUTANEO');
-              removeConclusion('ANTEBRAQUIAL_LATERAL');
+              removeConclusion('TORACICOLA');
+              removeConclusion('ANTEBRAQUIALCUT');
+              removeConclusion('ANTEBRLATE');
               removeConclusion('CIATICO');
-              removeConclusion('GLUTEO_INFERIOR');
-              removeConclusion('GLUTEO_MEDIO');
+              removeConclusion('GLUTEOINF');
+              removeConclusion('GLUTEOMED');
               removeConclusion('FEMORAL');
               removeConclusion('FEMOROCUTÁNEO_LATERAL');
               removeConclusion('SAFENO');
@@ -543,7 +543,7 @@ const StepB1 = ({ setStep }) => {
         <InternalAccordionContainer>
           <Accordion title='BILATERIAL' value={'BILATERAL'} type='internal'>
             <div onClick={() => setStep('CG')}>
-              <ConclusionButton value='IZQUIERDO' title=' BILATERAL CON PREDOMINIO DERECHO,' displayText={'PREDOMINIO DERECHO'} />
+              <ConclusionButton value='DERECHO' title=' BILATERAL CON PREDOMINIO DERECHO,' displayText={'PREDOMINIO DERECHO'} />
             </div>
             <div onClick={() => setStep('CGI')}>
               <ConclusionButton value='IZQUIERDO' title=' BILATERAL CON PREDOMINIO IZQUIERDO,' displayText={'PREDOMINIO IZQUIERDO'} />
@@ -568,24 +568,24 @@ const StepBB = ({ setStep }) => {
               removeConclusion('DERECHO')
               removeConclusion('BILATERAL')
               removeConclusion('MEDIANO');
-              removeConclusion('INTEROSEOANTERIOR');
+              removeConclusion('INTERANT');
               removeConclusion('ACCESORIO');
               removeConclusion('AXILAR');
               removeConclusion('MUSCULOCUTANEO');
               removeConclusion('RADIAL');
-              removeConclusion('RADIAL_SUPERFICIAL');
-              removeConclusion('INTEROSEO_POSTERIOR');
+              removeConclusion('RADIALSUP');
+              removeConclusion('INTEROSEOPOST');
               removeConclusion('SUPRAESCAPULAR');
               removeConclusion('ULNAR');
-              removeConclusion('DORSAL_CUTANEO');
+              removeConclusion('DORSALCUTANEO');
               removeConclusion('FRENICO');
               removeConclusion('TORACODORSAL');
-              removeConclusion('TORACICO_LARGO');
-              removeConclusion('ANTEBRAQUIAL_CUTANEO');
-              removeConclusion('ANTEBRAQUIAL_LATERAL');
+              removeConclusion('TORACICOLA');
+              removeConclusion('ANTEBRAQUIALCUT');
+              removeConclusion('ANTEBRLATE');
               removeConclusion('CIATICO');
-              removeConclusion('GLUTEO_INFERIOR');
-              removeConclusion('GLUTEO_MEDIO');
+              removeConclusion('GLUTEOINF');
+              removeConclusion('GLUTEOMED');
               removeConclusion('FEMORAL');
               removeConclusion('FEMOROCUTÁNEO_LATERAL');
               removeConclusion('SAFENO');
@@ -639,24 +639,24 @@ const StepBC = ({ setStep }) => {
               removeConclusion('DERECHO')
               removeConclusion('BILATERAL')
               removeConclusion('MEDIANO');
-              removeConclusion('INTEROSEOANTERIOR');
+              removeConclusion('INTERANT');
               removeConclusion('ACCESORIO');
               removeConclusion('AXILAR');
               removeConclusion('MUSCULOCUTANEO');
               removeConclusion('RADIAL');
-              removeConclusion('RADIAL_SUPERFICIAL');
-              removeConclusion('INTEROSEO_POSTERIOR');
+              removeConclusion('RADIALSUP');
+              removeConclusion('INTEROSEOPOST');
               removeConclusion('SUPRAESCAPULAR');
               removeConclusion('ULNAR');
-              removeConclusion('DORSAL_CUTANEO');
+              removeConclusion('DORSALCUTANEO');
               removeConclusion('FRENICO');
               removeConclusion('TORACODORSAL');
-              removeConclusion('TORACICO_LARGO');
-              removeConclusion('ANTEBRAQUIAL_CUTANEO');
-              removeConclusion('ANTEBRAQUIAL_LATERAL');
+              removeConclusion('TORACICOLA');
+              removeConclusion('ANTEBRAQUIALCUT');
+              removeConclusion('ANTEBRLATE');
               removeConclusion('CIATICO');
-              removeConclusion('GLUTEO_INFERIOR');
-              removeConclusion('GLUTEO_MEDIO');
+              removeConclusion('GLUTEOINF');
+              removeConclusion('GLUTEOMED');
               removeConclusion('FEMORAL');
               removeConclusion('FEMOROCUTÁNEO_LATERAL');
               removeConclusion('SAFENO');
@@ -744,7 +744,7 @@ const StepCG = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA 1'} />
       </div>
     </div>
   );
@@ -797,7 +797,7 @@ const StepCGI = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA 6'} />
       </div>
     </div>
   );
@@ -808,7 +808,7 @@ const StepC = ({ setStep, selectedSide }) => {
   return (
     <div>
       <NavRow
-        onBack={() => { 
+        onBack={() => {
           removeConclusion('IZQUIERDO')
               removeConclusion('DERECHO')
               removeConclusion('BILATERAL')
@@ -851,7 +851,7 @@ const StepC = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_IZQgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
+        <ConclusionButton value={`${selectedSide}_IZQgeneralizada`} title=' GENERALIZADA 8' displayText={'GENERALIZADA 8'} />
       </div>
     </div>
   );
@@ -904,7 +904,7 @@ const StepCL = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_DERgeneralizada`} title=' GENERALIZADA ' displayText='GENERALIZADA' />
+        <ConclusionButton value={`${selectedSide}_DERgeneralizada`} title=' GENERALIZADA 7' displayText='GENERALIZADA 7' />
       </div>
     </div>
   );
@@ -1544,22 +1544,22 @@ const StepB2 = ({ setStep, setSelectedSide }) => {
           removeConclusion('evolucion_subaguda2');
           removeConclusion('evolucion_cronica2');
           removeConclusion('MEDIANO2');
-          removeConclusion('INTEROSEOANTERIOR2');
+          removeConclusion('INTERANT2');
           removeConclusion('ACCESORIO2');
           removeConclusion('AXILAR2');
           removeConclusion('MUSCULOCUTANEO2');
           removeConclusion('RADIAL2');
-          removeConclusion('RADIAL_SUPERFICIAL2');
-          removeConclusion('INTEROSEO_POSTERIOR2');
+          removeConclusion('RADIALSUP2');
+          removeConclusion('INTEROSEOPOST2');
           removeConclusion('SUPRAESCAPULAR2');
           removeConclusion('ULNAR2');
-          removeConclusion('DORSAL_CUTANEO2');
+          removeConclusion('DORSALCUTANEO2');
           removeConclusion('FRENICO2');
           removeConclusion('TORACODORSAL2');
-          removeConclusion('TORACICO_LARGO2');
+          removeConclusion('TORACICOLA2');
           removeConclusion('CIATICO2');
-          removeConclusion('GLUTEO_INFERIOR2');
-          removeConclusion('GLUTEO_MEDIO2');
+          removeConclusion('GLUTEOINF2');
+          removeConclusion('GLUTEOMED2');
           removeConclusion('FEMORAL2');
           removeConclusion('FEMOROCUTÁNEO_LATERAL2');
           removeConclusion('SAFENO2');
@@ -1582,8 +1582,8 @@ const StepB2 = ({ setStep, setSelectedSide }) => {
       <Accordion title='MIEMBROS SUPERIORES' value='NERVIOS SUPERIORES2' type='external'>
         <div onClick={() => { setSelectedSide('MEDIANO2'); setStep('B12'); }}>
           <ConclusionButton value='MEDIANO2' title=' DE NERVIO MEDIANO' displayText='MEDIANO' /></div>
-        <div onClick={() => { setSelectedSide('INTEROSEOANTERIOR2'); setStep('B12'); }}>
-          <ConclusionButton value='INTEROSEOANTERIOR2' title=' DE NERVIO INTERÓSEO ANTERIOR' displayText='INTERÓSEO ANTERIOR' /></div>
+        <div onClick={() => { setSelectedSide('INTERANT2'); setStep('B12'); }}>
+          <ConclusionButton value='INTERANT2' title=' DE NERVIO INTERÓSEO ANTERIOR' displayText='INTERÓSEO ANTERIOR' /></div>
         {/* <div onClick={() => { setSelectedSide('ACCESORIO'); setStep('B12'); }}>
           <ConclusionButton value='ACCESORIO2' title=' DE NERVIO ACCESORIO' displayText='ACCESORIO' /></div> */}
         <div onClick={() => { setSelectedSide('AXILAR2'); setStep('B12'); }}>
@@ -1592,22 +1592,22 @@ const StepB2 = ({ setStep, setSelectedSide }) => {
           <ConclusionButton value='MUSCULOCUTANEO2' title=' DE NERVIO MUSCULOCUTÁNEO' displayText='MUSCULOCUTÁNEO' /></div>
         <div onClick={() => { setSelectedSide('RADIAL2'); setStep('B12'); }}>
           <ConclusionButton value='RADIAL2' title=' DE NERVIO RADIAL' displayText='RADIAL' /></div>
-        <div onClick={() => { setSelectedSide('RADIAL_SUPERFICIAL2'); setStep('B12'); }}>
-          <ConclusionButton value='RADIAL_SUPERFICIAL2' title=' DE NERVIO RADIAL SUPERFICIAL' displayText='RADIAL SUPERFICIAL' /></div>
-        <div onClick={() => { setSelectedSide('INTEROSEO_POSTERIOR2'); setStep('B12'); }}>
-          <ConclusionButton value='INTEROSEO_POSTERIOR2' title=' DE NERVIO INTERÓSEO POSTERIOR' displayText='INTERÓSEO POSTERIOR' /></div>
+        <div onClick={() => { setSelectedSide('RADIALSUP2'); setStep('B12'); }}>
+          <ConclusionButton value='RADIALSUP2' title=' DE NERVIO RADIAL SUPERFICIAL' displayText='RADIAL SUPERFICIAL' /></div>
+        <div onClick={() => { setSelectedSide('INTEROSEOPOST2'); setStep('B12'); }}>
+          <ConclusionButton value='INTEROSEOPOST2' title=' DE NERVIO INTERÓSEO POSTERIOR' displayText='INTERÓSEO POSTERIOR' /></div>
         <div onClick={() => { setSelectedSide('SUPRAESCAPULAR2'); setStep('B12'); }}>
           <ConclusionButton value='SUPRAESCAPULAR2' title=' DE NERVIO SUPRAESCAPULAR' displayText='SUPRAESCAPULAR' /></div>
         <div onClick={() => { setSelectedSide('ULNAR2'); setStep('B12'); }}>
           <ConclusionButton value='ULNAR2' title=' DE NERVIO ULNAR' displayText='ULNAR' /></div>
-        <div onClick={() => { setSelectedSide('DORSAL_CUTANEO2'); setStep('B12'); }}>
-          <ConclusionButton value='DORSAL_CUTANEO2' title=' DE NERVIO DORSAL CUTÁNEO' displayText='DORSAL CUTÁNEO' /></div>
+        <div onClick={() => { setSelectedSide('DORSALCUTANEO2'); setStep('B12'); }}>
+          <ConclusionButton value='DORSALCUTANEO2' title=' DE NERVIO DORSAL CUTÁNEO' displayText='DORSAL CUTÁNEO' /></div>
         {/* <div onClick={() => { setSelectedSide('FRENICO'); setStep('B1'); }}>
           <ConclusionButton value='FRENICO' title=' DE NERVIO FRÉNICO' displayText='FRÉNICO' /></div> */}
         <div onClick={() => { setSelectedSide('TORACODORSAL2'); setStep('B12'); }}>
           <ConclusionButton value='TORACODORSAL2' title=' DE NERVIO TORACODORSAL' displayText='TORACODORSAL' /></div>
-        <div onClick={() => { setSelectedSide('TORACICO_LARGO2'); setStep('B12'); }}>
-          <ConclusionButton value='TORACICO_LARGO2' title=' DE NERVIO TORÁCICO LARGO' displayText='TORÁCICO LARGO' /></div>
+        <div onClick={() => { setSelectedSide('TORACICOLA2'); setStep('B12'); }}>
+          <ConclusionButton value='TORACICOLA2' title=' DE NERVIO TORÁCICO LARGO' displayText='TORÁCICO LARGO' /></div>
       </Accordion>
 
       <Accordion title='CRANEALES' value='CRANEALES2' type='external'>
@@ -1622,10 +1622,10 @@ const StepB2 = ({ setStep, setSelectedSide }) => {
       <Accordion title='MIEMBROS INFERIORES' value='NERVIOS INFERIORES2' type='external'>
         <div onClick={() => { setSelectedSide('CIATICO2'); setStep('B12'); }}>
           <ConclusionButton value='CIATICO2' title=' DE NERVIO CIÁTICO' displayText='CIÁTICO' /></div>
-        <div onClick={() => { setSelectedSide('GLUTEO_INFERIOR'); setStep('B12'); }}>
-          <ConclusionButton value='GLUTEO_INFERIOR2' title=' DE NERVIO GLÚTEO INFERIOR' displayText='GLÚTEO INFERIOR' /></div>
-        <div onClick={() => { setSelectedSide('GLUTEO_MEDIO2'); setStep('B12'); }}>
-          <ConclusionButton value='GLUTEO_MEDIO2' title=' DE NERVIO GLÚTEO SUPERIOR' displayText='GLÚTEO SUPERIOR' /></div>
+        <div onClick={() => { setSelectedSide('GLUTEOINF'); setStep('B12'); }}>
+          <ConclusionButton value='GLUTEOINF2' title=' DE NERVIO GLÚTEO INFERIOR' displayText='GLÚTEO INFERIOR' /></div>
+        <div onClick={() => { setSelectedSide('GLUTEOMED2'); setStep('B12'); }}>
+          <ConclusionButton value='GLUTEOMED2' title=' DE NERVIO GLÚTEO SUPERIOR' displayText='GLÚTEO SUPERIOR' /></div>
         <div onClick={() => { setSelectedSide('FEMORAL2'); setStep('B12'); }}>
           <ConclusionButton value='FEMORAL2' title=' DE NERVIO FEMORAL' displayText='FEMORAL' /></div>
         <div onClick={() => { setSelectedSide('FEMOROCUTÁNEO_LATERAL2'); setStep('B12'); }}>
@@ -1676,22 +1676,22 @@ const StepB12 = ({ setStep }) => {
               removeConclusion('evolucion_subaguda2');
               removeConclusion('evolucion_cronica2');
               removeConclusion('MEDIANO2');
-              removeConclusion('INTEROSEOANTERIOR2');
+              removeConclusion('INTERANT2');
               removeConclusion('ACCESORIO2');
               removeConclusion('AXILAR2');
               removeConclusion('MUSCULOCUTANEO2');
               removeConclusion('RADIAL2');
-              removeConclusion('RADIAL_SUPERFICIAL2');
-              removeConclusion('INTEROSEO_POSTERIOR2');
+              removeConclusion('RADIALSUP2');
+              removeConclusion('INTEROSEOPOST2');
               removeConclusion('SUPRAESCAPULAR2');
               removeConclusion('ULNAR2');
-              removeConclusion('DORSAL_CUTANEO2');
+              removeConclusion('DORSALCUTANEO2');
               removeConclusion('FRENICO2');
               removeConclusion('TORACODORSAL2');
-              removeConclusion('TORACICO_LARGO2');
+              removeConclusion('TORACICOLA2');
               removeConclusion('CIATICO2');
-              removeConclusion('GLUTEO_INFERIOR2');
-              removeConclusion('GLUTEO_MEDIO2');
+              removeConclusion('GLUTEOINF2');
+              removeConclusion('GLUTEOMED2');
               removeConclusion('FEMORAL2');
               removeConclusion('FEMOROCUTÁNEO_LATERAL2');
               removeConclusion('SAFENO2');
@@ -1781,7 +1781,7 @@ const StepCG2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada2`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada2`} title=' GENERALIZADA 5' displayText={'GENERALIZADA 5'} />
       </div>
     </div>
   );
@@ -1834,7 +1834,7 @@ const StepCGI2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA 4' displayText={'GENERALIZADA 4'} />
       </div>
     </div>
   );
@@ -1887,7 +1887,7 @@ const StepC2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_IZQgeneralizada2`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
+        <ConclusionButton value={`${selectedSide}_IZQgeneralizada2`} title=' GENERALIZADA 3' displayText={'GENERALIZADA 3'} />
       </div>
     </div>
   );
@@ -1939,7 +1939,7 @@ const StepCL2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_DERgeneralizada2`} title=' GENERALIZADA ' displayText='GENERALIZADA' />
+        <ConclusionButton value={`${selectedSide}_DERgeneralizada2`} title=' GENERALIZADA 2' displayText='GENERALIZADA 2' />
       </div>
     </div>
   );
@@ -2447,26 +2447,26 @@ const StepH2 = ({ setStep }) => {
 // ── Paso final: exportación ───────────────────────────────────────────────────
 const CONCLUSION_OVERLAY_MAP = {
   'MEDIANO':         'MedianoImg',
-  'INTEROSEOANTERIOR': 'InteroseoA',
+  'INTERANT': 'InteroseoA',
   'ACCESORIO':       'Accesorio',
-  'ANTEBRAQUIAL_CUTANEO': 'AntebraquialCutaneo',
+  'ANTEBRAQUIALCUT': 'AntebraquialCutaneo',
   'AXILAR':           'Axilar',
   'MUSCULOCUTANEO':     'Antebraquiallat',
-  'RADIAL_SUPERFICIAL': 'Radialsuper',
-  'INTEROSEO_POSTERIOR': 'Interoseopos',
+  'RADIALSUP': 'Radialsuper',
+  'INTEROSEOPOST': 'Interoseopos',
   'RADIAL':           'Radial',
   'SUPRAESCAPULAR':     'Supraescapular',
   'ULNAR':             'Ulnar',
-  'DORSAL_CUTANEO':     'DorsalCutan',
+  'DORSALCUTANEO':     'DorsalCutan',
   'FACIAL':            'Facial',
   'FRENICO':            'Frenico',
-  'TORACICO_LARGO':     'Toracicolargo',
+  'TORACICOLA':     'Toracicolargo',
   'TORACODORSAL':       'Toracodorsal',
   'CIATICO':            'Ciatico',
   'CIATICO_IZQgeneralizada': 'Ciaticoizq',
   'CIATICO_DERgeneralizada': 'Ciaticoder',
-  'GLUTEO_MEDIO':       'GluteoSup',
-  'GLUTEO_INFERIOR':    'GluteoInf',
+  'GLUTEOMED':       'GluteoSup',
+  'GLUTEOINF':    'GluteoInf',
   'FEMORAL':            'Femoral',
   'SAFENO':             'Safeno',
   'FEMOROCUTÁNEO_LATERAL': 'FemoralCtn',
@@ -2483,6 +2483,7 @@ const CONCLUSION_OVERLAY_MAP = {
 
   'RADIAL_IZQgeneralizada': 'RadialIzqge',
   'RADIAL_DERgeneralizada': 'RadialDerge',
+  'RADIALSUP_DERgeneralizada': 'RadialSupDerge',
 
 
 
@@ -2492,7 +2493,7 @@ const CONCLUSION_OVERLAY_MAP = {
   'MED_IZQUIERDA':      'MedIzquierda',
   'MEDIANO_DERgeneralizada': 'MedDerecha',
   'INTEROSEO_ANTERIOR_DERgeneralizada': 'IntAntDegene',
-  'INTEROSEO_POSTERIOR_DERgeneralizada': 'IntPostDegene',
+  'INTEROSEOPOST_DERgeneralizada': 'IntPostDegene',
   'ACCESORIO_DERgeneralizada': 'AccesorioDerge',
   'ANTEBRLATE_DERgeneralizada': 'AnteLateDerge',
   'ANTEBRMEDIAL_DERgeneralizada': 'AnteBraqDerge',
@@ -2510,7 +2511,7 @@ const CONCLUSION_OVERLAY_MAP = {
   
   'SUPRAESCAPULAR_DERgeneralizada': 'SupraescapularDerge',
   'TIBIAL_DERgeneralizada': 'TibialDerge',
-  'TORACICO_DERgeneralizada': 'ToracicoDerge',
+  'TORACICOLA_DERgeneralizada': 'ToracicoDerge',
   'TORACODORSAL_DERgeneralizada': 'ToracodorsalDerge',
   'ULNAR_DERgeneralizada': 'UlnarDerge',
 
@@ -2531,15 +2532,35 @@ const CONCLUSION_OVERLAY_MAP = {
   
   'SUPRAESCAPULAR_IZQgeneralizada': 'SupraescapularIzqge',
   'TIBIAL_IZQgeneralizada': 'TibialIzqge',
-  'TORACICO_IZQgeneralizada': 'ToracicoIzqge',
+  'TORACICOLA_IZQgeneralizada': 'ToracicolargoIzqge',
   'TORACODORSAL_IZQgeneralizada': 'ToracodorsalIzqge',
   'ULNAR_IZQgeneralizada': 'UlnarIzqge',
+  
+
+
+  // Lado izquierdo
+
+  'GLUTEOINF_IZQgeneralizada': 'GluteoInfIzqge',
+  'GLUTEOM_IZQgeneralizada': 'GluteoMIzqge',
+  'GLUTEOSUP_IZQgeneralizada': 'GluteoSupIzqge',
+  'ILIOGUIP_IZQgeneralizada': 'IlioguipIzqge',
+  'INTERANT_IZQgeneralizada': 'InterAntIzqge',
+  'INTEROSEOPOST_IZQgeneralizada': 'InterPosIzqge',
+  'PERONEOPR_IZQgeneralizada': 'PeroneoPrIzqge',
+  'PERONEOSU_IZQgeneralizada': 'PeroneoSuIzqge',
+  'PLANTARLA_IZQgeneralizada': 'PlantarLaIzqge',
+  'PLANTARME_IZQgeneralizada': 'PlantarMeIzqge',
+  'RADIALSUP_IZQgeneralizada': 'RadialSupIzqge',
+  'SAFENO_IZQgeneralizada': 'SafenoIzqge',
+  'SURAL_IZQgeneralizada': 'SuralIzqge',
+  'ULNAR_IZQgeneralizada': 'UlnarIzqge',
+  'DORSALCUTANEO_IZQgeneralizada': 'DorsalCutanIzqge',
 
   'MEDIANO_COMPgeneralizada': 'MedianoCompgen',
-  'INTEROSEOANTERIOR_COMPgeneralizada': 'InteroseoAnteriorCompgen',
+  'INTERANT_COMPgeneralizada': 'INTERANTCompgen',
   'ACCESORIO_COMPgeneralizada': 'AccesorioCompgen',
   'ANTEBRLATE_COMPgeneralizada': 'AnteLatelCompgen',
-  'ANTEBRMEDIAL_COMPgeneralizada': 'AnteMedCompgen',
+  'ANTEBRAQUIALCUT_COMPgeneralizada': 'AnteMedCompgen',
   'AXILAR_COMPgeneralizada': 'AxilarCompgen',
   'CIATICO_COMPgeneralizada': 'CiaticoCompgen',
   'FACIAL_COMPgeneralizada': 'FacialCompgen',
@@ -2552,7 +2573,7 @@ const CONCLUSION_OVERLAY_MAP = {
   'PERONEO_COMPgeneralizada': 'PeroneoCompgen',
   'PUDENDO_COMPgeneralizada': 'PudendoCompgen',
   'RADIAL_COMPgeneralizada': 'RadialCompgen',
-  'INTEROSEO_POSTERIOR_COMPgeneralizada': 'InteroseoPosteriorCompgen',
+  'INTEROSEOPOST_COMPgeneralizada': 'InteroseoPosteriorCompgen',
   'SAFENO_COMPgeneralizada': 'SafenoCompgen',
   'SUPRAESCAPULAR_COMPgeneralizada': 'SupraescapularCompgen',
   'TIBIAL_COMPgeneralizada': 'TibialCompgen',
@@ -2561,15 +2582,36 @@ const CONCLUSION_OVERLAY_MAP = {
   'PLANTAR_LATERAL_COMPgeneralizada': 'PlantarLateralCompgen',
   'PERONEO_SUPERFICIAL_COMPgeneralizada': 'PeroneoSupCompgen',
   'PERONEO_PROFUNDO_COMPgeneralizada': 'PeroneoProfCompgen',
-  'GLUTEO_INFERIOR_COMPgeneralizada': 'GluteoInfCompgen',
-  'GLUTEO_MEDIO_COMPgeneralizada': 'GluteoMedCompgen',
-  'TORACICO_COMPgeneralizada': 'ToracicoCompgen',
+  'GLUTEOINF_COMPgeneralizada': 'GluteoInfCompgen',
+  'GLUTEOMED_COMPgeneralizada': 'GluteoMedCompgen',
+  'TORACICOLA_COMPgeneralizada': 'ToracicolargoCompgen',
   'TORACODORSAL_COMPgeneralizada': 'ToracodorsalCompgen',
-  'ULNAR_COMPgeneralizada': 'UlnarCompgen'
+  'ULNAR_COMPgeneralizada': 'UlnarCompgen',
+  'DORSALCUTANEO_COMPgeneralizada': 'DorsalCutanCompgen',
 
 
 
 
+
+
+
+// DERECHA
+
+'GLUTEOINF_DERgeneralizada': 'GluteoInfDerge',
+'GLUTEOMED_DERgeneralizada': 'GluteoMDerge',
+'GLUTEOSUP_DERgeneralizada': 'GluteoSupDerge',
+'ILIOINGUINAL_DERgeneralizada': 'IlioguipDerge',
+'INTERANT_DERgeneralizada': 'InterAntDerge',
+'INTERPOS_DERgeneralizada': 'InterPosDerge',
+'PERONEOPR_DERgeneralizada': 'PeroneoPrDerge',
+'PERONEOSU_DERgeneralizada': 'PeroneoSuDerge',
+'PLANTARLA_DERgeneralizada': 'PlantarLaDerge',
+'PLANTARME_DERgeneralizada': 'PlantarMeDerge',
+'RADIALSUP_DERgeneralizada': 'RadialSupDerge',
+'SAFENO_DERgeneralizada': 'SafenoDerge',
+'SURAL_DERgeneralizada': 'SuralDerge',
+'ULNAR_DERgeneralizada': 'UlnarDerge',
+'DORSALCUTANEO_DERgeneralizada': 'DorsalCutanDerge',
 
 
 

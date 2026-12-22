@@ -3087,44 +3087,44 @@ return (
   if (copyConclusions.includes('facial bilateral con predominio izquierdo, focalizada a nivel')) {
     return (<>
       <div style={{ position: 'absolute', top: '5.6%', left: '52.2%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '51%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '46.8%', width: '2%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.3%', left: '53.0%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '46%', width: '3%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '3%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.2%', left: '51.0%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car3' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car3' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '47%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '50.7%', width: '2%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.2%', left: '51.9%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car4' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car4' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '47.8%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '50.2%', width: '2%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.4%', left: '53.8%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car5' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car5' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '45%', width: '4%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '4%', height: '3%', }} /> </div>
 
       <div style={{ position: 'absolute', top: '8.9%', left: '50.4%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car6' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car6' title='INTRAPETROSO,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '48%', width: '1%', height: '2%', }} filtroRojoOpuesto={{top: '8%', left: '50%', width: '1%', height: '2%', }} /></div>
       <div style={{ position: 'absolute', top: '8.9%', left: '51.4%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car7' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car7' title='INTRAPETROSO,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '48%', width: '2%', height: '2%', }} filtroRojoOpuesto={{top: '8%', left: '50%', width: '2%', height: '2%', }}  /></div>
       <div style={{ position: 'absolute', top: '8.7%', left: '52.8%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car8' title='INTRAPETROSO,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car8' title='INTRAPETROSO,' displayText=' 'buttonTop='6.6%' filtroRojo={{top: '8%', left: '47%', width: '3%', height: '2%', }} filtroRojoOpuesto={{top: '8%', left: '50%', width: '3%', height: '2%', }} /></div>
       <div style={{ position: 'absolute', top: '9.0%', left: '54.0%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car9' title=' DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car9' title=' DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '45%', width: '5%', height: '2%', }} filtroRojoOpuesto={{top: '8%', left: '50%', width: '5%', height: '2%', }} /></div>
       <div style={{ position: 'absolute', top: '9.6%', left: '54.8%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car10' title=' DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car10' title=' DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '45%', width: '5%', height: '2%', }} filtroRojoOpuesto={{top: '8%', left: '50%', width: '5%', height: '2%', }} /></div>
       <div style={{ position: 'absolute', top: '10.4%', left: '54.5%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car11' title=' DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car11' title=' DEL FORAMEN ESTILOMASTOIDEO,' displayText=' ' buttonTop='11%' filtroRojo={{top: '11%', left: '44%', width: '6%', height: '2%', }} filtroRojoOpuesto={{top: '11%', left: '50%', width: '6%', height: '2%', }} /></div>
       <div style={{ position: 'absolute', top: '11.0%', left: '53.8%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car12' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car12' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='12%' filtroRojo={{top: '11%', left: '44%', width: '6%', height: '2%', }} filtroRojoOpuesto={{top: '11%', left: '50%', width: '6%', height: '2%', }}  /></div>
 
       <div style={{ position: 'absolute', top: '9.9%', left: '53.6%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car13' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car13' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '44%', width: '6%', height: '6%', }} filtroRojoOpuesto={{top: '8%', left: '51%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.4%', left: '52.5%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car14' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car14' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '44%', width: '6%', height: '6%', }} filtroRojoOpuesto={{top: '8%', left: '51%', width: '6%', height: '6%', }} /></div>
       <div style={{ position: 'absolute', top: '10.5%', left: '51.3%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car15' title='DE RAMA CERVICOFACIAL,' displayText=' ' /></div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car15' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '44%', width: '6%', height: '6%', }} filtroRojoOpuesto={{top: '8%', left: '51%', width: '6%', height: '6%', }} /></div>
 
       <div style={{ position: 'absolute', top: '11.6%', left: '52.9%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car16' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car16' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='12%' filtroRojo={{top: '11%', left: '44%', width: '6%', height: '2%', }} filtroRojoOpuesto={{top: '11%', left: '50%', width: '6%', height: '2%', }} /> </div>
       <div style={{ position: 'absolute', top: '11.9%', left: '51.6%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car17' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car17' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='12.3%' filtroRojo={{top: '11%', left: '44%', width: '6%', height: '2%', }} filtroRojoOpuesto={{top: '11%', left: '50%', width: '6%', height: '2%', }} /> </div>
       <div style={{ position: 'absolute', top: '12.1%', left: '50.3%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car18' title='DE RAMA CERVICOFACIAL,' displayText=' ' /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car18' title='DE RAMA CERVICOFACIAL,' displayText=' ' buttonTop='12.3%' filtroRojo={{top: '11%', left: '44%', width: '6%', height: '2%', }} filtroRojoOpuesto={{top: '11%', left: '50%', width: '6%', height: '2%', }} /> </div>
 
 
 
@@ -3174,15 +3174,15 @@ return (
   if (copyConclusions.includes('facial bilateral con predominio derecho, focalizada a nivel')) {
     return (<>
       <div style={{ position: 'absolute', top: '5.6%', left: '46.5%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car1' title=' DE DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '46.8%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '2%', height: '3%', }} /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '46.8%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '2%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.3%', left: '45.7%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car2' title=' DE DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '46%', width: '3%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '3%', height: '3%', }} /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '46%', width: '3%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '3%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.2%', left: '47.0%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car3' title=' DE DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '47%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '50.7%', width: '2%', height: '3%', }} /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car3' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '47%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '50.7%', width: '2%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.2%', left: '47.9%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car4' title=' DE DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '47.8%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '50.2%', width: '2%', height: '3%', }} /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car4' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '47.8%', width: '2%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '50.2%', width: '2%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '6.8%', left: '44.6%', }}
-        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car5' title=' DE DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '45%', width: '4%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '4%', height: '3%', }} /> </div>
+        className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car5' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='1.6%' filtroRojo={{top: '5%', left: '45%', width: '4%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '51%', width: '4%', height: '3%', }} /> </div>
 
       <div style={{ position: 'absolute', top: '8.9%', left: '48.4%', }}
         className={`.dont-print-Nerviusgrande`} > <ButtonBILATERAL value='car6' title='INTRAPETROSO,' displayText=' ' buttonTop='6.6%' filtroRojo={{top: '8%', left: '48%', width: '1%', height: '2%', }} filtroRojoOpuesto={{top: '8%', left: '50%', width: '1%', height: '2%', }} /></div>

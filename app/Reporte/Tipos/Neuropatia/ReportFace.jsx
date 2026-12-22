@@ -1,6 +1,7 @@
 import { checkDivs } from '@/app/Reporte/Tipos/Neuropatia/SelecNervios';
 import { checkDivsBILATERAL } from '@/app/Reporte/Tipos/Neuropatia/SelecNerviosBILATERAL';
 import { checkDivsSegmentarBilateral } from '@/app/Reporte/Tipos/Neuropatia/SelecNerviosSegmenBILATERAL';
+import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
 import { DropContext, ReportContext } from '@/src/context';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -16,7 +17,6 @@ import { checkDivsSegmentar2 } from './SelecSegmentariaNerv2';
 import { checkBILATERAL } from './SelectBILATERAL';
 import { checkSegtarBilateral } from './SelectBILATERALSEG';
 import './Style.css';
-import { usePacienteDeReportePrevio } from '@/lib/reportePendiente';
 
 // ── DropArea ───────────────────────────────────────────────────────
 const DropArea = ({ topLeftText, expandedDivs, setExpandedDivs }) => {
@@ -1779,7 +1779,7 @@ const Reporte = () => {
                       transformOrigin:     '50% 0%',
                       pointerEvents:       'none',
                       zIndex:              8,
-                      border:              '2px solid black',
+                      //border:              '2px solid black',
                     }}
                   />
                 )}

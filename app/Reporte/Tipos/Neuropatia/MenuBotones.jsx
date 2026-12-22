@@ -744,7 +744,7 @@ const StepCG = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA 1'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
       </div>
     </div>
   );
@@ -797,7 +797,7 @@ const StepCGI = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA 6'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA ' displayText={'GENERALIZADA'} />
       </div>
     </div>
   );
@@ -851,7 +851,7 @@ const StepC = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria' title=' SEGMENTARIA A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D')}>
-        <ConclusionButton value={`${selectedSide}_IZQgeneralizada`} title=' GENERALIZADA 8' displayText={'GENERALIZADA 8'} />
+        <ConclusionButton value={`${selectedSide}_IZQgeneralizada`} title=' GENERALIZADA 8' displayText={'GENERALIZADA'} />
       </div>
     </div>
   );
@@ -1781,7 +1781,7 @@ const StepCG2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada2`} title=' GENERALIZADA 5' displayText={'GENERALIZADA 5'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada2`} title=' GENERALIZADA 5' displayText={'GENERALIZADA'} />
       </div>
     </div>
   );
@@ -1834,7 +1834,7 @@ const StepCGI2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA 4' displayText={'GENERALIZADA 4'} />
+        <ConclusionButton value={`${selectedSide}_COMPgeneralizada`} title=' GENERALIZADA 4' displayText={'GENERALIZADA'} />
       </div>
     </div>
   );
@@ -1887,7 +1887,7 @@ const StepC2 = ({ setStep, selectedSide }) => {
         <ConclusionButton value='segmentaria2' title=' EN SEGMENTO A NIVEL ' displayText={'SEGMENTARIA'} />
       </div>
       <div onClick={() => setStep('D2')}>
-        <ConclusionButton value={`${selectedSide}_IZQgeneralizada2`} title=' GENERALIZADA 3' displayText={'GENERALIZADA 3'} />
+        <ConclusionButton value={`${selectedSide}_IZQgeneralizada2`} title=' GENERALIZADA 3' displayText={'GENERALIZADA'} />
       </div>
     </div>
   );

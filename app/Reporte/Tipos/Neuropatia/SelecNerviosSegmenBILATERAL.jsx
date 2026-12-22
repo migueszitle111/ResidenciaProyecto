@@ -9637,7 +9637,7 @@ export function checkDivsSegmentarBilateral(copyConclusions) {
   if (copyConclusions.includes('facial bilateral con predominio izquierdo, segmentaria a nivel')) {/* SEGUIR AQUI */
     return (<>
       <div style={{ position: 'absolute', top: '5.2%', left: '51.0%', }}
-        className={`dont-print-Nervius`} > <NerviusButtonSegmenBILATERAL value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
+        className={`dont-print-Nervius`} > <NerviusButtonSegmenBILATERAL value='car1' title='DE RAMA TEMPOROFACIAL,' displayText=' ' buttonTop='5.9%' filtroRojo={{top: '5%', left: '51.8%', width: '10%', height: '3%', }} filtroRojoOpuesto={{top: '5%', left: '44%', width: '5%', height: '3%', }} /> </div>
       <div style={{ position: 'absolute', top: '5.2%', left: '51.7%', }}
         className={`dont-print-Nervius`} > <NerviusButtonSegmenBILATERAL value='car2' title='DE RAMA TEMPOROFACIAL,' displayText=' ' /> </div>
       <div style={{ position: 'absolute', top: '5.3%', left: '52.2%', }}
